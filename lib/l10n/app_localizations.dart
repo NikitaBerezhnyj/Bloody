@@ -858,6 +858,30 @@ abstract class AppLocalizations {
   /// **'Consult a doctor before donating if you regularly take any medication'**
   String get recRestrictions6;
 
+  /// No description provided for @remindersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersLabel;
+
+  /// No description provided for @remindersSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation reminders'**
+  String get remindersSwitch;
+
+  /// No description provided for @remindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you can donate again'**
+  String get remindersHint;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Bloody. Turn them on in your phone\'s settings.'**
+  String get notificationsBlocked;
+
   /// No description provided for @backupTitle.
   ///
   /// In en, this message translates to:

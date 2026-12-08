@@ -1,5 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:bloody/core/constants/app_constants.dart';
@@ -7,6 +8,7 @@ import 'package:bloody/features/reminders/data/notification_strings.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 
 class NotificationService {
+  static const enabledKey = 'reminders_enabled';
   static final _plugin = FlutterLocalNotificationsPlugin();
 
   static Future<void> init() async {
@@ -28,13 +30,13 @@ class NotificationService {
     await _plugin.initialize(
       const InitializationSettings(android: android, iOS: ios),
     );
-
-    await _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
   }
+
+  static Future<bool?> requestPermission() async => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >()
+      ?.requestNotificationsPermission();
 
   static Future<void> _scheduleAll({
     required List<Donation> donations,
@@ -45,7 +47,8 @@ class NotificationService {
       await _plugin.cancelAll();
     }
 
-    if (donations.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (donations.isEmpty || !(prefs.getBool(enabledKey) ?? true)) return;
 
     final last = donations.first;
     final cooldown = donationCooldownDays[last.type] ?? 60;

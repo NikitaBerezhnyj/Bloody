@@ -99,7 +99,7 @@ class WelcomeScreen extends ConsumerWidget {
 
     if (success) {
       ref.invalidate(userProvider);
-      ref.invalidate(donationsProvider);
+      ref.read(donationsProvider.notifier).imported();
     } else {
       ScaffoldMessenger.of(
         context,

@@ -1,6 +1,7 @@
 import 'package:bloody/features/backup/data/backup_service.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
+import 'package:bloody/features/reminders/providers/reminders_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,8 +11,39 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const KoloSettingsScreen(sections: [_BackupSection()]);
+  Widget build(BuildContext context) => const KoloSettingsScreen(
+    sections: [_RemindersSection(), _BackupSection()],
+  );
+}
+
+class _RemindersSection extends ConsumerWidget {
+  const _RemindersSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+
+    return KoloSection(
+      title: t.remindersLabel,
+      children: [
+        SwitchListTile(
+          title: Text(t.remindersSwitch),
+          subtitle: Text(t.remindersHint),
+          value: ref.watch(remindersProvider),
+          onChanged: (on) async {
+            final ok = await ref
+                .read(remindersProvider.notifier)
+                .setEnabled(on);
+            if (!ok && context.mounted) {
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(t.notificationsBlocked)));
+            }
+          },
+        ),
+      ],
+    );
+  }
 }
 
 class _BackupSection extends ConsumerWidget {
@@ -46,7 +78,7 @@ class _BackupSection extends ConsumerWidget {
 
     if (success) {
       ref.invalidate(userProvider);
-      ref.invalidate(donationsProvider);
+      ref.read(donationsProvider.notifier).imported();
     }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(success ? t.importSuccess : t.importError)),
