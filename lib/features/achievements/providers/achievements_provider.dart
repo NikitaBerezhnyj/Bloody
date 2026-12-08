@@ -1,17 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/material.dart';
-import 'package:bloody/features/achievements/domain/achievement_category.dart';
+import 'package:bloody/features/achievements/domain/achievement.dart';
 import 'package:bloody/features/achievements/domain/achievement_service.dart';
-import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final achievementsProvider =
-    FutureProvider.family<Map<String, AchievementCategory>, String>((
-      ref,
-      localeCode,
-    ) async {
-      ref.watch(donationsProvider);
-      final locale = Locale(localeCode);
-      final t = await AppLocalizations.delegate.load(locale);
-      return AchievementService.getAchievements(t);
-    });
+final achievementsProvider = FutureProvider<Map<String, List<Achievement>>>((
+  ref,
+) {
+  ref.watch(donationsProvider);
+  return AchievementService.getAchievements();
+});

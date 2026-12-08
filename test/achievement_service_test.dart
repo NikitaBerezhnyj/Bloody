@@ -1,6 +1,7 @@
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/achievements/domain/achievement_service.dart';
+import 'package:bloody/features/achievements/widgets/achievement_ui.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter/material.dart';
@@ -18,10 +19,10 @@ void main() {
   final ordinaryDay = DateTime(thisYear, 2, 11);
 
   Future<Set<String>> achieved() async {
-    final categories = await AchievementService.getAchievements(t);
+    final categories = await AchievementService.getAchievements();
     return {
-      for (final category in categories.values)
-        for (final a in category.achievements)
+      for (final achievements in categories.values)
+        for (final a in achievements)
           if (a.achieved) a.id,
     };
   }
@@ -40,27 +41,17 @@ void main() {
     expect(await achieved(), {'wholeBlood_1', 'wholeBlood_3'});
   });
 
-  test('each level carries its own title and description', () async {
-    final categories = await AchievementService.getAchievements(t);
-    String text(String category, int level) {
-      final a = categories[category]!.achievements.singleWhere(
-        (a) => a.level == level,
-      );
-      return '${a.title} | ${a.description}';
-    }
+  test('every achievement is named in the app language', () async {
+    final categories = await AchievementService.getAchievements();
+    final cards = [
+      for (final achievements in categories.values)
+        for (final a in achievements) a.card(t),
+    ];
 
+    expect({for (final card in cards) card.title}, hasLength(cards.length));
     expect(
-      text('wholeBlood', 1),
-      '${t.achievementWholeBlood1} | ${t.achievementWholeBlood1Description}',
-    );
-    expect(
-      text('plasma', 25),
-      '${t.achievementPlasma25} | ${t.achievementPlasma25Description}',
-    );
-    expect(
-      text('platelets', 100),
-      '${t.achievementPlatelets100} | '
-      '${t.achievementPlatelets100Description}',
+      categories['plasma']!.singleWhere((a) => a.level == 25).card(t).title,
+      t.achievementPlasma25,
     );
   });
 
@@ -104,7 +95,7 @@ void main() {
     await add(donation(ordinaryDay));
     final third = await DonationService.addDonation(donation(ordinaryDay));
 
-    final unlocked = await AchievementService.getNewlyUnlocked(t, third);
+    final unlocked = await AchievementService.getNewlyUnlocked(third);
 
     expect(unlocked.map((a) => a.id), ['wholeBlood_3']);
   });

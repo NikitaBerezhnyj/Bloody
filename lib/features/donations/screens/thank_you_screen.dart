@@ -15,10 +15,7 @@ class ThankYouScreen extends ConsumerWidget {
 
   Future<void> _onGoToJournal(BuildContext context, WidgetRef ref) async {
     final prompt = ref.read(widgetPromptProvider);
-    final t = AppLocalizations.of(context)!;
-
     final newlyUnlocked = await AchievementService.getNewlyUnlocked(
-      t,
       newDonationId,
     );
 

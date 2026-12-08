@@ -11,15 +11,13 @@ class AchievementsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
-    final localeCode = Localizations.localeOf(context).languageCode;
-    final provider = achievementsProvider(localeCode);
 
     return Scaffold(
       appBar: KoloAppBar(title: t.achievementsTitle),
       body: KoloAsyncView(
-        value: ref.watch(provider),
+        value: ref.watch(achievementsProvider),
         loading: const KoloListSkeleton(),
-        onRetry: () => ref.invalidate(provider),
+        onRetry: () => ref.invalidate(achievementsProvider),
         data: (categories) => SafeArea(
           top: false,
           child: ListView(
@@ -28,14 +26,12 @@ class AchievementsScreen extends ConsumerWidget {
               vertical: KoloSpace.md,
             ),
             children: [
-              for (final category in categories.values)
+              for (final MapEntry(:key, :value) in categories.entries)
                 Padding(
                   padding: const EdgeInsets.only(bottom: KoloSpace.md),
                   child: KoloAchievementSection(
-                    title: category.name,
-                    achievements: [
-                      for (final a in category.achievements) a.card,
-                    ],
+                    title: achievementCategoryName(t, key),
+                    achievements: [for (final a in value) a.card(t)],
                     onShare: (a) => shareAchievement(context, a),
                   ),
                 ),
