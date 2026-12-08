@@ -30,7 +30,7 @@ class ConfirmRow extends StatelessWidget {
               width: 120,
               child: Text(
                 label,
-                style: theme.textTheme.bodySmall?.copyWith(
+                style: theme.textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
