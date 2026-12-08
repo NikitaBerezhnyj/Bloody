@@ -46,7 +46,7 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.1.0
+      ref: v0.2.0
   flutter_local_notifications: ^18.0.0
   timezone: ^0.9.4
   flutter_timezone: ^3.0.0
