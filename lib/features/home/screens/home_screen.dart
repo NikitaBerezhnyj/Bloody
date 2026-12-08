@@ -118,23 +118,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: ListView(
         padding: EdgeInsets.symmetric(
           horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-          vertical: 16,
+          vertical: KoloSpace.md,
         ),
         children: [
           Text(t.welcomeUser(userName), style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 24),
+          const SizedBox(height: KoloSpace.lg),
           HomeBanner(
             daysLeft: daysLeft,
             hasDonations: hasDonations,
             userStats: userStats,
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: KoloSpace.lg),
           if (requiresAgeConfirmation)
             Card(
               color: colorScheme.errorContainer,
-              margin: const EdgeInsets.only(bottom: 16),
+              margin: const EdgeInsets.only(bottom: KoloSpace.md),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(KoloSpace.md),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

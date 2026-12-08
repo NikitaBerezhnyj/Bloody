@@ -128,7 +128,7 @@ class _BannerCard extends StatelessWidget {
                   ? colorScheme.onPrimaryContainer
                   : colorScheme.primary,
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: KoloSpace.md),
             Expanded(
               child: SingleChildScrollView(
                 child: Text(

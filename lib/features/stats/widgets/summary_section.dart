@@ -68,11 +68,14 @@ class _TypeRow extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(
+        horizontal: KoloSpace.md,
+        vertical: 14,
+      ),
       child: Row(
         children: [
           Icon(icon, color: scheme.primary, size: 20),
-          const SizedBox(width: 16),
+          const SizedBox(width: KoloSpace.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +86,7 @@ class _TypeRow extends StatelessWidget {
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: KoloSpace.sm),
                 ClipRRect(
                   borderRadius: KoloRadius.mark,
                   child: LinearProgressIndicator(value: share, minHeight: 6),
@@ -91,7 +94,7 @@ class _TypeRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: KoloSpace.md),
           SizedBox(
             width: 36,
             child: Text(

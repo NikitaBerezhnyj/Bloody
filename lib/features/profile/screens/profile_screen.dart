@@ -64,7 +64,7 @@ class ProfileScreen extends ConsumerWidget {
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(
               horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-              vertical: 16,
+              vertical: KoloSpace.md,
             ),
             child: Column(
               children: [
@@ -85,7 +85,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(user.name, style: textTheme.headlineSmall),
-                const SizedBox(height: 32),
+                const SizedBox(height: KoloSpace.xl),
                 KoloSection(
                   children: [
                     DetailRow(

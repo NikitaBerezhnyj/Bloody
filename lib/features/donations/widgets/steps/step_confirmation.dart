@@ -35,7 +35,7 @@ class StepConfirmation extends StatelessWidget {
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: KoloRadius.inner),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(KoloSpace.md),
           child: Column(
             children: [
               ConfirmRow(

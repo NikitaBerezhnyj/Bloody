@@ -83,7 +83,7 @@ class JournalScreen extends ConsumerWidget {
                             ),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
+                            horizontal: KoloSpace.md,
                             vertical: 12,
                           ),
                           leading: Icon(

@@ -20,7 +20,8 @@ class _WidgetPromptScreenState extends State<WidgetPromptScreen> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: 32 + koloGutter(MediaQuery.sizeOf(context).width),
+            horizontal:
+                KoloSpace.xl + koloGutter(MediaQuery.sizeOf(context).width),
           ),
           child: AnimatedSwitcher(
             duration: koloDuration(context, const Duration(milliseconds: 300)),
@@ -75,7 +76,7 @@ class _PromoView extends StatelessWidget {
                 color: colorScheme.onPrimary,
                 size: 28,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: KoloSpace.sm),
               Text(
                 '42',
                 style: TextStyle(
@@ -85,7 +86,7 @@ class _PromoView extends StatelessWidget {
                   height: 1,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: KoloSpace.xs),
               Text(
                 t.daysUntilNextDonation,
                 style: textTheme.labelSmall?.copyWith(
@@ -138,12 +139,12 @@ class _InstructionsView extends StatelessWidget {
       children: [
         const Spacer(),
         Icon(Icons.widgets_rounded, color: colorScheme.primary, size: 48),
-        const SizedBox(height: 16),
+        const SizedBox(height: KoloSpace.md),
         Text(
           t.widgetInstructionsTitle,
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: KoloSpace.xl),
         ...steps.indexed.map(((int, ({IconData icon, String text})) entry) {
           final (i, step) = entry;
           return Padding(
@@ -167,7 +168,7 @@ class _InstructionsView extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: KoloSpace.md),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(top: 6),

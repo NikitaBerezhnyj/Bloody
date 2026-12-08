@@ -47,21 +47,22 @@ class WelcomeScreen extends ConsumerWidget {
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: 32 + koloGutter(MediaQuery.sizeOf(context).width),
+            horizontal:
+                KoloSpace.xl + koloGutter(MediaQuery.sizeOf(context).width),
           ),
           child: Column(
             children: [
               const Spacer(flex: 2),
 
               const KoloMark(BloodyApp.icon, filled: true),
-              const SizedBox(height: 16),
+              const SizedBox(height: KoloSpace.md),
               Text(
                 'Bloody',
                 style: textTheme.displaySmall?.copyWith(
                   color: colorScheme.primary,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: KoloSpace.sm),
               Text(
                 t.welcomeSubtitle,
                 style: textTheme.bodyMedium?.copyWith(

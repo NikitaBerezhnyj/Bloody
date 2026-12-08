@@ -43,7 +43,12 @@ class _YearsSectionState extends State<YearsSection> {
           title: t.statsPerYear,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+              padding: const EdgeInsets.fromLTRB(
+                KoloSpace.md,
+                KoloSpace.xs,
+                KoloSpace.sm,
+                KoloSpace.xs,
+              ),
               child: Row(
                 children: [
                   Icon(
@@ -51,7 +56,7 @@ class _YearsSectionState extends State<YearsSection> {
                     size: 20,
                     color: scheme.primary,
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: KoloSpace.md),
                   Expanded(
                     child: Text('$year', style: theme.textTheme.titleMedium),
                   ),

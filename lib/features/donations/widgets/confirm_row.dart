@@ -22,7 +22,7 @@ class ConfirmRow extends StatelessWidget {
       onTap: onTap,
       borderRadius: KoloRadius.mark,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: KoloSpace.sm),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

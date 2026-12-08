@@ -43,9 +43,9 @@ class StatsScreen extends ConsumerWidget {
               ),
               children: [
                 SummarySection(stats: stats, t: t),
-                const SizedBox(height: 24),
+                const SizedBox(height: KoloSpace.lg),
                 YearsSection(donations: donations, t: t),
-                const SizedBox(height: 24),
+                const SizedBox(height: KoloSpace.lg),
                 DetailsSection(stats: stats, t: t),
               ],
             ),

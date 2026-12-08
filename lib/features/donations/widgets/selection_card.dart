@@ -25,7 +25,10 @@ class SelectionCard extends StatelessWidget {
       borderRadius: KoloRadius.inner,
       child: AnimatedContainer(
         duration: koloDuration(context, const Duration(milliseconds: 200)),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(
+          horizontal: KoloSpace.md,
+          vertical: 14,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? colorScheme.primaryContainer : null,
           border: Border.all(

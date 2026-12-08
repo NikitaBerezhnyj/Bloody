@@ -49,7 +49,7 @@ class DonationDetailScreen extends ConsumerWidget {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-          vertical: 16,
+          vertical: KoloSpace.md,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +60,7 @@ class DonationDetailScreen extends ConsumerWidget {
                   KoloMark(typeIcon(d.type), size: 80),
                   const SizedBox(height: 12),
                   Text(typeLabel(t, d.type), style: textTheme.headlineSmall),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: KoloSpace.xs),
                   Text(
                     '$dateStr  •  $timeStr',
                     style: textTheme.bodyMedium?.copyWith(
@@ -71,7 +71,7 @@ class DonationDetailScreen extends ConsumerWidget {
               ),
             ),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: KoloSpace.xl),
 
             KoloSection(
               children: [
@@ -104,7 +104,7 @@ class DonationDetailScreen extends ConsumerWidget {
               ],
             ),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: KoloSpace.xl),
           ],
         ),
       ),

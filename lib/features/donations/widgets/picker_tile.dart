@@ -24,7 +24,10 @@ class PickerTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: KoloRadius.inner,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(
+          horizontal: KoloSpace.md,
+          vertical: 14,
+        ),
         decoration: BoxDecoration(
           border: Border.all(color: colorScheme.outlineVariant),
           borderRadius: KoloRadius.inner,

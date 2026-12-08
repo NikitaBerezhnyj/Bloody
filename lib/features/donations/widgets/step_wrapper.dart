@@ -23,7 +23,7 @@ class StepWrapper extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 24),
+            const SizedBox(height: KoloSpace.lg),
             Text(title, style: textTheme.titleLarge),
             const SizedBox(height: 20),
             child,

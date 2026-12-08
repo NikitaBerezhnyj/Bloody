@@ -95,7 +95,7 @@ class _RecommendationCard extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(KoloSpace.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -111,7 +111,7 @@ class _RecommendationCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: KoloSpace.md),
             ...section.items.map(
               (advice) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
