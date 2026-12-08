@@ -2,13 +2,12 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/features/profile/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/core/db/database_service.dart';
-import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
+import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
@@ -136,13 +135,13 @@ class ProfileScreen extends ConsumerWidget {
     );
     if (!confirm) return;
 
+    final locale = ref.read(localeProvider).languageCode;
+    final prompt = ref.read(widgetPromptProvider);
+
     final db = await DatabaseService.getDatabase();
     await db.delete('users');
     await db.delete('donations');
-    await WidgetPromptService.cleanShown();
-
-    final prefs = await SharedPreferences.getInstance();
-    final locale = prefs.getString('locale') ?? 'en';
+    await prompt.cleanShown();
 
     await WidgetService.updateWidget(donations: [], locale: locale);
 

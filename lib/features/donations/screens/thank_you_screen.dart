@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/achievements/domain/achievement_service.dart';
-import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
+import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/core/widgets/status_screen.dart';
 import 'package:bloody/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:bloody/features/achievements/screens/achievements_screen.dart';
 import 'package:bloody/features/donations/screens/journal_screen.dart';
 
-class ThankYouScreen extends StatelessWidget {
+class ThankYouScreen extends ConsumerWidget {
   final int? newDonationId;
 
   const ThankYouScreen({super.key, this.newDonationId});
 
-  Future<void> _onGoToJournal(BuildContext context) async {
+  Future<void> _onGoToJournal(BuildContext context, WidgetRef ref) async {
+    final prompt = ref.read(widgetPromptProvider);
     final t = AppLocalizations.of(context)!;
 
     final newlyUnlocked = await AchievementService.getNewlyUnlocked(
@@ -30,7 +32,7 @@ class ThankYouScreen extends StatelessWidget {
       if (!context.mounted) return;
     }
 
-    await WidgetPromptService.markHasDonation();
+    await prompt.markHasDonation();
 
     if (!context.mounted) return;
 
@@ -44,7 +46,7 @@ class ThankYouScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
 
     return StatusScreen(
@@ -52,7 +54,7 @@ class ThankYouScreen extends StatelessWidget {
       title: t.thankYouTitle,
       body: t.thankYouBody,
       actionLabel: t.goToJournal,
-      onAction: () => _onGoToJournal(context),
+      onAction: () => _onGoToJournal(context, ref),
     );
   }
 }

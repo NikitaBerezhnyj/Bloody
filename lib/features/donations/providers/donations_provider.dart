@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
@@ -40,18 +40,14 @@ class DonationsNotifier extends AsyncNotifier<List<Donation>> {
 
   Future<void> _reschedule({bool askPermission = false}) async {
     final donations = await DonationService.getDonations();
-    final locale = await _getLocale();
-    await NotificationService.rescheduleAll(donations, locale);
+    final locale = ref.read(localeProvider).languageCode;
+    final prefs = ref.read(sharedPrefsProvider);
+    await NotificationService.rescheduleAll(donations, locale, prefs);
     await WidgetService.updateWidget(donations: donations, locale: locale);
     // Asked here, where there is something to be reminded of, not at launch.
     if (askPermission && donations.isNotEmpty && ref.read(remindersProvider)) {
       await NotificationService.requestPermission();
     }
-  }
-
-  Future<String> _getLocale() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('locale') ?? 'en';
   }
 }
 

@@ -23,9 +23,14 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
   }
 
   Future<void> _refreshOnStart() async {
+    final prefs = ref.read(sharedPrefsProvider);
     final donations = await DonationService.getDonations();
     final locale = ref.read(localeProvider).languageCode;
-    await NotificationService.restore(donations: donations, locale: locale);
+    await NotificationService.restore(
+      donations: donations,
+      locale: locale,
+      prefs: prefs,
+    );
     await WidgetService.updateWidget(donations: donations, locale: locale);
   }
 

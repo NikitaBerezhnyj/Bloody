@@ -27,12 +27,14 @@ void main() {
 
   Future<void> unlockFirstDonation(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
+    final prefs = await tester.runAsync(SharedPreferences.getInstance);
     final id = await tester.runAsync(
       () => DonationService.addDonation(donation(DateTime(2026, 2, 11))),
     );
 
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [sharedPrefsProvider.overrideWithValue(prefs!)],
         child: MaterialApp(
           localizationsDelegates: const [
             AppLocalizations.delegate,

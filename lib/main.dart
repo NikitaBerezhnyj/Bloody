@@ -13,8 +13,10 @@ Future<void> widgetBackgroundCallback(Uri? uri) async {
   await HomeWidget.setAppGroupId('com.nikitaberezhnyj.bloody');
   final donations = await DonationService.getDonations();
   final prefs = await SharedPreferences.getInstance();
-  final locale = prefs.getString('locale') ?? 'en';
-  await WidgetService.updateWidget(donations: donations, locale: locale);
+  await WidgetService.updateWidget(
+    donations: donations,
+    locale: koloLanguageCode(prefs),
+  );
 }
 
 void main() async {

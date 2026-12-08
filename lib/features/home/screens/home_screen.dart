@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/donations/providers/days_left_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
+import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
 import 'package:bloody/app/app.dart';
 import 'package:bloody/features/donations/widgets/donation_permission_dialog.dart';
 import 'package:bloody/features/home/widgets/nav_card.dart';
@@ -32,10 +32,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      final shouldShow = await WidgetPromptService.shouldShow();
+      final prompt = ref.read(widgetPromptProvider);
+      final shouldShow = prompt.shouldShow();
       if (!shouldShow || !mounted) return;
 
-      await WidgetPromptService.markShown();
+      await prompt.markShown();
       if (!mounted) return;
 
       await Navigator.push(

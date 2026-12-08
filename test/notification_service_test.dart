@@ -15,6 +15,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   final calls = <MethodCall>[];
+  late SharedPreferences prefs;
 
   setUpAll(() {
     tz_data.initializeTimeZones();
@@ -22,9 +23,10 @@ void main() {
     AndroidFlutterLocalNotificationsPlugin.registerWith();
   });
 
-  setUp(() {
+  setUp(() async {
     calls.clear();
     SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) async {
           calls.add(call);
@@ -46,7 +48,11 @@ void main() {
   };
 
   test('schedules the four reminders around the end of the cooldown', () async {
-    await NotificationService.rescheduleAll([donation(daysAgo(10))], 'en');
+    await NotificationService.rescheduleAll(
+      [donation(daysAgo(10))],
+      'en',
+      prefs,
+    );
 
     expect(calls.first.method, 'cancelAll');
     expect(scheduledDays(), {
@@ -58,13 +64,21 @@ void main() {
   });
 
   test('skips the reminders whose moment has passed', () async {
-    await NotificationService.rescheduleAll([donation(daysAgo(63))], 'en');
+    await NotificationService.rescheduleAll(
+      [donation(daysAgo(63))],
+      'en',
+      prefs,
+    );
 
     expect(scheduledDays(), {3: daysAgo(-2), 4: daysAgo(-97)});
   });
 
   test('writes the reminders in the chosen language', () async {
-    await NotificationService.rescheduleAll([donation(daysAgo(10))], 'uk');
+    await NotificationService.rescheduleAll(
+      [donation(daysAgo(10))],
+      'uk',
+      prefs,
+    );
 
     expect(
       schedules().first.arguments['title'],
@@ -73,7 +87,7 @@ void main() {
   });
 
   test('without donations only clears', () async {
-    await NotificationService.rescheduleAll([], 'en');
+    await NotificationService.rescheduleAll([], 'en', prefs);
 
     expect(calls.map((c) => c.method), ['cancelAll']);
   });
@@ -82,13 +96,18 @@ void main() {
     await NotificationService.rescheduleLocale(
       donations: [donation(daysAgo(10))],
       locale: 'uk',
+      prefs: prefs,
     );
 
     expect(schedules(), isEmpty);
   });
 
   test('asks for no exact alarm', () async {
-    await NotificationService.rescheduleAll([donation(daysAgo(10))], 'en');
+    await NotificationService.rescheduleAll(
+      [donation(daysAgo(10))],
+      'en',
+      prefs,
+    );
 
     expect(
       schedules().map((c) => c.arguments['platformSpecifics']['scheduleMode']),
@@ -100,6 +119,7 @@ void main() {
     await NotificationService.restore(
       donations: [donation(daysAgo(10))],
       locale: 'en',
+      prefs: prefs,
     );
 
     expect(scheduledDays().keys, [1, 2, 3, 4]);
@@ -120,20 +140,24 @@ void main() {
     await NotificationService.restore(
       donations: [donation(daysAgo(10))],
       locale: 'en',
+      prefs: prefs,
     );
 
     expect(schedules(), isEmpty);
   });
 
   test('schedules nothing while reminders are off', () async {
-    SharedPreferences.setMockInitialValues({
-      NotificationService.enabledKey: false,
-    });
+    await prefs.setBool(NotificationService.enabledKey, false);
 
-    await NotificationService.rescheduleAll([donation(daysAgo(10))], 'en');
+    await NotificationService.rescheduleAll(
+      [donation(daysAgo(10))],
+      'en',
+      prefs,
+    );
     await NotificationService.restore(
       donations: [donation(daysAgo(10))],
       locale: 'en',
+      prefs: prefs,
     );
 
     expect(schedules(), isEmpty);

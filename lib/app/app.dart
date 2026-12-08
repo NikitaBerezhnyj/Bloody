@@ -20,6 +20,7 @@ class BloodyApp extends ConsumerWidget {
       await NotificationService.rescheduleLocale(
         donations: donations,
         locale: locale.languageCode,
+        prefs: ref.read(sharedPrefsProvider),
       );
       await WidgetService.updateWidget(
         donations: donations,

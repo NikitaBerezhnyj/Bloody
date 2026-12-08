@@ -41,13 +41,13 @@ class NotificationService {
   static Future<void> _scheduleAll({
     required List<Donation> donations,
     required String locale,
+    required SharedPreferences prefs,
     bool clearAll = false,
   }) async {
     if (clearAll) {
       await _plugin.cancelAll();
     }
 
-    final prefs = await SharedPreferences.getInstance();
     if (donations.isEmpty || !(prefs.getBool(enabledKey) ?? true)) return;
 
     final last = donations.first;
@@ -111,8 +111,14 @@ class NotificationService {
   static Future<void> rescheduleAll(
     List<Donation> donations,
     String locale,
+    SharedPreferences prefs,
   ) async {
-    await _scheduleAll(donations: donations, locale: locale, clearAll: true);
+    await _scheduleAll(
+      donations: donations,
+      locale: locale,
+      prefs: prefs,
+      clearAll: true,
+    );
   }
 
   // Updating from a build with exact alarms makes the plugin drop what was
@@ -120,21 +126,23 @@ class NotificationService {
   static Future<void> restore({
     required List<Donation> donations,
     required String locale,
+    required SharedPreferences prefs,
   }) async {
     final pending = await _plugin.pendingNotificationRequests();
     if (pending.isNotEmpty) return;
 
-    await _scheduleAll(donations: donations, locale: locale);
+    await _scheduleAll(donations: donations, locale: locale, prefs: prefs);
   }
 
   static Future<void> rescheduleLocale({
     required List<Donation> donations,
     required String locale,
+    required SharedPreferences prefs,
   }) async {
     final pending = await _plugin.pendingNotificationRequests();
     if (pending.isEmpty) return;
 
-    await _scheduleAll(donations: donations, locale: locale, clearAll: false);
+    await _scheduleAll(donations: donations, locale: locale, prefs: prefs);
   }
 
   static Future<void> _scheduleIfFuture({

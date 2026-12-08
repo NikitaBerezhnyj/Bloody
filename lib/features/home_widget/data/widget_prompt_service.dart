@@ -2,30 +2,29 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WidgetPromptService {
+  WidgetPromptService(this._prefs);
+
+  final SharedPreferences _prefs;
   static const _shownKey = 'widget_prompt_shown';
   static const _hasDonationKey = 'widget_prompt_has_donation';
 
-  static Future<void> markHasDonation() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_hasDonationKey, true);
+  Future<void> markHasDonation() async {
+    await _prefs.setBool(_hasDonationKey, true);
   }
 
-  static Future<bool> shouldShow() async {
+  bool shouldShow() {
     if (defaultTargetPlatform != TargetPlatform.android) return false;
-    final prefs = await SharedPreferences.getInstance();
-    final alreadyShown = prefs.getBool(_shownKey) ?? false;
-    final hasDonation = prefs.getBool(_hasDonationKey) ?? false;
+    final alreadyShown = _prefs.getBool(_shownKey) ?? false;
+    final hasDonation = _prefs.getBool(_hasDonationKey) ?? false;
     return hasDonation && !alreadyShown;
   }
 
-  static Future<void> markShown() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_shownKey, true);
+  Future<void> markShown() async {
+    await _prefs.setBool(_shownKey, true);
   }
 
-  static Future<void> cleanShown() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_shownKey);
-    await prefs.remove(_hasDonationKey);
+  Future<void> cleanShown() async {
+    await _prefs.remove(_shownKey);
+    await _prefs.remove(_hasDonationKey);
   }
 }

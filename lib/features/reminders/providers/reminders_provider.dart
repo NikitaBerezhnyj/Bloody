@@ -14,13 +14,13 @@ class RemindersNotifier extends Notifier<bool> {
     if (enabled && await NotificationService.requestPermission() == false) {
       return false;
     }
-    await ref
-        .read(sharedPrefsProvider)
-        .setBool(NotificationService.enabledKey, enabled);
+    final prefs = ref.read(sharedPrefsProvider);
+    await prefs.setBool(NotificationService.enabledKey, enabled);
     state = enabled;
     await NotificationService.rescheduleAll(
       await DonationService.getDonations(),
       ref.read(localeProvider).languageCode,
+      prefs,
     );
     return true;
   }
