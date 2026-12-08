@@ -38,7 +38,6 @@ class CreateProfileScreen extends ConsumerWidget {
             (route) => false,
           );
         },
-        fixedButtonAtBottom: true,
       ),
     );
   }

@@ -1,6 +1,6 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/core/widgets/button.dart';
 
 class WidgetPromptScreen extends StatefulWidget {
   const WidgetPromptScreen({super.key});
@@ -14,6 +14,8 @@ class _WidgetPromptScreenState extends State<WidgetPromptScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -21,21 +23,30 @@ class _WidgetPromptScreenState extends State<WidgetPromptScreen> {
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
             child: _showInstructions
-                ? _InstructionsView()
-                : _PromoView(
-                    onAddWidget: () => setState(() => _showInstructions = true),
-                  ),
+                ? const _InstructionsView()
+                : const _PromoView(),
           ),
         ),
       ),
+      bottomNavigationBar: _showInstructions
+          ? KoloBottomAction(
+              label: t.done,
+              onPressed: () => Navigator.pop(context),
+            )
+          : KoloBottomAction(
+              label: t.widgetPromptAdd,
+              onPressed: () => setState(() => _showInstructions = true),
+              secondary: TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(t.notNow),
+              ),
+            ),
     );
   }
 }
 
 class _PromoView extends StatelessWidget {
-  final VoidCallback onAddWidget;
-
-  const _PromoView({required this.onAddWidget});
+  const _PromoView();
 
   @override
   Widget build(BuildContext context) {
@@ -104,14 +115,6 @@ class _PromoView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const Spacer(flex: 2),
-        PrimaryButton(label: t.widgetPromptAdd, onPressed: onAddWidget),
-
-        const SizedBox(height: 12),
-
-        NoBorderButton(
-          label: t.notNow,
-          onPressed: () => Navigator.pop(context),
-        ),
         const Spacer(),
       ],
     );
@@ -186,14 +189,6 @@ class _InstructionsView extends StatelessWidget {
           );
         }),
         const Spacer(),
-        SizedBox(
-          width: double.infinity,
-          child: PrimaryButton(
-            label: t.done,
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
-        const Spacer(flex: 1),
       ],
     );
   }

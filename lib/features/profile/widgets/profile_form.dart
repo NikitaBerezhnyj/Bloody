@@ -1,26 +1,16 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/domain/profile_validator.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 
 class ProfileForm extends StatefulWidget {
   final User? initialUser;
   final Future<void> Function(User updatedUser) onSave;
-  final bool showLogoutButton;
-  final VoidCallback? onLogout;
-  final bool fixedButtonAtBottom;
 
-  const ProfileForm({
-    super.key,
-    this.initialUser,
-    required this.onSave,
-    this.showLogoutButton = false,
-    this.onLogout,
-    this.fixedButtonAtBottom = false,
-  });
+  const ProfileForm({super.key, this.initialUser, required this.onSave});
 
   @override
   State<ProfileForm> createState() => _ProfileFormState();
@@ -157,62 +147,27 @@ class _ProfileFormState extends State<ProfileForm> {
       ),
     ];
 
-    final buttons = <Widget>[
-      SizedBox(
-        width: double.infinity,
-        child: PrimaryButton(label: t.save, onPressed: () => _save(t)),
-      ),
-      if (widget.showLogoutButton && widget.onLogout != null) ...[
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: OutlineButton(label: t.logout, onPressed: widget.onLogout),
-        ),
-      ],
-    ];
-
-    if (widget.fixedButtonAtBottom) {
-      return Column(
-        children: [
-          Expanded(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: _autoValidate
-                      ? AutovalidateMode.onUserInteraction
-                      : AutovalidateMode.disabled,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: formFields,
-                  ),
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: KoloSpace.lg),
+              child: Form(
+                key: _formKey,
+                autovalidateMode: _autoValidate
+                    ? AutovalidateMode.onUserInteraction
+                    : AutovalidateMode.disabled,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: formFields,
                 ),
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(children: buttons),
-          ),
-        ],
-      );
-    } else {
-      return Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Form(
-            key: _formKey,
-            autovalidateMode: _autoValidate
-                ? AutovalidateMode.onUserInteraction
-                : AutovalidateMode.disabled,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [...formFields, const SizedBox(height: 24), ...buttons],
-            ),
-          ),
         ),
-      );
-    }
+        KoloBottomAction(label: t.save, onPressed: () => _save(t)),
+      ],
+    );
   }
 }

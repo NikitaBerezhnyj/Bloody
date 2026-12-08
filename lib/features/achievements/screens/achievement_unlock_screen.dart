@@ -1,4 +1,4 @@
-import 'package:bloody/core/widgets/button.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/features/achievements/domain/unlocked_achievement.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -108,18 +108,7 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen>
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(20),
-                                    decoration: BoxDecoration(
-                                      color: colorScheme.primaryContainer,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      a.icon,
-                                      size: 64,
-                                      color: colorScheme.onPrimaryContainer,
-                                    ),
-                                  ),
+                                  KoloMark(a.icon, size: 104, filled: true),
 
                                   const SizedBox(height: 16),
 
@@ -167,22 +156,16 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen>
               ),
 
               const Spacer(),
-
-              PrimaryButton(
-                onPressed: _goToAllAchievements,
-                label: t.viewAllAchievements,
-              ),
-
-              const SizedBox(height: 8),
-
-              NoBorderButton(
-                onPressed: () => Navigator.pop(context),
-                label: t.notNow,
-              ),
-
-              const SizedBox(height: 16),
             ],
           ),
+        ),
+      ),
+      bottomNavigationBar: KoloBottomAction(
+        label: t.viewAllAchievements,
+        onPressed: _goToAllAchievements,
+        secondary: TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(t.notNow),
         ),
       ),
     );

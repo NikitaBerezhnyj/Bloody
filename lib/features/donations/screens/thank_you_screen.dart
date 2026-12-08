@@ -56,16 +56,13 @@ class ThankYouScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     return StatusScreen(
-      icon: Icons.favorite,
-      iconColor: colorScheme.primary,
+      icon: Icons.favorite_rounded,
       title: t.thankYouTitle,
       body: t.thankYouBody,
-      primaryLabel: t.goToJournal,
-      onPrimaryPressed: () => _onGoToJournal(context),
+      actionLabel: t.goToJournal,
+      onAction: () => _onGoToJournal(context),
     );
   }
 }

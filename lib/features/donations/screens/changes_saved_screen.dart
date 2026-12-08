@@ -14,16 +14,13 @@ class ChangesSavedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     return StatusScreen(
-      icon: Icons.check_circle,
-      iconColor: colorScheme.primary,
+      icon: Icons.check_rounded,
       title: t.changesSavedTitle,
       body: t.changesSavedBody,
-      primaryLabel: t.backToDetails,
-      onPrimaryPressed: () => _onBackToDetails(context),
+      actionLabel: t.backToDetails,
+      onAction: () => _onBackToDetails(context),
     );
   }
 }

@@ -1,5 +1,5 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 
 class NavigationButtons extends StatelessWidget {
@@ -25,20 +25,30 @@ class NavigationButtons extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
     final isLast = currentStep == totalSteps - 1;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+    return SafeArea(
+      minimum: const EdgeInsets.all(KoloSpace.md),
       child: Row(
         children: [
-          if (onBack != null)
+          if (onBack != null) ...[
             Expanded(
-              child: OutlineButton(label: t.back, onPressed: onBack),
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                ),
+                onPressed: onBack,
+                child: Text(t.back),
+              ),
             ),
-          if (onBack != null) const SizedBox(width: 12),
+            const SizedBox(width: 12),
+          ],
           Expanded(
             flex: 2,
-            child: PrimaryButton(
-              label: isLast ? t.save : (nextLabel ?? t.next),
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
               onPressed: isLast ? onSave : onNext,
+              child: Text(isLast ? t.save : (nextLabel ?? t.next)),
             ),
           ),
         ],

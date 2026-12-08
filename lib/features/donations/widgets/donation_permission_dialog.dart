@@ -41,7 +41,7 @@ class DonationPermissionDialog extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: ElevatedButton(
+                  child: FilledButton(
                     onPressed: () => Navigator.pop(context, true),
                     child: Text(t.yes),
                   ),

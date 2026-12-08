@@ -115,7 +115,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        padding: const EdgeInsets.all(16),
         children: [
           Text(t.welcomeUser(userName), style: theme.textTheme.headlineMedium),
           const SizedBox(height: 24),
@@ -193,15 +193,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+      bottomNavigationBar: KoloBottomAction(
+        label: daysLeft > 0 ? t.tooEarlyToDonate : t.addDonation,
+        icon: Icons.add_rounded,
         onPressed: daysLeft > 0 ? null : addDonation,
-        tooltip: daysLeft > 0 ? t.tooEarlyToDonate : t.addDonation,
-        backgroundColor: daysLeft > 0
-            ? colorScheme.surfaceContainerHighest
-            : null,
-        foregroundColor: daysLeft > 0 ? colorScheme.onSurfaceVariant : null,
-        elevation: daysLeft > 0 ? 0 : null,
-        child: const Icon(Icons.add),
       ),
     );
   }

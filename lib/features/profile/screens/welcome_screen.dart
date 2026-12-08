@@ -1,10 +1,11 @@
+import 'package:kolo_app/kolo_app.dart';
+import 'package:bloody/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/backup/data/backup_service.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/features/profile/screens/create_profile_screen.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
@@ -34,7 +35,8 @@ class WelcomeScreen extends ConsumerWidget {
       appBar: AppBar(
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings),
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: KoloLocalizations.of(context).settingsTitle,
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const SettingsScreen()),
@@ -48,12 +50,11 @@ class WelcomeScreen extends ConsumerWidget {
           children: [
             const Spacer(flex: 2),
 
-            Icon(Icons.opacity, color: colorScheme.primary, size: 72),
+            const KoloMark(BloodyApp.icon, filled: true),
             const SizedBox(height: 16),
             Text(
               'Bloody',
               style: textTheme.displaySmall?.copyWith(
-                fontWeight: FontWeight.bold,
                 color: colorScheme.primary,
               ),
             ),
@@ -67,32 +68,18 @@ class WelcomeScreen extends ConsumerWidget {
             ),
 
             const Spacer(flex: 2),
-
-            SizedBox(
-              width: double.infinity,
-              child: PrimaryButton(
-                label: t.createProfile,
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const CreateProfileScreen(),
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            SizedBox(
-              width: double.infinity,
-              child: OutlineButton(
-                onPressed: () => _restoreFromBackup(context, ref, t),
-                label: t.restoreFromBackup,
-              ),
-            ),
-
-            const Spacer(),
           ],
+        ),
+      ),
+      bottomNavigationBar: KoloBottomAction(
+        label: t.createProfile,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const CreateProfileScreen()),
+        ),
+        secondary: TextButton(
+          onPressed: () => _restoreFromBackup(context, ref, t),
+          child: Text(t.restoreFromBackup),
         ),
       ),
     );

@@ -5,7 +5,6 @@ import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/core/widgets/detail_card.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
@@ -119,11 +118,11 @@ class DonationDetailScreen extends ConsumerWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        child: OutlineButton(
-          label: t.deleteDonation,
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.all(KoloSpace.md),
+        child: OutlinedButton(
           onPressed: () => _confirmAndDelete(context, ref),
+          child: Text(t.deleteDonation),
         ),
       ),
     );

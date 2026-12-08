@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/features/donations/widgets/steps/step_date_time.dart';
 import 'package:bloody/features/donations/widgets/steps/step_donation_type.dart';
 import 'package:bloody/features/donations/widgets/steps/step_feeling.dart';
@@ -95,12 +94,9 @@ class _EditDonationScreenState extends ConsumerState<EditDonationScreen> {
             child: _buildBody(t),
           ),
         ),
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          child: PrimaryButton(
-            label: editing ? t.done : t.save,
-            onPressed: editing ? _backToConfirmation : _save,
-          ),
+        bottomNavigationBar: KoloBottomAction(
+          label: editing ? t.done : t.save,
+          onPressed: editing ? _backToConfirmation : _save,
         ),
       ),
     );

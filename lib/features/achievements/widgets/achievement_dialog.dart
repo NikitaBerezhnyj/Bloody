@@ -60,14 +60,14 @@ class AchievementDialog extends StatelessWidget {
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton.icon(
+                child: FilledButton.icon(
                   onPressed: () => ShareService.shareAchievement(
                     context: context,
                     icon: icon,
                     title: title,
                     description: description,
                   ),
-                  icon: const Icon(Icons.share),
+                  icon: const Icon(Icons.share_rounded),
                   label: Text(t.share),
                 ),
               ),

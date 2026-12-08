@@ -11,7 +11,6 @@ import 'package:bloody/core/db/database_service.dart';
 import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
-import 'package:bloody/core/widgets/button.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/core/widgets/detail_card.dart';
 import 'package:bloody/features/profile/screens/edit_profile_screen.dart';
@@ -112,11 +111,11 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
-          bottomNavigationBar: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            child: OutlineButton(
-              label: t.logout,
+          bottomNavigationBar: SafeArea(
+            minimum: const EdgeInsets.all(KoloSpace.md),
+            child: OutlinedButton(
               onPressed: () => _confirmAndLogout(context, ref),
+              child: Text(t.logout),
             ),
           ),
         );
