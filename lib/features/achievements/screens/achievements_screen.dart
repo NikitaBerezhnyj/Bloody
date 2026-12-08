@@ -39,7 +39,10 @@ class AchievementsScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      const columns = 3;
+                      final columns =
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3
+                          ? 2
+                          : 3;
                       const spacing = 16.0;
                       final tileWidth =
                           (constraints.maxWidth - spacing * (columns - 1)) /
