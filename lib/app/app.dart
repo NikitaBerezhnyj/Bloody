@@ -1,3 +1,4 @@
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/app/initial_screen.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
@@ -24,6 +25,7 @@ class BloodyApp extends ConsumerWidget {
       );
       await WidgetService.updateWidget(
         donations: donations,
+        user: await UserService.getUser(),
         locale: locale.languageCode,
       );
     });

@@ -146,7 +146,7 @@ class ProfileScreen extends ConsumerWidget {
     await prompt.cleanShown();
     await NotificationService.rescheduleAll(const [], locale, prefs);
 
-    await WidgetService.updateWidget(donations: [], locale: locale);
+    await WidgetService.updateWidget(donations: [], user: null, locale: locale);
 
     ref.invalidate(userProvider);
     ref.invalidate(donationsProvider);

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:bloody/features/achievements/domain/achievement.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/profile/domain/user.dart';
-import 'package:bloody/features/donations/data/donation_service.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 
 class AchievementService {
   static const List<int> levels = [1, 3, 5, 10, 25, 50, 100];
@@ -24,18 +22,12 @@ class AchievementService {
     return holidays;
   }
 
-  /// The achievements of each category, in the order they are shown.
-  static Future<Map<String, List<Achievement>>> getAchievements() async {
-    final donations = await DonationService.getDonations();
-    final user = await UserService.getUser();
-    return _categories(donations, user);
-  }
-
-  static Future<List<Achievement>> getNewlyUnlocked(int? excludeId) async {
-    final donations = await DonationService.getDonations();
-    final user = await UserService.getUser();
-
-    Iterable<Achievement> achieved(List<Donation> donations) => _categories(
+  static List<Achievement> newlyUnlocked(
+    List<Donation> donations,
+    User? user,
+    int? excludeId,
+  ) {
+    Iterable<Achievement> achieved(List<Donation> donations) => categories(
       donations,
       user,
     ).values.expand((list) => list).where((a) => a.achieved);
@@ -54,7 +46,8 @@ class AchievementService {
     ];
   }
 
-  static Map<String, List<Achievement>> _categories(
+  /// The achievements of each category, in the order they are shown.
+  static Map<String, List<Achievement>> categories(
     List<Donation> donations,
     User? user,
   ) {

@@ -1,3 +1,5 @@
+import 'package:bloody/features/donations/providers/donations_provider.dart';
+import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/achievements/domain/achievement_service.dart';
@@ -15,7 +17,11 @@ class ThankYouScreen extends ConsumerWidget {
 
   Future<void> _onGoToJournal(BuildContext context, WidgetRef ref) async {
     final prompt = ref.read(widgetPromptProvider);
-    final newlyUnlocked = await AchievementService.getNewlyUnlocked(
+    final donations = ref.read(donationsProvider.future);
+    final user = ref.read(userProvider.future);
+    final newlyUnlocked = AchievementService.newlyUnlocked(
+      await donations,
+      await user,
       newDonationId,
     );
 

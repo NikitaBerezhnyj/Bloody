@@ -1,6 +1,6 @@
+import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 
 class CalculationService {
@@ -13,17 +13,15 @@ class CalculationService {
   static DateTime _daysAfter(DateTime date, int days) =>
       DateTime(date.year, date.month, date.day + days);
 
-  static Future<int> calculateDaysLeft(List<Donation> donations) async {
-    if (donations.isEmpty) return 0;
-
-    final user = await UserService.getUser();
-    if (user == null) return 0;
+  static int calculateDaysLeft(List<Donation> donations, User? user) {
+    if (donations.isEmpty || user == null) return 0;
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
-    donations.sort((a, b) => b.date.compareTo(a.date));
-    final lastDonation = donations.first;
+    final lastDonation = donations.reduce(
+      (a, b) => b.date.isAfter(a.date) ? b : a,
+    );
     final lastDate = normalizeDate(lastDonation.date);
 
     final cooldownDays = donationCooldownDays[lastDonation.type] ?? 60;

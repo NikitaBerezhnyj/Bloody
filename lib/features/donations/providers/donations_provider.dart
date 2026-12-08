@@ -1,3 +1,4 @@
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
@@ -43,7 +44,11 @@ class DonationsNotifier extends AsyncNotifier<List<Donation>> {
     final locale = ref.read(localeProvider).languageCode;
     final prefs = ref.read(sharedPrefsProvider);
     await NotificationService.rescheduleAll(donations, locale, prefs);
-    await WidgetService.updateWidget(donations: donations, locale: locale);
+    await WidgetService.updateWidget(
+      donations: donations,
+      user: await UserService.getUser(),
+      locale: locale,
+    );
     // Asked here, where there is something to be reminded of, not at launch.
     if (askPermission && donations.isNotEmpty && ref.read(remindersProvider)) {
       await NotificationService.requestPermission();

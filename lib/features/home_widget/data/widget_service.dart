@@ -1,3 +1,4 @@
+import 'package:bloody/features/profile/domain/user.dart';
 import 'dart:ui';
 
 import 'package:home_widget/home_widget.dart';
@@ -11,6 +12,7 @@ class WidgetService {
 
   static Future<void> updateWidget({
     required List<Donation> donations,
+    required User? user,
     required String locale,
   }) async {
     await HomeWidget.setAppGroupId(_appGroupId);
@@ -24,7 +26,7 @@ class WidgetService {
       daysText = '';
       labelText = _canDonateNow(locale);
     } else {
-      final daysLeft = await CalculationService.calculateDaysLeft(donations);
+      final daysLeft = CalculationService.calculateDaysLeft(donations, user);
 
       if (daysLeft <= 0) {
         showIcon = true;

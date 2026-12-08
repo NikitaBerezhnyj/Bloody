@@ -1,38 +1,31 @@
+import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/domain/calculation_service.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fake_db.dart';
 import 'helpers/fixtures.dart';
 
 void main() {
-  useFakeDatabase();
+  int daysLeft(List<Donation> donations, [User? user]) =>
+      CalculationService.calculateDaysLeft(donations, user ?? donor());
 
-  Future<int> daysLeft(List<Donation> donations) =>
-      CalculationService.calculateDaysLeft(donations);
-
-  test('is zero without donations or without a profile', () async {
-    expect(await daysLeft([]), 0);
-    expect(await daysLeft([donation(daysAgo(1))]), 0);
-  });
-
-  test('each type has its own cooldown', () async {
-    await UserService.saveUser(donor());
-
-    expect(await daysLeft([donation(daysAgo(10))]), 50);
-    expect(await daysLeft([donation(daysAgo(10), type: 'donationPlasma')]), 20);
+  test('is zero without donations or without a profile', () {
+    expect(daysLeft([]), 0);
     expect(
-      await daysLeft([donation(daysAgo(4), type: 'donationPlatelets')]),
-      10,
+      CalculationService.calculateDaysLeft([donation(daysAgo(1))], null),
+      0,
     );
-    expect(await daysLeft([donation(daysAgo(90))]), 0);
   });
 
-  test('the latest donation sets the cooldown', () async {
-    await UserService.saveUser(donor());
+  test('each type has its own cooldown', () {
+    expect(daysLeft([donation(daysAgo(10))]), 50);
+    expect(daysLeft([donation(daysAgo(10), type: 'donationPlasma')]), 20);
+    expect(daysLeft([donation(daysAgo(4), type: 'donationPlatelets')]), 10);
+    expect(daysLeft([donation(daysAgo(90))]), 0);
+  });
 
-    final left = await daysLeft([
+  test('the latest donation sets the cooldown', () {
+    final left = daysLeft([
       donation(daysAgo(40), type: 'donationPlasma'),
       donation(daysAgo(10)),
     ]);
@@ -42,11 +35,9 @@ void main() {
 
   // Across a whole year, so that some of these span a clock change wherever
   // the tests run.
-  test('counts calendar days whenever the last donation was', () async {
-    await UserService.saveUser(donor());
-
+  test('counts calendar days whenever the last donation was', () {
     for (var ago = 0; ago < 365; ago++) {
-      final left = await daysLeft([donation(daysAgo(ago))]);
+      final left = daysLeft([donation(daysAgo(ago))]);
       expect(left, ago < 60 ? 60 - ago : 0, reason: '$ago days ago');
     }
   });
@@ -55,16 +46,17 @@ void main() {
     for (final n in ago) donation(daysAgo(n)),
   ];
 
-  test('men wait out the year after five whole blood donations', () async {
-    await UserService.saveUser(donor());
-
-    expect(await daysLeft(wholeBlood([300, 200, 130, 70])), 0);
-    expect(await daysLeft(wholeBlood([300, 240, 180, 120, 70])), 65);
+  test('men wait out the year after five whole blood donations', () {
+    expect(daysLeft(wholeBlood([300, 200, 130, 70])), 0);
+    expect(daysLeft(wholeBlood([300, 240, 180, 120, 70])), 65);
   });
 
-  test('women wait out the year after four', () async {
-    await UserService.saveUser(donor(gender: 'female'));
+  test('women wait out the year after four', () {
+    final left = daysLeft(
+      wholeBlood([300, 200, 130, 70]),
+      donor(gender: 'female'),
+    );
 
-    expect(await daysLeft(wholeBlood([300, 200, 130, 70])), 65);
+    expect(left, 65);
   });
 }

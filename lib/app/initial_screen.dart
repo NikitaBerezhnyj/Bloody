@@ -1,3 +1,4 @@
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
@@ -31,7 +32,11 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
       locale: locale,
       prefs: prefs,
     );
-    await WidgetService.updateWidget(donations: donations, locale: locale);
+    await WidgetService.updateWidget(
+      donations: donations,
+      user: await UserService.getUser(),
+      locale: locale,
+    );
   }
 
   @override

@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 
 Donation donation(
   DateTime date, {
+  int? id,
   String type = 'donationWholeBlood',
   TimeOfDay time = const TimeOfDay(hour: 12, minute: 0),
-}) => Donation(date: date, time: time, type: type);
+}) => Donation(id: id, date: date, time: time, type: type);
 
 User donor({String gender = 'male', DateTime? birthday}) => User(
   name: 'Olena',

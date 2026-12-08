@@ -1,3 +1,4 @@
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/app/app.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
@@ -15,6 +16,7 @@ Future<void> widgetBackgroundCallback(Uri? uri) async {
   final prefs = await SharedPreferences.getInstance();
   await WidgetService.updateWidget(
     donations: donations,
+    user: await UserService.getUser(),
     locale: koloLanguageCode(prefs),
   );
 }
