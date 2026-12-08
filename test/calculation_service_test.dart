@@ -1,6 +1,6 @@
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/domain/calculation_service.dart';
-import 'package:bloody/services/user_service.dart';
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/fake_db.dart';

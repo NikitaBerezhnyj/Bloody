@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/user_provider.dart';
+import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
-import '../services/backup_service.dart';
-import '../l10n/app_localizations.dart';
+import 'package:bloody/services/backup_service.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/widgets/button.dart';
-import 'create_profile_screen.dart';
-import 'home_screen.dart';
-import 'settings_screen.dart';
+import 'package:bloody/features/profile/screens/create_profile_screen.dart';
+import 'package:bloody/screens/home_screen.dart';
+import 'package:bloody/screens/settings_screen.dart';
 
 class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});

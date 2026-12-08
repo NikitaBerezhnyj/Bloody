@@ -1,5 +1,5 @@
 import 'package:bloody/features/donations/domain/donation.dart';
-import 'package:bloody/models/user.dart';
+import 'package:bloody/features/profile/domain/user.dart';
 import 'package:flutter/material.dart';
 
 Donation donation(

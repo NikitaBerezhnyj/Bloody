@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../l10n/app_localizations.dart';
-import '../providers/user_provider.dart';
-import '../services/user_service.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/profile/providers/user_provider.dart';
+import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/core/widgets/header.dart';
-import '../widgets/profile/profile_form.dart';
-import 'home_screen.dart';
-import 'settings_screen.dart';
+import 'package:bloody/features/profile/widgets/profile_form.dart';
+import 'package:bloody/screens/home_screen.dart';
+import 'package:bloody/screens/settings_screen.dart';
 
 class CreateProfileScreen extends ConsumerWidget {
   const CreateProfileScreen({super.key});

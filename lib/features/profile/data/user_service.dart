@@ -1,5 +1,5 @@
 import 'package:bloody/core/db/database_service.dart';
-import '../models/user.dart';
+import 'package:bloody/features/profile/domain/user.dart';
 
 class UserService {
   static Future<User?> getUser() async {

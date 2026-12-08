@@ -4,7 +4,7 @@ import '../l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import '../providers/locale_provider.dart';
 import '../providers/theme_provider.dart';
-import '../providers/user_provider.dart';
+import 'package:bloody/features/profile/providers/user_provider.dart';
 import '../services/backup_service.dart';
 import 'package:bloody/core/widgets/header.dart';
 
