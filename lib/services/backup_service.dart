@@ -31,14 +31,14 @@ class BackupService {
 
   /// Returns null when the user cancels the file picker.
   static Future<bool?> importBackup() async {
-    final result = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    if (result == null || result.files.single.path == null) return null;
+    if (picked == null) return null;
 
     try {
-      final content = await File(result.files.single.path!).readAsString();
+      final content = utf8.decode(await picked.readAsBytes());
       final Map<String, dynamic> data = jsonDecode(content);
 
       if (!data.containsKey('users') || !data.containsKey('donations')) {
