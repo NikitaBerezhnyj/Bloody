@@ -1301,6 +1301,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I earned the achievement “{title}” in Bloody!'**
   String shareAchievementText(String title);
+
+  /// No description provided for @soonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can donate soon'**
+  String get soonTitle;
+
+  /// No description provided for @soonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow you can donate blood again.'**
+  String get soonBody;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can donate today'**
+  String get todayTitle;
+
+  /// No description provided for @todayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today you can donate blood again.'**
+  String get todayBody;
+
+  /// No description provided for @alreadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can donate now'**
+  String get alreadyTitle;
+
+  /// No description provided for @alreadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can already donate blood. Maybe it\'s time to plan your next donation.'**
+  String get alreadyBody;
+
+  /// No description provided for @longAgoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been a while'**
+  String get longAgoTitle;
+
+  /// No description provided for @longAgoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been a long time since your last donation. Maybe it\'s time to help again.'**
+  String get longAgoBody;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders about your next possible donation'**
+  String get reminderChannelDescription;
 }
 
 class _AppLocalizationsDelegate

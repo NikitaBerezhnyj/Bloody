@@ -321,5 +321,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "soonTitle": "You can donate soon",
+  "soonBody": "Tomorrow you can donate blood again.",
+  "todayTitle": "You can donate today",
+  "todayBody": "Today you can donate blood again.",
+  "alreadyTitle": "You can donate now",
+  "alreadyBody": "You can already donate blood. Maybe it's time to plan your next donation.",
+  "longAgoTitle": "It's been a while",
+  "longAgoBody": "It's been a long time since your last donation. Maybe it's time to help again.",
+  "reminderChannelName": "Donation reminders",
+  "reminderChannelDescription": "Reminders about your next possible donation"
 }

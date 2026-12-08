@@ -300,5 +300,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "soonTitle": "Pronto puedes donar",
+  "soonBody": "Mañana podrás donar sangre de nuevo.",
+  "todayTitle": "Puedes donar hoy",
+  "todayBody": "Hoy puedes donar sangre de nuevo.",
+  "alreadyTitle": "Ya puedes donar",
+  "alreadyBody": "Ya puedes donar sangre. Quizás es hora de planear tu próxima donación.",
+  "longAgoTitle": "Ha pasado mucho tiempo",
+  "longAgoBody": "Ha pasado mucho tiempo desde tu última donación. Quizás es hora de ayudar de nuevo.",
+  "reminderChannelName": "Recordatorios de donación",
+  "reminderChannelDescription": "Recordatorios sobre tu próxima donación posible"
 }

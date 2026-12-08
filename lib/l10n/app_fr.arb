@@ -298,5 +298,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "soonTitle": "Vous pourrez bientôt donner votre sang",
+  "soonBody": "Demain, vous pourrez à nouveau donner votre sang.",
+  "todayTitle": "Vous pouvez donner votre sang aujourd’hui",
+  "todayBody": "Aujourd’hui, vous pouvez à nouveau donner votre sang.",
+  "alreadyTitle": "Vous pouvez donner votre sang dès maintenant",
+  "alreadyBody": "Vous pouvez à nouveau donner votre sang. C’est peut-être le moment de planifier votre prochain don.",
+  "longAgoTitle": "Cela fait longtemps",
+  "longAgoBody": "Cela fait longtemps que vous n’avez pas donné votre sang. C’est peut-être le moment d’aider à nouveau.",
+  "reminderChannelName": "Rappels de don",
+  "reminderChannelDescription": "Rappels concernant la date de votre prochain don possible"
 }
