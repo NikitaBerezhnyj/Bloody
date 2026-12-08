@@ -40,6 +40,30 @@ void main() {
     expect(await achieved(), {'wholeBlood_1', 'wholeBlood_3'});
   });
 
+  test('each level carries its own title and description', () async {
+    final categories = await AchievementService.getAchievements(t);
+    String text(String category, int level) {
+      final a = categories[category]!.achievements.singleWhere(
+        (a) => a.level == level,
+      );
+      return '${a.title} | ${a.description}';
+    }
+
+    expect(
+      text('wholeBlood', 1),
+      '${t.achievementWholeBlood1} | ${t.achievementWholeBlood1Description}',
+    );
+    expect(
+      text('plasma', 25),
+      '${t.achievementPlasma25} | ${t.achievementPlasma25Description}',
+    );
+    expect(
+      text('platelets', 100),
+      '${t.achievementPlatelets100} | '
+      '${t.achievementPlatelets100Description}',
+    );
+  });
+
   test('giving all three types makes a universal donor', () async {
     await add(donation(ordinaryDay));
     await add(donation(ordinaryDay, type: 'donationPlasma'));
