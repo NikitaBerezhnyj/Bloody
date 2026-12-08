@@ -1,6 +1,6 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/core/widgets/header.dart';
 
 class RecommendationsScreen extends StatelessWidget {
   const RecommendationsScreen({super.key});
@@ -60,7 +60,7 @@ class RecommendationsScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppHeader(title: t.recommendationsTitle, showBackButton: true),
+      appBar: KoloAppBar(title: t.recommendationsTitle),
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         itemCount: recommendations.length,

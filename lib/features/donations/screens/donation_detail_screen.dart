@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
@@ -5,7 +6,6 @@ import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
 import 'package:bloody/core/widgets/button.dart';
-import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/core/widgets/detail_card.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
@@ -33,18 +33,19 @@ class DonationDetailScreen extends ConsumerWidget {
     final timeStr = formatTime(d.time);
 
     return Scaffold(
-      appBar: AppHeader(
+      appBar: KoloAppBar(
         title: t.detailsView,
-        showBackButton: true,
-        action: IconButton(
-          icon: const Icon(Icons.edit_outlined),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => EditDonationScreen(donation: donation),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => EditDonationScreen(donation: donation),
+              ),
             ),
           ),
-        ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

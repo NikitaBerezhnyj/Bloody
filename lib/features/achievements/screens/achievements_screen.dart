@@ -1,10 +1,10 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/core/widgets/section_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/achievements/providers/achievements_provider.dart';
 import 'package:bloody/features/achievements/widgets/achievement_tile.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/core/widgets/header.dart';
 
 class AchievementsScreen extends ConsumerWidget {
   const AchievementsScreen({super.key});
@@ -16,7 +16,7 @@ class AchievementsScreen extends ConsumerWidget {
     final achievementsAsync = ref.watch(achievementsProvider(localeCode));
 
     return Scaffold(
-      appBar: AppHeader(title: t.achievementsTitle, showBackButton: true),
+      appBar: KoloAppBar(title: t.achievementsTitle),
       body: achievementsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('${t.error}: $e')),

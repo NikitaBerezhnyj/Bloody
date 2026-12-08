@@ -1,10 +1,11 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/donations/providers/days_left_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
-import 'package:bloody/core/widgets/header.dart';
+import 'package:bloody/main.dart';
 import 'package:bloody/features/donations/widgets/donation_permission_dialog.dart';
 import 'package:bloody/features/home/widgets/nav_card.dart';
 import 'package:bloody/features/profile/screens/profile_screen.dart';
@@ -99,12 +100,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
 
     return Scaffold(
-      appBar: AppHeader(
-        showSettingsButton: true,
-        onSettings: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const SettingsScreen()),
-        ),
+      appBar: KoloAppBar(
+        title: 'Bloody',
+        mark: const KoloMark(BloodyApp.icon, size: 32, filled: true),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: KoloLocalizations.of(context).settingsTitle,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),

@@ -34,6 +34,7 @@ class BloodyApp extends ConsumerWidget {
   const BloodyApp({super.key});
 
   static const seed = Color(0xFFE53935);
+  static const icon = Icons.opacity_rounded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

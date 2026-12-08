@@ -1,9 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
-import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/core/widgets/progress_bar.dart';
 import 'package:bloody/features/donations/widgets/navigation_buttons.dart';
 import 'package:bloody/features/donations/widgets/steps/step_date_time.dart';
@@ -108,7 +108,7 @@ class _AddDonationScreenState extends ConsumerState<AddDonationScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppHeader(title: t.addDonation, showBackButton: true),
+      appBar: KoloAppBar(title: t.addDonation),
       body: Column(
         children: [
           ProgressBar(current: _currentStep, total: _totalSteps),

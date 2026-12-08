@@ -1,10 +1,10 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/core/widgets/button.dart';
-import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/features/donations/widgets/steps/step_date_time.dart';
 import 'package:bloody/features/donations/widgets/steps/step_donation_type.dart';
 import 'package:bloody/features/donations/widgets/steps/step_feeling.dart';
@@ -78,23 +78,29 @@ class _EditDonationScreenState extends ConsumerState<EditDonationScreen> {
     final t = AppLocalizations.of(context)!;
     final editing = _editingField != null;
 
-    return Scaffold(
-      appBar: AppHeader(
-        title: editing ? _fieldTitle(t, _editingField!) : t.editDonation,
-        showBackButton: true,
-        // на кроці редагування поля "назад" веде до підтвердження,
-        // а не одразу назовні з екрана
-        onBack: editing ? _backToConfirmation : null,
-      ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        child: KeyedSubtree(key: ValueKey(_editingField), child: _buildBody(t)),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        child: PrimaryButton(
-          label: editing ? t.done : t.save,
-          onPressed: editing ? _backToConfirmation : _save,
+    // While a field is open, back returns to the summary, not out of the screen.
+    return PopScope(
+      canPop: !editing,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backToConfirmation();
+      },
+      child: Scaffold(
+        appBar: KoloAppBar(
+          title: editing ? _fieldTitle(t, _editingField!) : t.editDonation,
+        ),
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: KeyedSubtree(
+            key: ValueKey(_editingField),
+            child: _buildBody(t),
+          ),
+        ),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          child: PrimaryButton(
+            label: editing ? t.done : t.save,
+            onPressed: editing ? _backToConfirmation : _save,
+          ),
         ),
       ),
     );

@@ -1,10 +1,10 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
-import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/features/donations/screens/donation_detail_screen.dart';
 import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
 
@@ -44,7 +44,7 @@ class JournalScreen extends ConsumerWidget {
     final donationsAsync = ref.watch(donationsProvider);
 
     return Scaffold(
-      appBar: AppHeader(title: t.journalTitle, showBackButton: true),
+      appBar: KoloAppBar(title: t.journalTitle),
       body: donationsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('${t.error}: $e')),

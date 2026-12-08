@@ -1,9 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/profile/data/user_service.dart';
-import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
@@ -15,14 +15,18 @@ class CreateProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppHeader(
+      appBar: KoloAppBar(
         title: t.createProfileTitle,
-        showBackButton: true,
-        showSettingsButton: true,
-        onSettings: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const SettingsScreen()),
-        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: KoloLocalizations.of(context).settingsTitle,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
       ),
       body: ProfileForm(
         onSave: (user) async {
