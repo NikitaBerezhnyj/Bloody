@@ -6,7 +6,7 @@ import '../providers/locale_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/user_provider.dart';
 import '../services/backup_service.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});

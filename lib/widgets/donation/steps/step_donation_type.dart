@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../constants/app_constants.dart';
+import 'package:bloody/core/constants/app_constants.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/donation_labels.dart';
 import '../selection_card.dart';

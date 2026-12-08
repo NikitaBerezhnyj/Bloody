@@ -3,7 +3,7 @@ import '../l10n/app_localizations.dart';
 import '../models/unlocked_achievement.dart';
 import '../services/achievement_service.dart';
 import '../services/widget_prompt_service.dart';
-import '../widgets/common/status_screen.dart';
+import 'package:bloody/core/widgets/status_screen.dart';
 import 'achievement_unlock_screen.dart';
 import 'journal_screen.dart';
 

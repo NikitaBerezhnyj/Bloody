@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/user_provider.dart';
 import '../services/user_service.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 import '../widgets/profile/profile_form.dart';
 import 'home_screen.dart';
 import 'settings_screen.dart';

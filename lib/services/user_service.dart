@@ -1,4 +1,4 @@
-import 'database_service.dart';
+import 'package:bloody/core/db/database_service.dart';
 import '../models/user.dart';
 
 class UserService {

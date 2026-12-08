@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/donations_provider.dart';
 import '../l10n/app_localizations.dart';
-import '../utils/date_formatters.dart';
+import 'package:bloody/core/utils/date_formatters.dart';
 import '../utils/donation_labels.dart';
-import '../widgets/common/button.dart';
-import '../widgets/common/header.dart';
-import '../widgets/donation/detail_card.dart';
-import '../widgets/common/detail_row.dart';
+import 'package:bloody/core/widgets/button.dart';
+import 'package:bloody/core/widgets/header.dart';
+import 'package:bloody/core/widgets/detail_card.dart';
+import 'package:bloody/core/widgets/detail_row.dart';
 import 'edit_donation_screen.dart';
 
 class DonationDetailScreen extends ConsumerWidget {

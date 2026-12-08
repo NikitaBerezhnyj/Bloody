@@ -1,7 +1,7 @@
-import '../constants/app_constants.dart';
+import 'package:bloody/core/constants/app_constants.dart';
 import '../models/donation.dart';
 import '../services/user_service.dart';
-import '../utils/date_formatters.dart';
+import 'package:bloody/core/utils/date_formatters.dart';
 
 class CalculationService {
   static const int maxWholeBloodMale = 5;

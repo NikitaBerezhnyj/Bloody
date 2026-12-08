@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../common/button.dart';
+import 'package:bloody/core/widgets/button.dart';
 import '../../l10n/app_localizations.dart';
 
 class NavigationButtons extends StatelessWidget {

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/donation.dart';
 import '../../utils/donation_labels.dart';
-import '../common/detail_row.dart';
-import '../common/section_label.dart';
-import '../donation/detail_card.dart';
+import 'package:bloody/core/widgets/detail_row.dart';
+import 'package:bloody/core/widgets/section_label.dart';
+import 'package:bloody/core/widgets/detail_card.dart';
 
 class YearsSection extends StatefulWidget {
   final List<Donation> donations;

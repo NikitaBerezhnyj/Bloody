@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/common/button.dart';
+import 'package:bloody/core/widgets/button.dart';
 
 class WidgetPromptScreen extends StatefulWidget {
   const WidgetPromptScreen({super.key});

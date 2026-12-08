@@ -4,7 +4,7 @@ import '../providers/user_provider.dart';
 import '../providers/donations_provider.dart';
 import '../services/backup_service.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/common/button.dart';
+import 'package:bloody/core/widgets/button.dart';
 import 'create_profile_screen.dart';
 import 'home_screen.dart';
 import 'settings_screen.dart';

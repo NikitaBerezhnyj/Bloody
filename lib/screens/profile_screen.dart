@@ -2,18 +2,18 @@ import 'package:bloody/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../constants/app_constants.dart';
+import 'package:bloody/core/constants/app_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/donations_provider.dart';
 import '../providers/user_provider.dart';
-import '../services/database_service.dart';
+import 'package:bloody/core/db/database_service.dart';
 import '../services/widget_prompt_service.dart';
 import '../services/widget_service.dart';
-import '../utils/date_formatters.dart';
-import '../widgets/common/button.dart';
-import '../widgets/common/detail_row.dart';
-import '../widgets/common/header.dart';
-import '../widgets/donation/detail_card.dart';
+import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:bloody/core/widgets/button.dart';
+import 'package:bloody/core/widgets/detail_row.dart';
+import 'package:bloody/core/widgets/header.dart';
+import 'package:bloody/core/widgets/detail_card.dart';
 import 'edit_profile_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {

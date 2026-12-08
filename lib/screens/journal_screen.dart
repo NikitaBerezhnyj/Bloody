@@ -1,10 +1,10 @@
-import 'package:bloody/utils/date_formatters.dart';
+import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/donations_provider.dart';
 import '../utils/donation_labels.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 import 'donation_detail_screen.dart';
 import 'edit_donation_screen.dart';
 

@@ -1,4 +1,4 @@
-import 'package:bloody/widgets/common/button.dart';
+import 'package:bloody/core/widgets/button.dart';
 import 'package:flutter/material.dart';
 import '../models/unlocked_achievement.dart';
 import '../l10n/app_localizations.dart';

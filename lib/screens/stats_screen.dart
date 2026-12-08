@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../models/donation_stats.dart';
 import '../providers/donations_provider.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 import '../widgets/stats/details_section.dart';
 import '../widgets/stats/years_section.dart';
 

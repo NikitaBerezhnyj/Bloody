@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:bloody/services/database_service.dart';
+import 'package:bloody/core/db/database_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

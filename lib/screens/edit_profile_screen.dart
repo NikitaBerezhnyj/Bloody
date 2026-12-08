@@ -4,7 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../models/user.dart';
 import '../providers/user_provider.dart';
 import '../services/user_service.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 import '../widgets/profile/profile_form.dart';
 
 class EditProfileScreen extends ConsumerWidget {

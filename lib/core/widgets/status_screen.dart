@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'button.dart';
+import 'package:bloody/core/widgets/button.dart';
 
 class StatusScreen extends StatelessWidget {
   final IconData icon;

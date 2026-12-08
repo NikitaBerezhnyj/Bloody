@@ -1,10 +1,10 @@
-import 'package:bloody/widgets/common/section_label.dart';
+import 'package:bloody/core/widgets/section_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/achievements_provider.dart';
 import '../widgets/achievement/achievement_tile.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 
 class AchievementsScreen extends ConsumerWidget {
   const AchievementsScreen({super.key});

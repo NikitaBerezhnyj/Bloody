@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/donation_stats.dart';
 import '../../utils/donation_labels.dart';
-import '../donation/detail_card.dart';
+import 'package:bloody/core/widgets/detail_card.dart';
 
 class SummarySection extends StatelessWidget {
   final DonationStats stats;

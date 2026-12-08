@@ -1,9 +1,9 @@
-import 'package:bloody/widgets/common/section_label.dart';
+import 'package:bloody/core/widgets/section_label.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/donation_stats.dart';
-import '../common/detail_row.dart';
-import '../donation/detail_card.dart';
+import 'package:bloody/core/widgets/detail_row.dart';
+import 'package:bloody/core/widgets/detail_card.dart';
 
 class DetailsSection extends StatelessWidget {
   final DonationStats stats;

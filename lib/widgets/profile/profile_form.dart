@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../constants/app_constants.dart';
+import 'package:bloody/core/constants/app_constants.dart';
 import '../../models/user.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/profile_validator.dart';
-import '../../widgets/common/button.dart';
-import '../../utils/date_formatters.dart';
+import 'package:bloody/core/widgets/button.dart';
+import 'package:bloody/core/utils/date_formatters.dart';
 
 class ProfileForm extends StatefulWidget {
   final User? initialUser;

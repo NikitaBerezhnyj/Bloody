@@ -4,7 +4,7 @@ import '../providers/days_left_provider.dart';
 import '../providers/donations_provider.dart';
 import '../providers/user_provider.dart';
 import '../services/widget_prompt_service.dart';
-import '../widgets/common/header.dart';
+import 'package:bloody/core/widgets/header.dart';
 import '../widgets/donation/donation_permission_dialog.dart';
 import '../widgets/home/nav_card.dart';
 import 'profile_screen.dart';
