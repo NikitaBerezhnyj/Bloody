@@ -14,27 +14,22 @@ class StatsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final donationsAsync = ref.watch(donationsProvider);
 
     return Scaffold(
       appBar: KoloAppBar(title: t.statsTitle),
       body: donationsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('${t.error}: $e')),
+        error: (_, _) =>
+            KoloErrorState(onRetry: () => ref.invalidate(donationsProvider)),
         data: (donations) {
           if (donations.isEmpty) {
             return Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.favorite_border,
-                    color: colorScheme.primary,
-                    size: 64,
-                  ),
-                  const SizedBox(height: 16),
+                  const KoloMark(Icons.favorite_rounded),
+                  const SizedBox(height: KoloSpace.lg),
                   Text(t.noDonations, textAlign: TextAlign.center),
                 ],
               ),

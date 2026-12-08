@@ -31,7 +31,10 @@ class ProfileScreen extends ConsumerWidget {
     return userAsync.when(
       loading: () =>
           const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (e, _) => Scaffold(body: Center(child: Text('${t.error}: $e'))),
+      error: (_, _) => Scaffold(
+        appBar: KoloAppBar(title: t.profileTitle),
+        body: KoloErrorState(onRetry: () => ref.invalidate(userProvider)),
+      ),
       data: (user) {
         if (user == null) {
           Future.microtask(() {
@@ -123,26 +126,14 @@ class ProfileScreen extends ConsumerWidget {
 
   Future<void> _confirmAndLogout(BuildContext context, WidgetRef ref) async {
     final t = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(t.logoutConfirmTitle),
-        content: Text(t.logoutConfirmContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(t.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.logout, style: TextStyle(color: colorScheme.primary)),
-          ),
-        ],
-      ),
+    final confirm = await showKoloConfirm(
+      context,
+      title: t.logoutConfirmTitle,
+      message: t.logoutConfirmContent,
+      confirmLabel: t.logout,
+      destructive: true,
     );
-    if (confirm != true) return;
+    if (!confirm) return;
 
     final db = await DatabaseService.getDatabase();
     await db.delete('users');

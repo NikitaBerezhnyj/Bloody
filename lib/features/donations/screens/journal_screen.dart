@@ -11,29 +11,14 @@ import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
 class JournalScreen extends ConsumerWidget {
   const JournalScreen({super.key});
 
-  Future<bool?> _confirmDelete(BuildContext context, AppLocalizations t) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(t.deleteDonation),
-        content: Text(t.deleteDonationContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(t.cancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: colorScheme.primary),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.delete),
-          ),
-        ],
-      ),
-    );
-  }
+  Future<bool> _confirmDelete(BuildContext context, AppLocalizations t) =>
+      showKoloConfirm(
+        context,
+        title: t.deleteDonation,
+        message: t.deleteDonationContent,
+        confirmLabel: KoloLocalizations.of(context).delete,
+        destructive: true,
+      );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,18 +32,15 @@ class JournalScreen extends ConsumerWidget {
       appBar: KoloAppBar(title: t.journalTitle),
       body: donationsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('${t.error}: $e')),
+        error: (_, _) =>
+            KoloErrorState(onRetry: () => ref.invalidate(donationsProvider)),
         data: (donations) => donations.isEmpty
             ? Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.book_outlined,
-                      color: colorScheme.primary,
-                      size: 64,
-                    ),
-                    const SizedBox(height: 16),
+                    const KoloMark(Icons.book_rounded),
+                    const SizedBox(height: KoloSpace.lg),
                     Text(t.noDonations, textAlign: TextAlign.center),
                   ],
                 ),

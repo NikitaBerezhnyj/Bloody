@@ -131,29 +131,15 @@ class DonationDetailScreen extends ConsumerWidget {
 
   Future<void> _confirmAndDelete(BuildContext context, WidgetRef ref) async {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(t.deleteDonationTitle),
-        content: Text(t.deleteDonationContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(t.cancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: colorScheme.primary),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.delete),
-          ),
-        ],
-      ),
+    final confirm = await showKoloConfirm(
+      context,
+      title: t.deleteDonationTitle,
+      message: t.deleteDonationContent,
+      confirmLabel: KoloLocalizations.of(context).delete,
+      destructive: true,
     );
 
-    if (confirm != true || !context.mounted) return;
+    if (!confirm || !context.mounted) return;
 
     await ref.read(donationsProvider.notifier).delete(donationId);
 

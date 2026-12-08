@@ -19,7 +19,9 @@ class AchievementsScreen extends ConsumerWidget {
       appBar: KoloAppBar(title: t.achievementsTitle),
       body: achievementsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('${t.error}: $e')),
+        error: (_, _) => KoloErrorState(
+          onRetry: () => ref.invalidate(achievementsProvider(localeCode)),
+        ),
         data: (achievements) => ListView(
           padding: const EdgeInsets.all(16),
           children: achievements.entries.map((entry) {
