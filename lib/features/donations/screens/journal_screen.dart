@@ -30,25 +30,21 @@ class JournalScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: KoloAppBar(title: t.journalTitle),
-      body: donationsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            KoloErrorState(onRetry: () => ref.invalidate(donationsProvider)),
+      body: KoloAsyncView(
+        value: donationsAsync,
+        loading: const KoloListSkeleton(),
+        onRetry: () => ref.invalidate(donationsProvider),
         data: (donations) => donations.isEmpty
-            ? Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const KoloMark(Icons.book_rounded),
-                    const SizedBox(height: KoloSpace.lg),
-                    Text(t.noDonations, textAlign: TextAlign.center),
-                  ],
-                ),
-              )
+            ? KoloEmptyState(icon: Icons.book_rounded, title: t.noDonations)
             : SafeArea(
                 top: false,
                 child: ListView.separated(
-                  padding: const EdgeInsets.all(KoloSpace.md),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: koloSidePadding(
+                      MediaQuery.sizeOf(context).width,
+                    ),
+                    vertical: KoloSpace.md,
+                  ),
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: KoloSpace.sm),
                   itemCount: donations.length,

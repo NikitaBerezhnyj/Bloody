@@ -32,7 +32,7 @@ class WelcomeScreen extends ConsumerWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: KoloAppBar(
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_rounded),
