@@ -114,7 +114,9 @@ class _AddDonationScreenState extends ConsumerState<AddDonationScreen> {
           ProgressBar(current: _currentStep, total: _totalSteps),
           Expanded(
             child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 250),
               child: KeyedSubtree(
                 key: ValueKey(_currentStep),
                 child: _buildStep(t),
