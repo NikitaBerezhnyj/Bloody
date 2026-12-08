@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import '../l10n/app_localizations.dart';
-import '../models/unlocked_achievement.dart';
-import '../services/achievement_service.dart';
-import '../services/widget_prompt_service.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/models/unlocked_achievement.dart';
+import 'package:bloody/services/achievement_service.dart';
+import 'package:bloody/services/widget_prompt_service.dart';
 import 'package:bloody/core/widgets/status_screen.dart';
-import 'achievement_unlock_screen.dart';
-import 'journal_screen.dart';
+import 'package:bloody/screens/achievement_unlock_screen.dart';
+import 'package:bloody/features/donations/screens/journal_screen.dart';
 
 class ThankYouScreen extends StatelessWidget {
   final int? newDonationId;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bloody/core/widgets/button.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 
 class NavigationButtons extends StatelessWidget {
   final int currentStep;

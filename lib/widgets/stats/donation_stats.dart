@@ -1,4 +1,4 @@
-import '../../models/donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 
 class DonationStats {

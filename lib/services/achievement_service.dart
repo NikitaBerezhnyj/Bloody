@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/achievement.dart';
 import '../models/achievement_category.dart';
-import '../models/donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 import '../models/user.dart';
-import 'donation_service.dart';
+import 'package:bloody/features/donations/data/donation_service.dart';
 import 'user_service.dart';
 import '../l10n/app_localizations.dart';
 

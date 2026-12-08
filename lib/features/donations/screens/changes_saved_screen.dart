@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../l10n/app_localizations.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/widgets/status_screen.dart';
 
 class ChangesSavedScreen extends StatelessWidget {

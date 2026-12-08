@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bloody/core/constants/app_constants.dart';
-import '../l10n/app_localizations.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 
 String typeLabel(AppLocalizations t, String key) => {
   for (var k in donationTypes)

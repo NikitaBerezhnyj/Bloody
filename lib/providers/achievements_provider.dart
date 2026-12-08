@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/achievement_category.dart';
 import '../services/achievement_service.dart';
 import '../l10n/app_localizations.dart';
-import 'donations_provider.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
 
 final achievementsProvider =
     FutureProvider.family<Map<String, AchievementCategory>, String>((

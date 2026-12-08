@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/donation.dart';
-import '../services/donation_service.dart';
-import '../services/notification_service.dart';
-import '../services/widget_service.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
+import 'package:bloody/features/donations/data/donation_service.dart';
+import 'package:bloody/services/notification_service.dart';
+import 'package:bloody/services/widget_service.dart';
 
 class DonationsNotifier extends AsyncNotifier<List<Donation>> {
   @override

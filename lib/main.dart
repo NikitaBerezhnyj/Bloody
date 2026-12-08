@@ -2,7 +2,7 @@ import 'package:bloody/providers/locale_provider.dart';
 import 'package:bloody/providers/theme_provider.dart';
 import 'package:bloody/screens/splash_screen.dart';
 import 'package:bloody/screens/welcome_screen.dart';
-import 'package:bloody/services/donation_service.dart';
+import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/services/notification_service.dart';
 import 'package:bloody/services/widget_service.dart';
 import 'package:bloody/theme/app_theme.dart';

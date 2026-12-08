@@ -1,7 +1,7 @@
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/models/donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/services/achievement_service.dart';
-import 'package:bloody/services/donation_service.dart';
+import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,5 +1,5 @@
 import 'package:bloody/core/utils/date_formatters.dart';
-import 'donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 
 class DonationStats {
   final int total;

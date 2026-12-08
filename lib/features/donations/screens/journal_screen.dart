@@ -1,12 +1,12 @@
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../l10n/app_localizations.dart';
-import '../providers/donations_provider.dart';
-import '../utils/donation_labels.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
+import 'package:bloody/features/donations/widgets/donation_labels.dart';
 import 'package:bloody/core/widgets/header.dart';
-import 'donation_detail_screen.dart';
-import 'edit_donation_screen.dart';
+import 'package:bloody/features/donations/screens/donation_detail_screen.dart';
+import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
 
 class JournalScreen extends ConsumerWidget {
   const JournalScreen({super.key});

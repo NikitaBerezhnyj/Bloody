@@ -1,5 +1,5 @@
 import 'package:bloody/core/db/database_service.dart';
-import '../models/donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 
 class DonationService {
   static Future<List<Donation>> getDonations() async {

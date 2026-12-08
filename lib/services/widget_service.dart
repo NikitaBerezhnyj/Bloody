@@ -1,6 +1,6 @@
 import 'package:home_widget/home_widget.dart';
-import '../models/donation.dart';
-import 'calculation_service.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
+import 'package:bloody/features/donations/domain/calculation_service.dart';
 
 class WidgetService {
   static const _appGroupId = 'com.nikitaberezhnyj.bloody';

@@ -4,7 +4,7 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:bloody/core/constants/app_constants.dart';
 import '../constants/notification_strings.dart';
-import '../models/donation.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();

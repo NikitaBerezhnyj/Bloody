@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import '../l10n/app_localizations.dart';
-import '../providers/donations_provider.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
 import '../providers/user_provider.dart';
 import 'package:bloody/core/db/database_service.dart';
 import '../services/widget_prompt_service.dart';

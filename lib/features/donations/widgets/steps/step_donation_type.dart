@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:bloody/core/constants/app_constants.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../utils/donation_labels.dart';
-import '../selection_card.dart';
-import '../step_wrapper.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/donations/widgets/donation_labels.dart';
+import 'package:bloody/features/donations/widgets/selection_card.dart';
+import 'package:bloody/features/donations/widgets/step_wrapper.dart';
 
 class StepDonationType extends StatelessWidget {
   final String? selected;

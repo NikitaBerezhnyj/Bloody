@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/user_provider.dart';
-import '../providers/donations_provider.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
 import '../services/backup_service.dart';
 import '../l10n/app_localizations.dart';
 import 'package:bloody/core/widgets/button.dart';

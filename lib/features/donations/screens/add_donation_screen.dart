@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../l10n/app_localizations.dart';
-import '../models/donation.dart';
-import '../providers/donations_provider.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/core/widgets/progress_bar.dart';
-import '../widgets/donation/navigation_buttons.dart';
-import '../widgets/donation/steps/step_date_time.dart';
-import '../widgets/donation/steps/step_donation_type.dart';
-import '../widgets/donation/steps/step_feeling.dart';
-import '../widgets/donation/steps/step_notes.dart';
-import '../widgets/donation/steps/step_confirmation.dart';
-import 'thank_you_screen.dart';
+import 'package:bloody/features/donations/widgets/navigation_buttons.dart';
+import 'package:bloody/features/donations/widgets/steps/step_date_time.dart';
+import 'package:bloody/features/donations/widgets/steps/step_donation_type.dart';
+import 'package:bloody/features/donations/widgets/steps/step_feeling.dart';
+import 'package:bloody/features/donations/widgets/steps/step_notes.dart';
+import 'package:bloody/features/donations/widgets/steps/step_confirmation.dart';
+import 'package:bloody/features/donations/screens/thank_you_screen.dart';
 
 class AddDonationScreen extends ConsumerStatefulWidget {
   const AddDonationScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:bloody/core/constants/app_constants.dart';
-import '../models/donation.dart';
-import '../services/user_service.dart';
+import 'package:bloody/features/donations/domain/donation.dart';
+import 'package:bloody/services/user_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 
 class CalculationService {

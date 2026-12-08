@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../l10n/app_localizations.dart';
-import '../step_wrapper.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/donations/widgets/step_wrapper.dart';
 
 class StepNotes extends StatelessWidget {
   final TextEditingController controller;
