@@ -74,7 +74,7 @@ class _HomeBannerState extends State<HomeBanner> {
     return Column(
       children: [
         SizedBox(
-          height: 120,
+          height: MediaQuery.textScalerOf(context).scale(120),
           child: PageView(
             controller: _controller,
             onPageChanged: (index) => setState(() => _currentPage = index),
@@ -149,12 +149,14 @@ class _BannerCard extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                text,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: highlighted
-                      ? colorScheme.onPrimaryContainer
-                      : colorScheme.onSurface,
+              child: SingleChildScrollView(
+                child: Text(
+                  text,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: highlighted
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.onSurface,
+                  ),
                 ),
               ),
             ),
