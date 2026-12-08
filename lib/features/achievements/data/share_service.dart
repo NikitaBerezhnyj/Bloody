@@ -1,8 +1,9 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:bloody/theme/app_theme.dart';
+import 'package:bloody/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:bloody/features/achievements/widgets/achievement_share_card.dart';
@@ -20,7 +21,7 @@ class ShareService {
     final widget = RepaintBoundary(
       key: repaintBoundaryKey,
       child: Theme(
-        data: buildAppTheme(Brightness.light),
+        data: koloTheme(seed: BloodyApp.seed, brightness: Brightness.light),
         child: Material(
           type: MaterialType.transparency,
           child: AchievementShareCard(
