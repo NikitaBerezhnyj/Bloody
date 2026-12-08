@@ -35,7 +35,12 @@ class StatsScreen extends ConsumerWidget {
           return SafeArea(
             top: false,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+              padding: EdgeInsets.fromLTRB(
+                koloSidePadding(MediaQuery.sizeOf(context).width),
+                16,
+                koloSidePadding(MediaQuery.sizeOf(context).width),
+                32,
+              ),
               children: [
                 SummarySection(stats: stats, t: t),
                 const SizedBox(height: 24),

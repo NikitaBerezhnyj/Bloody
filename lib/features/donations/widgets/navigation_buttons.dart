@@ -26,7 +26,10 @@ class NavigationButtons extends StatelessWidget {
     final isLast = currentStep == totalSteps - 1;
 
     return SafeArea(
-      minimum: const EdgeInsets.all(KoloSpace.md),
+      minimum: EdgeInsets.symmetric(
+        horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+        vertical: KoloSpace.md,
+      ),
       child: Row(
         children: [
           if (onBack != null) ...[

@@ -46,7 +46,9 @@ class WelcomeScreen extends ConsumerWidget {
       ),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
+          padding: EdgeInsets.symmetric(
+            horizontal: 32 + koloGutter(MediaQuery.sizeOf(context).width),
+          ),
           child: Column(
             children: [
               const Spacer(flex: 2),

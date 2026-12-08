@@ -19,7 +19,9 @@ class _WidgetPromptScreenState extends State<WidgetPromptScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
+          padding: EdgeInsets.symmetric(
+            horizontal: 32 + koloGutter(MediaQuery.sizeOf(context).width),
+          ),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
             child: _showInstructions

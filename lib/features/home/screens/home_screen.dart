@@ -115,7 +115,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(
+          horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+          vertical: 16,
+        ),
         children: [
           Text(t.welcomeUser(userName), style: theme.textTheme.headlineMedium),
           const SizedBox(height: 24),

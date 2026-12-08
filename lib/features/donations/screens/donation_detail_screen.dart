@@ -46,7 +46,10 @@ class DonationDetailScreen extends ConsumerWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(
+          horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+          vertical: 16,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -117,7 +120,10 @@ class DonationDetailScreen extends ConsumerWidget {
         ),
       ),
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.all(KoloSpace.md),
+        minimum: EdgeInsets.symmetric(
+          horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+          vertical: KoloSpace.md,
+        ),
         child: OutlinedButton(
           onPressed: () => _confirmAndDelete(context, ref),
           child: Text(t.deleteDonation),

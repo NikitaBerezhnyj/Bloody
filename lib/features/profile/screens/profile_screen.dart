@@ -61,7 +61,10 @@ class ProfileScreen extends ConsumerWidget {
           }
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.symmetric(
+              horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+              vertical: 16,
+            ),
             child: Column(
               children: [
                 Container(
@@ -109,7 +112,10 @@ class ProfileScreen extends ConsumerWidget {
       bottomNavigationBar: user == null
           ? null
           : SafeArea(
-              minimum: const EdgeInsets.all(KoloSpace.md),
+              minimum: EdgeInsets.symmetric(
+                horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+                vertical: KoloSpace.md,
+              ),
               child: OutlinedButton(
                 onPressed: () => _confirmAndLogout(context, ref),
                 child: Text(t.logout),

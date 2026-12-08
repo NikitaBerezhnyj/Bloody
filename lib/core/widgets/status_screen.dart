@@ -25,7 +25,11 @@ class StatusScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(KoloSpace.xl),
+            padding: EdgeInsets.symmetric(
+              horizontal:
+                  KoloSpace.xl + koloGutter(MediaQuery.sizeOf(context).width),
+              vertical: KoloSpace.xl,
+            ),
             child: Column(
               children: [
                 KoloMark(icon, filled: true),

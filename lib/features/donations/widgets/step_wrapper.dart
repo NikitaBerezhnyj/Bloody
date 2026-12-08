@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 class StepWrapper extends StatelessWidget {
@@ -13,7 +14,12 @@ class StepWrapper extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        padding: EdgeInsets.fromLTRB(
+          koloSidePadding(MediaQuery.sizeOf(context).width),
+          8,
+          koloSidePadding(MediaQuery.sizeOf(context).width),
+          16,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

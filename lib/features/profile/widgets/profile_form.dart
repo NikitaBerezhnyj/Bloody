@@ -152,7 +152,10 @@ class _ProfileFormState extends State<ProfileForm> {
         Expanded(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: KoloSpace.lg),
+              padding: EdgeInsets.symmetric(
+                horizontal:
+                    KoloSpace.lg + koloGutter(MediaQuery.sizeOf(context).width),
+              ),
               child: Form(
                 key: _formKey,
                 autovalidateMode: _autoValidate

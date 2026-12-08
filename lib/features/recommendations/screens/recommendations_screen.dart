@@ -64,7 +64,12 @@ class RecommendationsScreen extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: ListView.separated(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+            koloSidePadding(MediaQuery.sizeOf(context).width),
+            16,
+            koloSidePadding(MediaQuery.sizeOf(context).width),
+            32,
+          ),
           itemCount: recommendations.length,
           separatorBuilder: (_, _) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
