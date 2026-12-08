@@ -138,12 +138,6 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get skip;
 
-  /// No description provided for @share.
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get share;
-
   /// No description provided for @date.
   ///
   /// In en, this message translates to:
@@ -948,18 +942,6 @@ abstract class AppLocalizations {
   /// **'Drag the widget to a convenient spot'**
   String get widgetStep4;
 
-  /// No description provided for @achievementUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Achievement unlocked!'**
-  String get achievementUnlocked;
-
-  /// No description provided for @viewAllAchievements.
-  ///
-  /// In en, this message translates to:
-  /// **'View all achievements'**
-  String get viewAllAchievements;
-
   /// No description provided for @permissionDialogTitle.
   ///
   /// In en, this message translates to:
@@ -1337,12 +1319,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legend of rescue: one hundred donations — you are a true hero of humanity.'**
   String get achievementPlatelets100Description;
-
-  /// No description provided for @emptyDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'No description'**
-  String get emptyDescription;
 
   /// No description provided for @shareAchievementText.
   ///

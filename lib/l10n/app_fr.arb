@@ -6,7 +6,6 @@
   "done": "Terminé",
   "save": "Enregistrer",
   "skip": "Passer",
-  "share": "Partager",
   "date": "Date",
   "time": "Heure",
   "feeling": "État de santé",
@@ -233,8 +232,6 @@
   "widgetStep2": "Sélectionnez « Widgets » dans le menu qui apparaît.",
   "widgetStep3": "Recherchez « Bloody » dans la liste des widgets.",
   "widgetStep4": "Faites glisser le widget à l’endroit souhaité sur l’écran.",
-  "achievementUnlocked": "Succès débloqué !",
-  "viewAllAchievements": "Voir tous les succès",
   "permissionDialogTitle": "Autorisation de donner son sang",
   "permissionDialogDescription": "Vous avez plus de 65 ans. Disposez-vous d’une autorisation médicale pour donner votre sang ?",
   "month1": "Janv.",
@@ -298,7 +295,6 @@
   "achievementPlatelets25Description": "Maître des plaquettes : vingt-cinq dons, la maîtrise dans chaque goutte.",
   "achievementPlatelets50Description": "Gardien de la vie : cinquante dons de plaquettes, votre dévouement est impressionnant.",
   "achievementPlatelets100Description": "Légende du sauvetage : cent dons, vous êtes un véritable héros de l’humanité.",
-  "emptyDescription": "Aucune description",
   "shareAchievementText": "J’ai débloqué le succès « {title} » dans Bloody !",
   "@shareAchievementText": {
     "placeholders": {

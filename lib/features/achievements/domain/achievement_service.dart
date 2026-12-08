@@ -76,46 +76,49 @@ class AchievementService {
     return {
       'wholeBlood': AchievementCategory(
         name: t.donationWholeBlood,
-        icon: Icons.bloodtype_rounded,
-        achievements: _levelled('wholeBlood', wholeBlood.length, [
-          (t.achievementWholeBlood1, t.achievementWholeBlood1Description),
-          (t.achievementWholeBlood3, t.achievementWholeBlood3Description),
-          (t.achievementWholeBlood5, t.achievementWholeBlood5Description),
-          (t.achievementWholeBlood10, t.achievementWholeBlood10Description),
-          (t.achievementWholeBlood25, t.achievementWholeBlood25Description),
-          (t.achievementWholeBlood50, t.achievementWholeBlood50Description),
-          (t.achievementWholeBlood100, t.achievementWholeBlood100Description),
-        ]),
+        achievements: _levelled(
+          'wholeBlood',
+          Icons.bloodtype_rounded,
+          wholeBlood.length,
+          [
+            (t.achievementWholeBlood1, t.achievementWholeBlood1Description),
+            (t.achievementWholeBlood3, t.achievementWholeBlood3Description),
+            (t.achievementWholeBlood5, t.achievementWholeBlood5Description),
+            (t.achievementWholeBlood10, t.achievementWholeBlood10Description),
+            (t.achievementWholeBlood25, t.achievementWholeBlood25Description),
+            (t.achievementWholeBlood50, t.achievementWholeBlood50Description),
+            (t.achievementWholeBlood100, t.achievementWholeBlood100Description),
+          ],
+        ),
       ),
       'plasma': AchievementCategory(
         name: t.donationPlasma,
-        icon: Icons.opacity_rounded,
-        achievements: _levelled('plasma', plasma.length, [
-          (t.achievementPlasma1, t.achievementPlasma1Description),
-          (t.achievementPlasma3, t.achievementPlasma3Description),
-          (t.achievementPlasma5, t.achievementPlasma5Description),
-          (t.achievementPlasma10, t.achievementPlasma10Description),
-          (t.achievementPlasma25, t.achievementPlasma25Description),
-          (t.achievementPlasma50, t.achievementPlasma50Description),
-          (t.achievementPlasma100, t.achievementPlasma100Description),
-        ]),
+        achievements:
+            _levelled('plasma', Icons.opacity_rounded, plasma.length, [
+              (t.achievementPlasma1, t.achievementPlasma1Description),
+              (t.achievementPlasma3, t.achievementPlasma3Description),
+              (t.achievementPlasma5, t.achievementPlasma5Description),
+              (t.achievementPlasma10, t.achievementPlasma10Description),
+              (t.achievementPlasma25, t.achievementPlasma25Description),
+              (t.achievementPlasma50, t.achievementPlasma50Description),
+              (t.achievementPlasma100, t.achievementPlasma100Description),
+            ]),
       ),
       'platelets': AchievementCategory(
         name: t.donationPlatelets,
-        icon: Icons.healing_rounded,
-        achievements: _levelled('platelets', platelets.length, [
-          (t.achievementPlatelets1, t.achievementPlatelets1Description),
-          (t.achievementPlatelets3, t.achievementPlatelets3Description),
-          (t.achievementPlatelets5, t.achievementPlatelets5Description),
-          (t.achievementPlatelets10, t.achievementPlatelets10Description),
-          (t.achievementPlatelets25, t.achievementPlatelets25Description),
-          (t.achievementPlatelets50, t.achievementPlatelets50Description),
-          (t.achievementPlatelets100, t.achievementPlatelets100Description),
-        ]),
+        achievements:
+            _levelled('platelets', Icons.healing_rounded, platelets.length, [
+              (t.achievementPlatelets1, t.achievementPlatelets1Description),
+              (t.achievementPlatelets3, t.achievementPlatelets3Description),
+              (t.achievementPlatelets5, t.achievementPlatelets5Description),
+              (t.achievementPlatelets10, t.achievementPlatelets10Description),
+              (t.achievementPlatelets25, t.achievementPlatelets25Description),
+              (t.achievementPlatelets50, t.achievementPlatelets50Description),
+              (t.achievementPlatelets100, t.achievementPlatelets100Description),
+            ]),
       ),
       'other': AchievementCategory(
         name: t.achievementOtherTitle,
-        icon: Icons.emoji_events_rounded,
         achievements: _buildSpecialAchievements(
           donations,
           isUniversal:
@@ -132,6 +135,7 @@ class AchievementService {
   /// [texts] holds the title and description of each of [levels], in order.
   static List<Achievement> _levelled(
     String type,
+    IconData icon,
     int count,
     List<(String, String)> texts,
   ) => [
@@ -140,7 +144,9 @@ class AchievementService {
         id: '${type}_$level',
         title: texts[i].$1,
         description: texts[i].$2,
+        icon: icon,
         level: level,
+        count: count,
         achieved: count >= level,
       ),
   ];

@@ -3,17 +3,21 @@ import 'package:flutter/material.dart';
 class Achievement {
   final String id;
   final String title;
-  final int? level;
+  final String description;
+  final IconData icon;
   final bool achieved;
-  final String? description;
-  final IconData? icon;
+  final int? level;
+
+  /// Donations counted towards [level].
+  final int count;
 
   Achievement({
     required this.id,
     required this.title,
-    this.level,
+    required this.description,
+    required this.icon,
     required this.achieved,
-    this.description,
-    this.icon,
+    this.level,
+    this.count = 0,
   });
 }

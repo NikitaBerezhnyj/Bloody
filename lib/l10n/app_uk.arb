@@ -6,7 +6,6 @@
   "done": "Готово",
   "save": "Зберегти",
   "skip": "Пропустити",
-  "share": "Поділитись",
   "date": "Дата",
   "time": "Час",
   "feeling": "Самопочуття",
@@ -235,8 +234,6 @@
   "widgetStep2": "Оберіть «Віджети» в меню що з'явилось",
   "widgetStep3": "Знайдіть «Bloody» у списку віджетів",
   "widgetStep4": "Перетягніть віджет на зручне місце екрану",
-  "achievementUnlocked": "Досягнення розблоковано!",
-  "viewAllAchievements": "Переглянути всі досягнення",
   "permissionDialogTitle": "Дозвіл на здачу крові",
   "permissionDialogDescription": "Вам понад 65 років. Чи маєте ви медичний дозвіл на здачу крові?",
   "month1": "Січ",
@@ -300,7 +297,6 @@
   "achievementPlatelets25Description": "Тромбо-майстер: двадцять п'ять донацій – майстерність у кожній краплі.",
   "achievementPlatelets50Description": "Вартовий життя: півсотні донацій тромбоцитів – твоя відданість вражає.",
   "achievementPlatelets100Description": "Легенда порятунку: сто донацій – ти справжній герой людства.",
-  "emptyDescription": "Без опису",
   "shareAchievementText": "Я здобув досягнення «{title}» у Bloody!",
   "@shareAchievementText": {
     "placeholders": {

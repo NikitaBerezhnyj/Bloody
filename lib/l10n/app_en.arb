@@ -6,7 +6,6 @@
   "done": "Done",
   "save": "Save",
   "skip": "Skip",
-  "share": "Share",
   "date": "Date",
   "time": "Time",
   "feeling": "Feeling",
@@ -235,8 +234,6 @@
   "widgetStep2": "Select 'Widgets' from the menu",
   "widgetStep3": "Find 'Bloody' in the widget list",
   "widgetStep4": "Drag the widget to a convenient spot",
-  "achievementUnlocked": "Achievement unlocked!",
-  "viewAllAchievements": "View all achievements",
   "permissionDialogTitle": "Blood donation permission",
   "permissionDialogDescription": "You are over 65. Do you have medical permission to donate blood?",
   "month1": "Jan",
@@ -300,7 +297,6 @@
   "achievementPlatelets25Description": "Thrombo-master: twenty-five donations — mastery in every drop.",
   "achievementPlatelets50Description": "Life guard: fifty platelet donations — your dedication impresses.",
   "achievementPlatelets100Description": "Legend of rescue: one hundred donations — you are a true hero of humanity.",
-  "emptyDescription": "No description",
   "shareAchievementText": "I earned the achievement “{title}” in Bloody!",
   "@shareAchievementText": {
     "placeholders": {

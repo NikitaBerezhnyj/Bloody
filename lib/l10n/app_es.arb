@@ -6,7 +6,6 @@
   "done": "Listo",
   "save": "Guardar",
   "skip": "Saltar",
-  "share": "Compartir",
   "date": "Fecha",
   "time": "Hora",
   "feeling": "Estado",
@@ -235,8 +234,6 @@
   "widgetStep2": "Selecciona 'Widgets' en el menú que aparece",
   "widgetStep3": "Encuentra 'Bloody' en la lista de widgets",
   "widgetStep4": "Arrastra el widget a la ubicación deseada",
-  "achievementUnlocked": "¡Logro desbloqueado!",
-  "viewAllAchievements": "Ver todos los logros",
   "permissionDialogTitle": "Permiso para donar sangre",
   "permissionDialogDescription": "Tienes más de 65 años. ¿Tienes permiso médico para donar sangre?",
   "month1": "Ene",
@@ -300,7 +297,6 @@
   "achievementPlatelets25Description": "Maestro trombo: veinticinco donaciones — maestría en cada gota.",
   "achievementPlatelets50Description": "Guardia de la vida: cincuenta donaciones de plaquetas — tu dedicación impresiona.",
   "achievementPlatelets100Description": "Leyenda del rescate: cien donaciones — eres un verdadero héroe de la humanidad.",
-  "emptyDescription": "Sin descripción",
   "shareAchievementText": "¡He conseguido el logro «{title}» en Bloody!",
   "@shareAchievementText": {
     "placeholders": {
