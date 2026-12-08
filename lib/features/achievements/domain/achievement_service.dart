@@ -31,155 +31,127 @@ class AchievementService {
   ) async {
     final donations = await DonationService.getDonations();
     final user = await UserService.getUser();
+    return _categories(donations, user, t);
+  }
 
-    final Map<String, List<Donation>> donationsByType = {
-      'wholeBlood': donations
-          .where((d) => d.type == 'donationWholeBlood')
-          .toList(),
-      'plasma': donations.where((d) => d.type == 'donationPlasma').toList(),
-      'platelets': donations
-          .where((d) => d.type == 'donationPlatelets')
-          .toList(),
+  static Future<List<Achievement>> getNewlyUnlocked(
+    AppLocalizations t,
+    int? excludeId,
+  ) async {
+    final donations = await DonationService.getDonations();
+    final user = await UserService.getUser();
+
+    Iterable<Achievement> achieved(List<Donation> donations) => _categories(
+      donations,
+      user,
+      t,
+    ).values.expand((c) => c.achievements).where((a) => a.achieved);
+
+    final before = {
+      for (final a in achieved([
+        for (final d in donations)
+          if (d.id != excludeId) d,
+      ]))
+        a.id,
     };
 
-    final Map<String, AchievementCategory> achievements = {};
-
-    achievements['wholeBlood'] = AchievementCategory(
-      name: t.donationWholeBlood,
-      icon: Icons.bloodtype,
-      achievements: _buildAchievementsForType(
-        donationsByType['wholeBlood']!.length,
-        'wholeBlood',
-        t,
-      ),
-    );
-
-    achievements['plasma'] = AchievementCategory(
-      name: t.donationPlasma,
-      icon: Icons.opacity,
-      achievements: _buildAchievementsForType(
-        donationsByType['plasma']!.length,
-        'plasma',
-        t,
-      ),
-    );
-
-    achievements['platelets'] = AchievementCategory(
-      name: t.donationPlatelets,
-      icon: Icons.healing,
-      achievements: _buildAchievementsForType(
-        donationsByType['platelets']!.length,
-        'platelets',
-        t,
-      ),
-    );
-
-    achievements['other'] = AchievementCategory(
-      name: t.achievementOtherTitle,
-      icon: Icons.emoji_events,
-      achievements: _buildSpecialAchievements(
-        donations,
-        donationsByType,
-        user,
-        t,
-      ),
-    );
-
-    return achievements;
+    return [
+      for (final a in achieved(donations))
+        if (!before.contains(a.id)) a,
+    ];
   }
 
-  static String _getAchievementDescription(
-    AppLocalizations t,
-    String type,
-    int level,
-  ) {
-    switch (type) {
-      case 'wholeBlood':
-        switch (level) {
-          case 1:
-            return t.achievementWholeBlood1Description;
-          case 3:
-            return t.achievementWholeBlood3Description;
-          case 5:
-            return t.achievementWholeBlood5Description;
-          case 10:
-            return t.achievementWholeBlood10Description;
-          case 25:
-            return t.achievementWholeBlood25Description;
-          case 50:
-            return t.achievementWholeBlood50Description;
-          case 100:
-            return t.achievementWholeBlood100Description;
-        }
-        break;
-      case 'plasma':
-        switch (level) {
-          case 1:
-            return t.achievementPlasma1Description;
-          case 3:
-            return t.achievementPlasma3Description;
-          case 5:
-            return t.achievementPlasma5Description;
-          case 10:
-            return t.achievementPlasma10Description;
-          case 25:
-            return t.achievementPlasma25Description;
-          case 50:
-            return t.achievementPlasma50Description;
-          case 100:
-            return t.achievementPlasma100Description;
-        }
-        break;
-      case 'platelets':
-        switch (level) {
-          case 1:
-            return t.achievementPlatelets1Description;
-          case 3:
-            return t.achievementPlatelets3Description;
-          case 5:
-            return t.achievementPlatelets5Description;
-          case 10:
-            return t.achievementPlatelets10Description;
-          case 25:
-            return t.achievementPlatelets25Description;
-          case 50:
-            return t.achievementPlatelets50Description;
-          case 100:
-            return t.achievementPlatelets100Description;
-        }
-        break;
-    }
-    return '';
-  }
-
-  static List<Achievement> _buildAchievementsForType(
-    int count,
-    String type,
-    AppLocalizations t,
-  ) {
-    return levels.map((level) {
-      return Achievement(
-        id: '${type}_$level',
-        title: _getAchievementTitle(t, type, level),
-        level: level,
-        achieved: count >= level,
-        description: _getAchievementDescription(t, type, level),
-      );
-    }).toList();
-  }
-
-  static List<Achievement> _buildSpecialAchievements(
+  static Map<String, AchievementCategory> _categories(
     List<Donation> donations,
-    Map<String, List<Donation>> donationsByType,
     User? user,
     AppLocalizations t,
   ) {
-    final achievements = <Achievement>[];
+    List<Donation> ofType(String type) =>
+        donations.where((d) => d.type == type).toList();
 
-    final hasWholeBlood = donationsByType['wholeBlood']!.isNotEmpty;
-    final hasPlasma = donationsByType['plasma']!.isNotEmpty;
-    final hasPlatelets = donationsByType['platelets']!.isNotEmpty;
-    final isUniversal = hasWholeBlood && hasPlasma && hasPlatelets;
+    final wholeBlood = ofType('donationWholeBlood');
+    final plasma = ofType('donationPlasma');
+    final platelets = ofType('donationPlatelets');
+
+    return {
+      'wholeBlood': AchievementCategory(
+        name: t.donationWholeBlood,
+        icon: Icons.bloodtype,
+        achievements: _levelled('wholeBlood', wholeBlood.length, [
+          (t.achievementWholeBlood1, t.achievementWholeBlood1Description),
+          (t.achievementWholeBlood3, t.achievementWholeBlood3Description),
+          (t.achievementWholeBlood5, t.achievementWholeBlood5Description),
+          (t.achievementWholeBlood10, t.achievementWholeBlood10Description),
+          (t.achievementWholeBlood25, t.achievementWholeBlood25Description),
+          (t.achievementWholeBlood50, t.achievementWholeBlood50Description),
+          (t.achievementWholeBlood100, t.achievementWholeBlood100Description),
+        ]),
+      ),
+      'plasma': AchievementCategory(
+        name: t.donationPlasma,
+        icon: Icons.opacity,
+        achievements: _levelled('plasma', plasma.length, [
+          (t.achievementPlasma1, t.achievementPlasma1Description),
+          (t.achievementPlasma3, t.achievementPlasma3Description),
+          (t.achievementPlasma5, t.achievementPlasma5Description),
+          (t.achievementPlasma10, t.achievementPlasma10Description),
+          (t.achievementPlasma25, t.achievementPlasma25Description),
+          (t.achievementPlasma50, t.achievementPlasma50Description),
+          (t.achievementPlasma100, t.achievementPlasma100Description),
+        ]),
+      ),
+      'platelets': AchievementCategory(
+        name: t.donationPlatelets,
+        icon: Icons.healing,
+        achievements: _levelled('platelets', platelets.length, [
+          (t.achievementPlatelets1, t.achievementPlatelets1Description),
+          (t.achievementPlatelets3, t.achievementPlatelets3Description),
+          (t.achievementPlatelets5, t.achievementPlatelets5Description),
+          (t.achievementPlatelets10, t.achievementPlatelets10Description),
+          (t.achievementPlatelets25, t.achievementPlatelets25Description),
+          (t.achievementPlatelets50, t.achievementPlatelets50Description),
+          (t.achievementPlatelets100, t.achievementPlatelets100Description),
+        ]),
+      ),
+      'other': AchievementCategory(
+        name: t.achievementOtherTitle,
+        icon: Icons.emoji_events,
+        achievements: _buildSpecialAchievements(
+          donations,
+          isUniversal:
+              wholeBlood.isNotEmpty &&
+              plasma.isNotEmpty &&
+              platelets.isNotEmpty,
+          user: user,
+          t: t,
+        ),
+      ),
+    };
+  }
+
+  /// [texts] holds the title and description of each of [levels], in order.
+  static List<Achievement> _levelled(
+    String type,
+    int count,
+    List<(String, String)> texts,
+  ) => [
+    for (final (i, level) in levels.indexed)
+      Achievement(
+        id: '${type}_$level',
+        title: texts[i].$1,
+        description: texts[i].$2,
+        level: level,
+        achieved: count >= level,
+      ),
+  ];
+
+  static List<Achievement> _buildSpecialAchievements(
+    List<Donation> donations, {
+    required bool isUniversal,
+    required User? user,
+    required AppLocalizations t,
+  }) {
+    final achievements = <Achievement>[];
 
     achievements.add(
       Achievement(
@@ -228,127 +200,5 @@ class AchievementService {
     );
 
     return achievements;
-  }
-
-  static String _getAchievementTitle(
-    AppLocalizations t,
-    String type,
-    int level,
-  ) {
-    switch (type) {
-      case 'wholeBlood':
-        switch (level) {
-          case 1:
-            return t.achievementWholeBlood1;
-          case 3:
-            return t.achievementWholeBlood3;
-          case 5:
-            return t.achievementWholeBlood5;
-          case 10:
-            return t.achievementWholeBlood10;
-          case 25:
-            return t.achievementWholeBlood25;
-          case 50:
-            return t.achievementWholeBlood50;
-          case 100:
-            return t.achievementWholeBlood100;
-        }
-        break;
-      case 'plasma':
-        switch (level) {
-          case 1:
-            return t.achievementPlasma1;
-          case 3:
-            return t.achievementPlasma3;
-          case 5:
-            return t.achievementPlasma5;
-          case 10:
-            return t.achievementPlasma10;
-          case 25:
-            return t.achievementPlasma25;
-          case 50:
-            return t.achievementPlasma50;
-          case 100:
-            return t.achievementPlasma100;
-        }
-        break;
-      case 'platelets':
-        switch (level) {
-          case 1:
-            return t.achievementPlatelets1;
-          case 3:
-            return t.achievementPlatelets3;
-          case 5:
-            return t.achievementPlatelets5;
-          case 10:
-            return t.achievementPlatelets10;
-          case 25:
-            return t.achievementPlatelets25;
-          case 50:
-            return t.achievementPlatelets50;
-          case 100:
-            return t.achievementPlatelets100;
-        }
-        break;
-    }
-    return '';
-  }
-
-  static Future<List<Achievement>> getNewlyUnlocked(
-    AppLocalizations t,
-    int? excludeId,
-  ) async {
-    final allDonations = await DonationService.getDonations();
-    final user = await UserService.getUser();
-
-    final previousDonations = allDonations
-        .where((d) => d.id != excludeId)
-        .toList();
-
-    final before = _getAllAchievements(previousDonations, user, t);
-    final after = _getAllAchievements(allDonations, user, t);
-
-    final newlyUnlocked = <Achievement>[];
-
-    for (final afterAch in after) {
-      final beforeAch = before.firstWhere(
-        (b) => b.id == afterAch.id,
-        orElse: () =>
-            Achievement(id: '', title: '', achieved: false, description: ''),
-      );
-
-      if (!beforeAch.achieved && afterAch.achieved) {
-        newlyUnlocked.add(afterAch);
-      }
-    }
-
-    return newlyUnlocked;
-  }
-
-  static List<Achievement> _getAllAchievements(
-    List<Donation> donations,
-    User? user,
-    AppLocalizations t,
-  ) {
-    final byType = {
-      'wholeBlood': donations
-          .where((d) => d.type == 'donationWholeBlood')
-          .toList(),
-      'plasma': donations.where((d) => d.type == 'donationPlasma').toList(),
-      'platelets': donations
-          .where((d) => d.type == 'donationPlatelets')
-          .toList(),
-    };
-
-    return [
-      ..._buildAchievementsForType(
-        byType['wholeBlood']!.length,
-        'wholeBlood',
-        t,
-      ),
-      ..._buildAchievementsForType(byType['plasma']!.length, 'plasma', t),
-      ..._buildAchievementsForType(byType['platelets']!.length, 'platelets', t),
-      ..._buildSpecialAchievements(donations, byType, user, t),
-    ];
   }
 }
