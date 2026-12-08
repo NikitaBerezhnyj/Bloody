@@ -14,10 +14,7 @@ class StepNotes extends StatelessWidget {
       title: t.notesOptional,
       child: TextFormField(
         controller: controller,
-        decoration: InputDecoration(
-          hintText: t.notesHint,
-          border: const OutlineInputBorder(),
-        ),
+        decoration: InputDecoration(hintText: t.notesHint),
         maxLines: 5,
         autofocus: true,
       ),
