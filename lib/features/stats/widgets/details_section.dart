@@ -1,7 +1,7 @@
 import 'package:bloody/core/widgets/section_label.dart';
 import 'package:flutter/material.dart';
-import '../../l10n/app_localizations.dart';
-import '../../models/donation_stats.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/stats/domain/donation_stats.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/core/widgets/detail_card.dart';
 

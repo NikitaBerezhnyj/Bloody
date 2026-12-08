@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../l10n/app_localizations.dart';
-import '../../models/donation_stats.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/stats/domain/donation_stats.dart';
 
 class HeroSection extends StatelessWidget {
   final DonationStats stats;

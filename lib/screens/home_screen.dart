@@ -9,7 +9,7 @@ import 'package:bloody/features/donations/widgets/donation_permission_dialog.dar
 import '../widgets/home/nav_card.dart';
 import 'package:bloody/features/profile/screens/profile_screen.dart';
 import 'package:bloody/features/donations/screens/journal_screen.dart';
-import 'stats_screen.dart';
+import 'package:bloody/features/stats/screens/stats_screen.dart';
 import 'recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import '../widgets/home/home_banner.dart';

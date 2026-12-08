@@ -1,12 +1,12 @@
-import 'package:bloody/widgets/stats/summary_section.dart';
+import 'package:bloody/features/stats/widgets/summary_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../l10n/app_localizations.dart';
-import '../models/donation_stats.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/stats/domain/donation_stats.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/core/widgets/header.dart';
-import '../widgets/stats/details_section.dart';
-import '../widgets/stats/years_section.dart';
+import 'package:bloody/features/stats/widgets/details_section.dart';
+import 'package:bloody/features/stats/widgets/years_section.dart';
 
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
