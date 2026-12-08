@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/donations/screens/edit_donation_screen.dart';

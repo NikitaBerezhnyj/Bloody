@@ -10,7 +10,7 @@ import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
-import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/profile/screens/edit_profile_screen.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';

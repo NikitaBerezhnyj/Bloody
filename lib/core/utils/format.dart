@@ -8,6 +8,3 @@ String formatTime(BuildContext context, TimeOfDay time) =>
       time,
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
-
-DateTime normalizeDate(DateTime date) =>
-    DateTime(date.year, date.month, date.day);

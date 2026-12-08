@@ -1,4 +1,4 @@
-import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:bloody/core/utils/format.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';

@@ -4,7 +4,7 @@ import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/domain/profile_validator.dart';
-import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:bloody/core/utils/format.dart';
 
 class ProfileForm extends StatefulWidget {
   final User? initialUser;

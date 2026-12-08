@@ -1,7 +1,7 @@
 import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
-import 'package:bloody/core/utils/date_formatters.dart';
+import 'package:flutter/material.dart' show DateUtils;
 
 class CalculationService {
   static const int maxWholeBloodMale = 5;
@@ -22,7 +22,7 @@ class CalculationService {
     final lastDonation = donations.reduce(
       (a, b) => b.date.isAfter(a.date) ? b : a,
     );
-    final lastDate = normalizeDate(lastDonation.date);
+    final lastDate = DateUtils.dateOnly(lastDonation.date);
 
     final cooldownDays = donationCooldownDays[lastDonation.type] ?? 60;
 
@@ -34,7 +34,7 @@ class CalculationService {
         .where(
           (d) =>
               d.type == wholeBloodType &&
-              normalizeDate(d.date).isAfter(oneYearAgo),
+              DateUtils.dateOnly(d.date).isAfter(oneYearAgo),
         )
         .toList();
 
@@ -46,7 +46,7 @@ class CalculationService {
 
     if (wholeBloodDonations.length >= maxWholeBlood) {
       final oldest = wholeBloodDonations.reduce(
-        (a, b) => normalizeDate(a.date).isBefore(b.date) ? a : b,
+        (a, b) => DateUtils.dateOnly(a.date).isBefore(b.date) ? a : b,
       );
 
       nextByYearLimit = _daysAfter(oldest.date, 365);
