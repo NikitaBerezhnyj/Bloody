@@ -39,7 +39,6 @@
       }
     }
   },
-  "error": "Error",
   "welcomeSubtitle": "Track your blood donations",
   "createProfile": "Create profile",
   "restoreFromBackup": "Restore from file",
@@ -223,6 +222,7 @@
   "recRestrictions6": "Consult a doctor before donating if you regularly take any medication",
   "backupTitle": "Backup",
   "exportBackup": "Export",
+  "exportError": "Couldn't export the backup",
   "importBackup": "Import",
   "importSuccess": "Data restored successfully",
   "importError": "Error: invalid file format",

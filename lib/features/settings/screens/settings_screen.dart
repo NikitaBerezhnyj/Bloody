@@ -20,11 +20,11 @@ class _BackupSection extends ConsumerWidget {
   Future<void> _export(BuildContext context, AppLocalizations t) async {
     try {
       await BackupService.exportBackup(context);
-    } catch (e) {
+    } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('${t.error}: $e')));
+      ).showSnackBar(SnackBar(content: Text(t.exportError)));
     }
   }
 

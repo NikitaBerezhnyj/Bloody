@@ -39,7 +39,6 @@
       }
     }
   },
-  "error": "Error",
   "welcomeSubtitle": "Sigue tus donaciones de sangre",
   "createProfile": "Crear perfil",
   "restoreFromBackup": "Restaurar desde archivo",
@@ -223,6 +222,7 @@
   "recRestrictions6": "Consulta con un médico si tomas algún medicamento de forma regular",
   "backupTitle": "Copia de seguridad",
   "exportBackup": "Exportar",
+  "exportError": "No se pudo exportar la copia",
   "importBackup": "Importar",
   "importSuccess": "Datos restaurados correctamente",
   "importError": "Error: formato de archivo incorrecto",

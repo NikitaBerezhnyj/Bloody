@@ -39,7 +39,6 @@
       }
     }
   },
-  "error": "Erreur",
   "welcomeSubtitle": "Suivez vos dons de sang",
   "createProfile": "Créer un profil",
   "restoreFromBackup": "Restaurer à partir d’un fichier",
@@ -221,6 +220,7 @@
   "recRestrictions6": "Consultez un médecin avant le don si vous prenez régulièrement des médicaments.",
   "backupTitle": "Sauvegarde",
   "exportBackup": "Exporter",
+  "exportError": "Impossible d'exporter la sauvegarde",
   "importBackup": "Importer",
   "importSuccess": "Données restaurées avec succès",
   "importError": "Erreur : format de fichier invalide",

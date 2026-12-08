@@ -210,12 +210,6 @@ abstract class AppLocalizations {
   /// **'{count} days ago'**
   String daysAgoMany(int count);
 
-  /// No description provided for @error.
-  ///
-  /// In en, this message translates to:
-  /// **'Error'**
-  String get error;
-
   /// No description provided for @welcomeSubtitle.
   ///
   /// In en, this message translates to:
@@ -875,6 +869,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export'**
   String get exportBackup;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export the backup'**
+  String get exportError;
 
   /// No description provided for @importBackup.
   ///
