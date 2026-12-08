@@ -1,6 +1,8 @@
+import 'package:kolo_backup/kolo_backup.dart';
 import 'dart:math';
 
-import 'package:bloody/features/achievements/data/share_service.dart';
+import 'package:bloody/app/app.dart';
+import 'package:bloody/features/achievements/widgets/achievement_share_card.dart';
 import 'package:bloody/features/achievements/domain/achievement.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -106,10 +108,27 @@ String achievementCategoryName(AppLocalizations t, String category) =>
     };
 
 void shareAchievement(BuildContext context, KoloAchievement achievement) {
-  ShareService.shareAchievement(
-    context: context,
-    icon: achievement.icon,
-    title: achievement.title,
-    description: achievement.description,
+  final t = AppLocalizations.of(context)!;
+
+  Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => KoloShareCardScreen(
+        title: t.shareAchievementTitle,
+        fileName: 'bloody_achievement',
+        text: t.shareAchievementText(achievement.title),
+        card: Theme(
+          data: koloTheme(seed: BloodyApp.seed, brightness: Brightness.light),
+          child: Material(
+            type: MaterialType.transparency,
+            child: AchievementShareCard(
+              icon: achievement.icon,
+              title: achievement.title,
+              description: achievement.description,
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }

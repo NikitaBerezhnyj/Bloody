@@ -331,5 +331,6 @@
   "longAgoTitle": "It's been a while",
   "longAgoBody": "It's been a long time since your last donation. Maybe it's time to help again.",
   "reminderChannelName": "Donation reminders",
-  "reminderChannelDescription": "Reminders about your next possible donation"
+  "reminderChannelDescription": "Reminders about your next possible donation",
+  "shareAchievementTitle": "Share achievement"
 }

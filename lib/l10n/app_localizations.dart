@@ -1361,6 +1361,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders about your next possible donation'**
   String get reminderChannelDescription;
+
+  /// No description provided for @shareAchievementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share achievement'**
+  String get shareAchievementTitle;
 }
 
 class _AppLocalizationsDelegate

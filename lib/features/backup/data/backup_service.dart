@@ -1,73 +1,50 @@
-import 'dart:convert';
-import 'dart:io';
-import 'package:file_picker/file_picker.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:kolo_backup/kolo_backup.dart';
 import 'package:sqflite/sqflite.dart';
+
+const bloodyBackup = KoloBackup(format: 'bloody-backup', version: 1);
 
 class BackupService {
   BackupService(this._database);
 
   final Future<Database> _database;
 
-  Future<void> exportBackup() async {
-    final payload = await buildBackup();
-
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/bloody_backup.json');
-    await file.writeAsString(payload);
-
-    await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'Bloody — backup'),
-    );
-  }
+  Future<void> exportBackup() async => bloodyBackup.share(await buildBackup());
 
   /// Returns null when the user cancels the file picker.
   Future<bool?> importBackup() async {
-    final picked = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: ['json'],
-    );
-    if (picked == null) return null;
-
     try {
-      return await restoreBackup(utf8.decode(await picked.readAsBytes()));
+      final data = await bloodyBackup.pick();
+      return data == null ? null : await restoreBackup(data);
     } catch (_) {
       return false;
     }
   }
 
-  Future<String> buildBackup() async {
+  Future<Map<String, Object?>> buildBackup() async {
     final db = await _database;
 
-    return jsonEncode({
-      'version': 1,
-      'exportedAt': DateTime.now().toIso8601String(),
+    return {
       'users': await db.query('users'),
       'donations': await db.query('donations'),
-    });
+    };
   }
 
   /// Replaces the profile and the donations with the backup's. Returns false
-  /// and changes nothing when [content] is not a backup.
-  Future<bool> restoreBackup(String content) async {
+  /// and changes nothing when [data] is not laid out like [buildBackup].
+  Future<bool> restoreBackup(Map<String, dynamic> data) async {
     try {
-      final Map<String, dynamic> data = jsonDecode(content);
-
-      if (!data.containsKey('users') || !data.containsKey('donations')) {
-        return false;
-      }
-
+      final users = data['users'] as List;
+      final donations = data['donations'] as List;
       final db = await _database;
 
       await db.transaction((txn) async {
         await txn.delete('users');
         await txn.delete('donations');
 
-        for (final u in (data['users'] as List)) {
+        for (final u in users) {
           await txn.insert('users', Map<String, dynamic>.from(u));
         }
-        for (final d in (data['donations'] as List)) {
+        for (final d in donations) {
           await txn.insert('donations', Map<String, dynamic>.from(d));
         }
       });

@@ -310,5 +310,6 @@
   "longAgoTitle": "Давно не було донацій",
   "longAgoBody": "Давно не було донацій. Можливо, настав час допомогти знову.",
   "reminderChannelName": "Нагадування про донацію",
-  "reminderChannelDescription": "Нагадування про можливість наступної донації"
+  "reminderChannelDescription": "Нагадування про можливість наступної донації",
+  "shareAchievementTitle": "Поділитися досягненням"
 }
