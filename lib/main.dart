@@ -70,12 +70,13 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
   @override
   void initState() {
     super.initState();
-    _updateWidgetOnStart();
+    _refreshOnStart();
   }
 
-  Future<void> _updateWidgetOnStart() async {
+  Future<void> _refreshOnStart() async {
     final donations = await DonationService.getDonations();
     final locale = ref.read(localeProvider).languageCode;
+    await NotificationService.restore(donations: donations, locale: locale);
     await WidgetService.updateWidget(donations: donations, locale: locale);
   }
 

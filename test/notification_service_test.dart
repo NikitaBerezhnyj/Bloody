@@ -84,4 +84,42 @@ void main() {
 
     expect(schedules(), isEmpty);
   });
+
+  test('asks for no exact alarm', () async {
+    await NotificationService.rescheduleAll([donation(daysAgo(10))], 'en');
+
+    expect(
+      schedules().map((c) => c.arguments['platformSpecifics']['scheduleMode']),
+      everyElement('inexactAllowWhileIdle'),
+    );
+  });
+
+  test('restores the reminders an update has dropped', () async {
+    await NotificationService.restore(
+      donations: [donation(daysAgo(10))],
+      locale: 'en',
+    );
+
+    expect(scheduledDays().keys, [1, 2, 3, 4]);
+    expect(calls.map((c) => c.method), isNot(contains('cancelAll')));
+  });
+
+  test('restoring leaves pending reminders alone', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(_channel, (call) async {
+          calls.add(call);
+          return call.method == 'pendingNotificationRequests'
+              ? [
+                  {'id': 2},
+                ]
+              : null;
+        });
+
+    await NotificationService.restore(
+      donations: [donation(daysAgo(10))],
+      locale: 'en',
+    );
+
+    expect(schedules(), isEmpty);
+  });
 }
