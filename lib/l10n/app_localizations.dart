@@ -429,7 +429,7 @@ abstract class AppLocalizations {
   /// No description provided for @motivational5.
   ///
   /// In en, this message translates to:
-  /// **'{name}, remember — every donation matters. It’s been {daysSince} days since your last one!'**
+  /// **'{name}, remember — every donation matters. It’s been {daysSince, plural, one{{daysSince} day} other{{daysSince} days}} since your last one!'**
   String motivational5(String name, int daysSince);
 
   /// No description provided for @motivational6.
@@ -671,6 +671,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average interval'**
   String get statsAvgInterval;
+
+  /// No description provided for @widgetDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day until your next\ndonation} other{days until your next\ndonation}}'**
+  String widgetDaysLeft(int days);
 
   /// No description provided for @daysUntilNextDonation.
   ///

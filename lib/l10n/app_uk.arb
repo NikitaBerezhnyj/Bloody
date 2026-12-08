@@ -115,7 +115,7 @@
       }
     }
   },
-  "motivational5": "{name}, не забувайте — кожна донація важлива. Минуло вже {daysSince} днів!",
+  "motivational5": "{name}, не забувайте — кожна донація важлива. {daysSince, plural, one{Минув уже {daysSince} день} few{Минуло вже {daysSince} дні} many{Минуло вже {daysSince} днів} other{Минуло вже {daysSince} дні}}!",
   "@motivational5": {
     "placeholders": {
       "name": {
@@ -187,7 +187,8 @@
   "statsDetails": "Деталі",
   "statsLastDonation": "Остання донація",
   "statsAvgInterval": "Середній інтервал",
-  "daysUntilNextDonation": "днів до донації",
+  "widgetDaysLeft": "{days, plural, one{день до наступної\nдонації} few{дні до наступної\nдонації} many{днів до наступної\nдонації} other{дні до наступної\nдонації}}",
+  "daysUntilNextDonation": "дні до донації",
   "statsFirstDonation": "Перша донація",
   "statsLastDonation": "Остання донація",
   "statsAvgInterval": "Середній інтервал",

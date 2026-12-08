@@ -115,7 +115,7 @@
       }
     }
   },
-  "motivational5": "{name}, n’oubliez pas que chaque don compte. Cela fait déjà {daysSince} jours !",
+  "motivational5": "{name}, n’oubliez pas que chaque don compte. Cela fait déjà {daysSince, plural, one{{daysSince} jour} other{{daysSince} jours}} !",
   "@motivational5": {
     "placeholders": {
       "name": {
@@ -187,6 +187,7 @@
   "statsDetails": "Détails",
   "statsLastDonation": "Dernier don",
   "statsAvgInterval": "Intervalle moyen",
+  "widgetDaysLeft": "{days, plural, one{jour avant votre prochain\ndon} other{jours avant votre prochain\ndon}}",
   "daysUntilNextDonation": "jours avant le prochain don",
   "statsFirstDonation": "Premier don",
   "statsBestYear": "Année la plus active",

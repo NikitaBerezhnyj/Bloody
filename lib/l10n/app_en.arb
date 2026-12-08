@@ -122,7 +122,7 @@
       }
     }
   },
-  "motivational5": "{name}, remember — every donation matters. It’s been {daysSince} days since your last one!",
+  "motivational5": "{name}, remember — every donation matters. It’s been {daysSince, plural, one{{daysSince} day} other{{daysSince} days}} since your last one!",
   "@motivational5": {
     "placeholders": {
       "name": {
@@ -201,6 +201,14 @@
   "statsDetails": "Details",
   "statsLastDonation": "Last donation",
   "statsAvgInterval": "Average interval",
+  "widgetDaysLeft": "{days, plural, one{day until your next\ndonation} other{days until your next\ndonation}}",
+  "@widgetDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "daysUntilNextDonation": "days until next donation",
   "statsFirstDonation": "First donation",
   "statsLastDonation": "Last donation",

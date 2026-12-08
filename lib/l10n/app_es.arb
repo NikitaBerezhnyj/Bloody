@@ -115,7 +115,7 @@
       }
     }
   },
-  "motivational5": "{name}, recuerda — cada donación importa. ¡Han pasado {daysSince} días desde la última!",
+  "motivational5": "{name}, recuerda — cada donación importa. ¡{daysSince, plural, one{Ha pasado {daysSince} día} other{Han pasado {daysSince} días}} desde la última!",
   "@motivational5": {
     "placeholders": {
       "name": {
@@ -187,6 +187,7 @@
   "statsDetails": "Detalles",
   "statsLastDonation": "Última donación",
   "statsAvgInterval": "Intervalo promedio",
+  "widgetDaysLeft": "{days, plural, one{día hasta la próxima\ndonación} other{días hasta la próxima\ndonación}}",
   "daysUntilNextDonation": "días hasta la próxima donación",
   "statsFirstDonation": "Primera donación",
   "statsLastDonation": "Última donación",
