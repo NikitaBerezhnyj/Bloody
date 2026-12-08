@@ -23,7 +23,7 @@ class ProgressBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: KoloRadius.mark,
             child: LinearProgressIndicator(
               value: (current + 1) / total,
               minHeight: 6,

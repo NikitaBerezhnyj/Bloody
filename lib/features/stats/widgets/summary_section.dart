@@ -82,7 +82,7 @@ class _TypeRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: KoloRadius.mark,
                   child: LinearProgressIndicator(value: share, minHeight: 6),
                 ),
               ],
