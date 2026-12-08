@@ -8,8 +8,7 @@ class Achievement {
   final bool achieved;
   final int? level;
 
-  /// Donations counted towards [level].
-  final int count;
+  final int donations;
 
   Achievement({
     required this.id,
@@ -18,6 +17,6 @@ class Achievement {
     required this.icon,
     required this.achieved,
     this.level,
-    this.count = 0,
+    this.donations = 0,
   });
 }

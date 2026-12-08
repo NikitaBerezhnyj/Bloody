@@ -1,0 +1,69 @@
+import 'package:bloody/features/achievements/screens/achievements_screen.dart';
+import 'package:bloody/features/donations/data/donation_service.dart';
+import 'package:bloody/features/donations/screens/journal_screen.dart';
+import 'package:bloody/features/donations/screens/thank_you_screen.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kolo_app/kolo_app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'helpers/fake_db.dart';
+import 'helpers/fixtures.dart';
+
+void main() {
+  useFakeDatabase();
+
+  // The database answers outside the test's fake clock.
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+  }
+
+  Future<void> unlockFirstDonation(WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final id = await tester.runAsync(
+      () => DonationService.addDonation(donation(DateTime(2026, 2, 11))),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            KoloLocalizations.delegate,
+          ],
+          home: ThankYouScreen(newDonationId: id),
+        ),
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.byType(FilledButton));
+    await settle(tester);
+    expect(find.byType(KoloAchievementUnlockScreen), findsOneWidget);
+  }
+
+  testWidgets('all achievements opens them, not the journal', (tester) async {
+    await unlockFirstDonation(tester);
+
+    await tester.tap(find.text('All achievements'));
+    await settle(tester);
+
+    expect(find.byType(AchievementsScreen), findsOneWidget);
+    expect(find.byType(JournalScreen), findsNothing);
+  });
+
+  testWidgets('closing the unlock screen goes to the journal', (tester) async {
+    await unlockFirstDonation(tester);
+
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await settle(tester);
+
+    expect(find.byType(JournalScreen), findsOneWidget);
+  });
+}

@@ -146,7 +146,7 @@ class AchievementService {
         description: texts[i].$2,
         icon: icon,
         level: level,
-        count: count,
+        donations: count,
         achieved: count >= level,
       ),
   ];

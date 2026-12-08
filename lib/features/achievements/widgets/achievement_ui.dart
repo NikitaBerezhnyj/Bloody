@@ -13,8 +13,10 @@ extension AchievementCard on Achievement {
       title: title,
       description: description,
       achieved: achieved,
-      progress: target == null ? null : min(count / target, 1),
-      progressText: target == null ? null : '${min(count, target)} / $target',
+      progress: target == null ? null : min(donations / target, 1),
+      progressText: target == null
+          ? null
+          : '${min(donations, target)} / $target',
     );
   }
 }
