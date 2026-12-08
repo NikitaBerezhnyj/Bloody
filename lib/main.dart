@@ -3,8 +3,8 @@ import 'package:bloody/providers/theme_provider.dart';
 import 'package:bloody/screens/splash_screen.dart';
 import 'package:bloody/features/profile/screens/welcome_screen.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
-import 'package:bloody/services/notification_service.dart';
-import 'package:bloody/services/widget_service.dart';
+import 'package:bloody/features/reminders/data/notification_service.dart';
+import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +14,7 @@ import 'package:bloody/l10n/app_localizations.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'screens/home_screen.dart';
+import 'package:bloody/features/home/screens/home_screen.dart';
 
 @pragma('vm:entry-point')
 Future<void> widgetBackgroundCallback(Uri? uri) async {

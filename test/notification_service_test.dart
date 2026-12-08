@@ -1,4 +1,4 @@
-import 'package:bloody/services/notification_service.dart';
+import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';

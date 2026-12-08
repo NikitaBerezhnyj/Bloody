@@ -5,8 +5,8 @@ import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
-import 'package:bloody/screens/home_screen.dart';
-import 'package:bloody/screens/settings_screen.dart';
+import 'package:bloody/features/home/screens/home_screen.dart';
+import 'package:bloody/features/settings/screens/settings_screen.dart';
 
 class CreateProfileScreen extends ConsumerWidget {
   const CreateProfileScreen({super.key});

@@ -3,20 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/donations/providers/days_left_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import '../services/widget_prompt_service.dart';
+import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
 import 'package:bloody/core/widgets/header.dart';
 import 'package:bloody/features/donations/widgets/donation_permission_dialog.dart';
-import '../widgets/home/nav_card.dart';
+import 'package:bloody/features/home/widgets/nav_card.dart';
 import 'package:bloody/features/profile/screens/profile_screen.dart';
 import 'package:bloody/features/donations/screens/journal_screen.dart';
 import 'package:bloody/features/stats/screens/stats_screen.dart';
-import 'recommendations_screen.dart';
+import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
-import '../widgets/home/home_banner.dart';
-import '../l10n/app_localizations.dart';
-import '../screens/settings_screen.dart';
+import 'package:bloody/features/home/widgets/home_banner.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/settings/screens/settings_screen.dart';
 import 'package:bloody/features/achievements/screens/achievements_screen.dart';
-import 'widget_prompt_screen.dart';
+import 'package:bloody/features/home_widget/screens/widget_prompt_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});

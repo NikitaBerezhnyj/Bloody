@@ -3,7 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:bloody/core/constants/app_constants.dart';
-import '../constants/notification_strings.dart';
+import 'package:bloody/features/reminders/data/notification_strings.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 
 class NotificationService {
