@@ -1,5 +1,5 @@
 import 'package:kolo_app/kolo_app.dart';
-import 'package:bloody/main.dart';
+import 'package:bloody/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
