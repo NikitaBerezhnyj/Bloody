@@ -1,6 +1,6 @@
-import 'package:bloody/features/profile/data/user_service.dart';
+import 'package:bloody/features/donations/providers/donation_repository_provider.dart';
+import 'package:bloody/features/profile/providers/user_repository_provider.dart';
 import 'package:bloody/app/initial_screen.dart';
-import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -17,7 +17,9 @@ class BloodyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(localeProvider, (_, locale) async {
-      final donations = await DonationService.getDonations();
+      final donations = await ref
+          .read(donationRepositoryProvider)
+          .getDonations();
       await NotificationService.rescheduleLocale(
         donations: donations,
         locale: locale.languageCode,
@@ -25,7 +27,7 @@ class BloodyApp extends ConsumerWidget {
       );
       await WidgetService.updateWidget(
         donations: donations,
-        user: await UserService.getUser(),
+        user: await ref.read(userRepositoryProvider).getUser(),
         locale: locale.languageCode,
       );
     });

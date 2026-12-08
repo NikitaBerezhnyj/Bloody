@@ -1,6 +1,5 @@
+import 'package:bloody/core/db/app_database.dart';
 import 'package:bloody/features/backup/data/backup_service.dart';
-import 'package:bloody/features/donations/data/donation_service.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/fake_db.dart';
@@ -9,24 +8,26 @@ import 'helpers/fixtures.dart';
 void main() {
   useFakeDatabase();
 
+  BackupService backups() => BackupService(openAppDatabase());
+
   Future<void> fill() async {
-    await UserService.saveUser(donor());
-    await DonationService.addDonation(donation(DateTime(2026, 3, 2)));
+    await userRepository().saveUser(donor());
+    await donationRepository().addDonation(donation(DateTime(2026, 3, 2)));
   }
 
   Future<List<DateTime>> dates() async => [
-    for (final d in await DonationService.getDonations()) d.date,
+    for (final d in await donationRepository().getDonations()) d.date,
   ];
 
   test('a backup restores the profile and replaces the donations', () async {
     await fill();
-    final backup = await BackupService.buildBackup();
+    final backup = await backups().buildBackup();
 
-    await DonationService.addDonation(donation(DateTime(2026, 9, 9)));
+    await donationRepository().addDonation(donation(DateTime(2026, 9, 9)));
 
-    expect(await BackupService.restoreBackup(backup), isTrue);
+    expect(await backups().restoreBackup(backup), isTrue);
     expect(await dates(), [DateTime(2026, 3, 2)]);
-    expect((await UserService.getUser())?.name, 'Olena');
+    expect((await userRepository().getUser())?.name, 'Olena');
   });
 
   test('reads a version 1 file written by an earlier release', () async {
@@ -36,9 +37,9 @@ void main() {
 "donations":[{"id":7,"date":"2026-04-20T00:00:00.000","time":"8:5","type":"donationPlasma","feeling":"feelingGood","notes":""}]}
 ''';
 
-    expect(await BackupService.restoreBackup(file), isTrue);
-    expect((await UserService.getUser())?.bloodType, '0-');
-    final restored = (await DonationService.getDonations()).single;
+    expect(await backups().restoreBackup(file), isTrue);
+    expect((await userRepository().getUser())?.bloodType, '0-');
+    final restored = (await donationRepository().getDonations()).single;
     expect(restored.type, 'donationPlasma');
     expect((restored.time.hour, restored.time.minute), (8, 5));
   });
@@ -52,9 +53,9 @@ void main() {
       '{"users":[]}',
       '{"users":[],"donations":[{"nope":1}]}',
     ]) {
-      expect(await BackupService.restoreBackup(content), isFalse);
+      expect(await backups().restoreBackup(content), isFalse);
     }
     expect(await dates(), [DateTime(2026, 3, 2)]);
-    expect(await UserService.getUser(), isNotNull);
+    expect(await userRepository().getUser(), isNotNull);
   });
 }

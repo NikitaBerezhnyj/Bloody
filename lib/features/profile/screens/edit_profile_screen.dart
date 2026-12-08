@@ -1,10 +1,10 @@
+import 'package:bloody/features/profile/providers/user_repository_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
 
 class EditProfileScreen extends ConsumerWidget {
@@ -21,7 +21,7 @@ class EditProfileScreen extends ConsumerWidget {
       body: ProfileForm(
         initialUser: user,
         onSave: (updatedUser) async {
-          await UserService.saveUser(updatedUser);
+          await ref.read(userRepositoryProvider).saveUser(updatedUser);
           ref.invalidate(userProvider);
           if (!context.mounted) return;
           ScaffoldMessenger.of(

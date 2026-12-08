@@ -1,5 +1,5 @@
-import 'package:bloody/features/profile/data/user_service.dart';
-import 'package:bloody/features/donations/data/donation_service.dart';
+import 'package:bloody/features/donations/providers/donation_repository_provider.dart';
+import 'package:bloody/features/profile/providers/user_repository_provider.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
@@ -25,7 +25,7 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
 
   Future<void> _refreshOnStart() async {
     final prefs = ref.read(sharedPrefsProvider);
-    final donations = await DonationService.getDonations();
+    final donations = await ref.read(donationRepositoryProvider).getDonations();
     final locale = ref.read(localeProvider).languageCode;
     await NotificationService.restore(
       donations: donations,
@@ -34,7 +34,7 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
     );
     await WidgetService.updateWidget(
       donations: donations,
-      user: await UserService.getUser(),
+      user: await ref.read(userRepositoryProvider).getUser(),
       locale: locale,
     );
   }

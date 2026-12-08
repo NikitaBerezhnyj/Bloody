@@ -1,10 +1,10 @@
+import 'package:bloody/features/backup/providers/backup_service_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
-import 'package:bloody/features/backup/data/backup_service.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/screens/create_profile_screen.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
@@ -95,7 +95,7 @@ class WelcomeScreen extends ConsumerWidget {
     WidgetRef ref,
     AppLocalizations t,
   ) async {
-    final success = await BackupService.importBackup();
+    final success = await ref.read(backupServiceProvider).importBackup();
     if (!context.mounted || success == null) return;
 
     if (success) {

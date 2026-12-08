@@ -1,6 +1,7 @@
-import 'package:bloody/features/profile/data/user_service.dart';
+import 'package:bloody/core/db/app_database.dart';
+import 'package:bloody/features/donations/data/donation_repository.dart';
+import 'package:bloody/features/profile/data/user_repository.dart';
 import 'package:bloody/app/app.dart';
-import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:flutter/material.dart';
@@ -12,11 +13,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> widgetBackgroundCallback(Uri? uri) async {
   WidgetsFlutterBinding.ensureInitialized();
   await HomeWidget.setAppGroupId('com.nikitaberezhnyj.bloody');
-  final donations = await DonationService.getDonations();
+  final database = openAppDatabase();
+  final donations = await DonationRepository(database).getDonations();
   final prefs = await SharedPreferences.getInstance();
   await WidgetService.updateWidget(
     donations: donations,
-    user: await UserService.getUser(),
+    user: await UserRepository(database).getUser(),
     locale: koloLanguageCode(prefs),
   );
 }

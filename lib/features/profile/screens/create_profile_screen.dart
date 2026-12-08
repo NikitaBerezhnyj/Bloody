@@ -1,9 +1,9 @@
+import 'package:bloody/features/profile/providers/user_repository_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
@@ -30,7 +30,7 @@ class CreateProfileScreen extends ConsumerWidget {
       ),
       body: ProfileForm(
         onSave: (user) async {
-          await UserService.saveUser(user);
+          await ref.read(userRepositoryProvider).saveUser(user);
           ref.invalidate(userProvider);
           if (!context.mounted) return;
           Navigator.of(context).pushAndRemoveUntil(

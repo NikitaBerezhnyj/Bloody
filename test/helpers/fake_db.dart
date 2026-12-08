@@ -1,8 +1,15 @@
+import 'package:bloody/features/donations/data/donation_repository.dart';
+import 'package:bloody/features/profile/data/user_repository.dart';
 import 'dart:io';
 
-import 'package:bloody/core/db/database_service.dart';
+import 'package:bloody/core/db/app_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+DonationRepository donationRepository() =>
+    DonationRepository(openAppDatabase());
+
+UserRepository userRepository() => UserRepository(openAppDatabase());
 
 /// Runs the app's real schema on a throwaway SQLite file. Each test starts
 /// with empty tables; the folder is deleted when the test file finishes.
@@ -17,13 +24,11 @@ void useFakeDatabase() {
   });
 
   setUp(() async {
-    final db = await DatabaseService.getDatabase();
-    await db.delete('users');
-    await db.delete('donations');
+    await clearAppData(await openAppDatabase());
   });
 
   tearDownAll(() async {
-    await (await DatabaseService.getDatabase()).close();
+    await (await openAppDatabase()).close();
     await dir.delete(recursive: true);
   });
 }

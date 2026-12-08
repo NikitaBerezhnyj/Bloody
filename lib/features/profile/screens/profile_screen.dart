@@ -1,3 +1,5 @@
+import 'package:bloody/core/db/app_database.dart';
+import 'package:bloody/core/providers/database_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/features/profile/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +8,6 @@ import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'package:bloody/core/db/database_service.dart';
 import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
@@ -139,10 +140,9 @@ class ProfileScreen extends ConsumerWidget {
     final locale = ref.read(localeProvider).languageCode;
     final prompt = ref.read(widgetPromptProvider);
     final prefs = ref.read(sharedPrefsProvider);
+    final database = ref.read(databaseProvider);
 
-    final db = await DatabaseService.getDatabase();
-    await db.delete('users');
-    await db.delete('donations');
+    await clearAppData(await database);
     await prompt.cleanShown();
     await NotificationService.rescheduleAll(const [], locale, prefs);
 

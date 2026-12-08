@@ -1,4 +1,4 @@
-import 'package:bloody/features/backup/data/backup_service.dart';
+import 'package:bloody/features/backup/providers/backup_service_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/reminders/providers/reminders_provider.dart';
@@ -49,9 +49,13 @@ class _RemindersSection extends ConsumerWidget {
 class _BackupSection extends ConsumerWidget {
   const _BackupSection();
 
-  Future<void> _export(BuildContext context, AppLocalizations t) async {
+  Future<void> _export(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations t,
+  ) async {
     try {
-      await BackupService.exportBackup(context);
+      await ref.read(backupServiceProvider).exportBackup();
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
@@ -73,7 +77,7 @@ class _BackupSection extends ConsumerWidget {
     );
     if (!confirmed) return;
 
-    final success = await BackupService.importBackup();
+    final success = await ref.read(backupServiceProvider).importBackup();
     if (!context.mounted || success == null) return;
 
     if (success) {
@@ -95,7 +99,7 @@ class _BackupSection extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.upload_file_rounded),
           title: Text(t.exportBackup),
-          onTap: () => _export(context, t),
+          onTap: () => _export(context, ref, t),
         ),
         ListTile(
           leading: const Icon(Icons.download_rounded),

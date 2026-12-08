@@ -1,13 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:bloody/core/db/database_service.dart';
+import 'package:sqflite/sqflite.dart';
 
 class BackupService {
-  static Future<void> exportBackup(BuildContext context) async {
+  BackupService(this._database);
+
+  final Future<Database> _database;
+
+  Future<void> exportBackup() async {
     final payload = await buildBackup();
 
     final dir = await getTemporaryDirectory();
@@ -20,7 +23,7 @@ class BackupService {
   }
 
   /// Returns null when the user cancels the file picker.
-  static Future<bool?> importBackup() async {
+  Future<bool?> importBackup() async {
     final picked = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['json'],
@@ -34,8 +37,8 @@ class BackupService {
     }
   }
 
-  static Future<String> buildBackup() async {
-    final db = await DatabaseService.getDatabase();
+  Future<String> buildBackup() async {
+    final db = await _database;
 
     return jsonEncode({
       'version': 1,
@@ -47,7 +50,7 @@ class BackupService {
 
   /// Replaces the profile and the donations with the backup's. Returns false
   /// and changes nothing when [content] is not a backup.
-  static Future<bool> restoreBackup(String content) async {
+  Future<bool> restoreBackup(String content) async {
     try {
       final Map<String, dynamic> data = jsonDecode(content);
 
@@ -55,7 +58,7 @@ class BackupService {
         return false;
       }
 
-      final db = await DatabaseService.getDatabase();
+      final db = await _database;
 
       await db.transaction((txn) async {
         await txn.delete('users');

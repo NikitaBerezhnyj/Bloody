@@ -1,4 +1,4 @@
-import 'package:bloody/features/donations/data/donation_service.dart';
+import 'package:bloody/features/donations/providers/donation_repository_provider.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
@@ -18,7 +18,7 @@ class RemindersNotifier extends Notifier<bool> {
     await prefs.setBool(NotificationService.enabledKey, enabled);
     state = enabled;
     await NotificationService.rescheduleAll(
-      await DonationService.getDonations(),
+      await ref.read(donationRepositoryProvider).getDonations(),
       ref.read(localeProvider).languageCode,
       prefs,
     );

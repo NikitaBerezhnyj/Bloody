@@ -1,4 +1,3 @@
-import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:bloody/features/reminders/providers/reminders_provider.dart';
@@ -51,7 +50,7 @@ void main() {
           const MethodChannel('home_widget'),
           (_) async => true,
         );
-    await DonationService.addDonation(donation(daysAgo(10)));
+    await donationRepository().addDonation(donation(daysAgo(10)));
   });
 
   Future<bool> setEnabled(bool on) =>

@@ -1,9 +1,13 @@
-import 'package:bloody/core/db/database_service.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 
-class UserService {
-  static Future<User?> getUser() async {
-    final db = await DatabaseService.getDatabase();
+class UserRepository {
+  UserRepository(this._database);
+
+  final Future<Database> _database;
+
+  Future<User?> getUser() async {
+    final db = await _database;
     final result = await db.query('users', limit: 1);
 
     if (result.isEmpty) return null;
@@ -11,8 +15,8 @@ class UserService {
     return User.fromMap(result.first);
   }
 
-  static Future<void> saveUser(User user) async {
-    final db = await DatabaseService.getDatabase();
+  Future<void> saveUser(User user) async {
+    final db = await _database;
     final existing = await db.query('users', limit: 1);
     if (existing.isEmpty) {
       final userWithTimestamp = User(
