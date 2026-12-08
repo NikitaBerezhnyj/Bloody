@@ -112,8 +112,8 @@ class NotificationService {
     await _scheduleAll(donations: donations, locale: locale, clearAll: true);
   }
 
-  /// Updating from a build with exact alarms makes the plugin drop what was
-  /// pending, because the permission is gone.
+  // Updating from a build with exact alarms makes the plugin drop what was
+  // pending, because the permission is gone.
   static Future<void> restore({
     required List<Donation> donations,
     required String locale,
