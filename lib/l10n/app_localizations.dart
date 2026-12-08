@@ -330,6 +330,12 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTitle;
 
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
   /// No description provided for @profileUpdated.
   ///
   /// In en, this message translates to:
@@ -635,6 +641,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By year'**
   String get statsPerYear;
+
+  /// No description provided for @previousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get previousYear;
+
+  /// No description provided for @nextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get nextYear;
 
   /// No description provided for @statsDonationsYear.
   ///

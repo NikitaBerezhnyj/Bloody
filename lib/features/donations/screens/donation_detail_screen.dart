@@ -36,6 +36,7 @@ class DonationDetailScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_rounded),
+            tooltip: t.editDonation,
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(

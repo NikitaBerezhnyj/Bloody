@@ -107,6 +107,7 @@ class JournalScreen extends ConsumerWidget {
                           ),
                           trailing: IconButton(
                             icon: const Icon(Icons.edit_rounded),
+                            tooltip: t.editDonation,
                             onPressed: () {
                               // ChangesSavedScreen pops twice and expects the details screen underneath.
                               Navigator.of(context)

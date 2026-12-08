@@ -57,12 +57,14 @@ class _YearsSectionState extends State<YearsSection> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.chevron_left_rounded),
+                    tooltip: t.previousYear,
                     onPressed: idx > 0
                         ? () => setState(() => _selectedYear = years[idx - 1])
                         : null,
                   ),
                   IconButton(
                     icon: const Icon(Icons.chevron_right_rounded),
+                    tooltip: t.nextYear,
                     onPressed: idx < years.length - 1
                         ? () => setState(() => _selectedYear = years[idx + 1])
                         : null,

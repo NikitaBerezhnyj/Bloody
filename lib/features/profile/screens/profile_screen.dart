@@ -35,6 +35,7 @@ class ProfileScreen extends ConsumerWidget {
           if (user != null)
             IconButton(
               icon: const Icon(Icons.edit_rounded),
+              tooltip: t.editProfile,
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(
