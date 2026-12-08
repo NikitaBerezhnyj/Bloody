@@ -1,6 +1,4 @@
-import 'package:bloody/widgets/stats/hero_section.dart';
 import 'package:bloody/widgets/stats/summary_section.dart';
-import 'package:bloody/widgets/stats/type_tiles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';

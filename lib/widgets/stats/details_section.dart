@@ -26,12 +26,11 @@ class DetailsSection extends StatelessWidget {
           label: t.statsLastDonation,
           value: _fmt(stats.lastDate!, t),
         ),
-      if (stats.avgIntervalDays != null)
-        (
-          icon: Icons.timelapse_outlined,
-          label: t.statsAvgInterval,
-          value: '${stats.avgIntervalDays} ${t.statsDays}',
-        ),
+      (
+        icon: Icons.timelapse_outlined,
+        label: t.statsAvgInterval,
+        value: '${stats.avgIntervalDays} ${t.statsDays}',
+      ),
       if (stats.bestYear != null)
         (
           icon: Icons.workspace_premium_outlined,
