@@ -1,6 +1,6 @@
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
-import 'package:bloody/services/achievement_service.dart';
+import 'package:bloody/features/achievements/domain/achievement_service.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/profile/data/user_service.dart';
 import 'package:flutter/material.dart';

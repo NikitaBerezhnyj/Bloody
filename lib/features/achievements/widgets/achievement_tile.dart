@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'achievement_dialog.dart';
+import 'package:bloody/features/achievements/widgets/achievement_dialog.dart';
 
 class AchievementTile extends StatelessWidget {
   final IconData icon;

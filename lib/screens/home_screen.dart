@@ -15,7 +15,7 @@ import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import '../widgets/home/home_banner.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/settings_screen.dart';
-import 'achievements_screen.dart';
+import 'package:bloody/features/achievements/screens/achievements_screen.dart';
 import 'widget_prompt_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {

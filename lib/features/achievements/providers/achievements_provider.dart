@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import '../models/achievement_category.dart';
-import '../services/achievement_service.dart';
-import '../l10n/app_localizations.dart';
+import 'package:bloody/features/achievements/domain/achievement_category.dart';
+import 'package:bloody/features/achievements/domain/achievement_service.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 
 final achievementsProvider =

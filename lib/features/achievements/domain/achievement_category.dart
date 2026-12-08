@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'achievement.dart';
+import 'package:bloody/features/achievements/domain/achievement.dart';
 
 class AchievementCategory {
   final String name;

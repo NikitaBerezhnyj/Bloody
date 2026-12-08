@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import '../models/achievement.dart';
-import '../models/achievement_category.dart';
+import 'package:bloody/features/achievements/domain/achievement.dart';
+import 'package:bloody/features/achievements/domain/achievement_category.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/features/donations/data/donation_service.dart';
 import 'package:bloody/features/profile/data/user_service.dart';
-import '../l10n/app_localizations.dart';
+import 'package:bloody/l10n/app_localizations.dart';
 
 class AchievementService {
   static const List<int> levels = [1, 3, 5, 10, 25, 50, 100];

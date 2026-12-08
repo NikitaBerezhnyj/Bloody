@@ -1,8 +1,8 @@
 import 'package:bloody/core/widgets/button.dart';
 import 'package:flutter/material.dart';
-import '../models/unlocked_achievement.dart';
-import '../l10n/app_localizations.dart';
-import 'achievements_screen.dart';
+import 'package:bloody/features/achievements/domain/unlocked_achievement.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:bloody/features/achievements/screens/achievements_screen.dart';
 
 class AchievementUnlockScreen extends StatefulWidget {
   final List<UnlockedAchievement> achievements;
