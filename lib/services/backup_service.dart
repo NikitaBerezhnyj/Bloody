@@ -29,34 +29,39 @@ class BackupService {
     );
   }
 
-  static Future<bool> importBackup() async {
+  /// Returns null when the user cancels the file picker.
+  static Future<bool?> importBackup() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    if (result == null || result.files.single.path == null) return false;
+    if (result == null || result.files.single.path == null) return null;
 
-    final content = await File(result.files.single.path!).readAsString();
-    final Map<String, dynamic> data = jsonDecode(content);
+    try {
+      final content = await File(result.files.single.path!).readAsString();
+      final Map<String, dynamic> data = jsonDecode(content);
 
-    if (!data.containsKey('users') || !data.containsKey('donations')) {
+      if (!data.containsKey('users') || !data.containsKey('donations')) {
+        return false;
+      }
+
+      final db = await DatabaseService.getDatabase();
+
+      await db.transaction((txn) async {
+        await txn.delete('users');
+        await txn.delete('donations');
+
+        for (final u in (data['users'] as List)) {
+          await txn.insert('users', Map<String, dynamic>.from(u));
+        }
+        for (final d in (data['donations'] as List)) {
+          await txn.insert('donations', Map<String, dynamic>.from(d));
+        }
+      });
+
+      return true;
+    } catch (_) {
       return false;
     }
-
-    final db = await DatabaseService.getDatabase();
-
-    await db.transaction((txn) async {
-      await txn.delete('users');
-      await txn.delete('donations');
-
-      for (final u in (data['users'] as List)) {
-        await txn.insert('users', Map<String, dynamic>.from(u));
-      }
-      for (final d in (data['donations'] as List)) {
-        await txn.insert('donations', Map<String, dynamic>.from(d));
-      }
-    });
-
-    return true;
   }
 }

@@ -233,6 +233,8 @@
   "importBackup": "Importar",
   "importSuccess": "Datos restaurados correctamente",
   "importError": "Error: formato de archivo incorrecto",
+  "importConfirmTitle": "¿Reemplazar tus datos?",
+  "importConfirmContent": "El perfil y las donaciones de este dispositivo se reemplazarán por los del archivo.",
   "widgetSectionTitle": "Widget",
   "widgetPromptTitle": "Mantente al tanto",
   "widgetPromptBody": "Agrega un widget a la pantalla principal y siempre sabrás cuántos días faltan para la próxima donación, ¡sin abrir la aplicación!",

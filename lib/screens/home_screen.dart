@@ -69,7 +69,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         age: user.age,
         donationsCount: donations.length,
         daysSinceLastDonation: donations.isNotEmpty
-            ? DateTime.now().difference(donations.last.date).inDays
+            ? DateTime.now().difference(donations.first.date).inDays
             : 0,
       );
     }

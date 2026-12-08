@@ -38,6 +38,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         .key;
   }
 
+  Future<bool> _confirmImport(AppLocalizations t) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t.importConfirmTitle),
+        content: Text(t.importConfirmContent),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(t.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(t.importBackup),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
@@ -132,8 +153,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     icon: const Icon(Icons.download),
                     label: Text(t.importBackup),
                     onPressed: () async {
+                      if (!await _confirmImport(t)) return;
                       final success = await BackupService.importBackup();
-                      if (!context.mounted) return;
+                      if (!context.mounted || success == null) return;
                       if (success) {
                         ref.invalidate(userProvider);
                         ref.invalidate(donationsProvider);

@@ -936,6 +936,18 @@ abstract class AppLocalizations {
   /// **'Error: invalid file format'**
   String get importError;
 
+  /// No description provided for @importConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your data?'**
+  String get importConfirmTitle;
+
+  /// No description provided for @importConfirmContent.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile and donations on this device will be replaced with the ones from the file.'**
+  String get importConfirmContent;
+
   /// No description provided for @widgetSectionTitle.
   ///
   /// In en, this message translates to:

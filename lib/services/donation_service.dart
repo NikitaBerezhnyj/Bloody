@@ -8,9 +8,9 @@ class DonationService {
     return result.map((e) => Donation.fromMap(e)).toList();
   }
 
-  static Future<void> addDonation(Donation donation) async {
+  static Future<int> addDonation(Donation donation) async {
     final db = await DatabaseService.getDatabase();
-    await db.insert('donations', donation.toMap());
+    return db.insert('donations', donation.toMap());
   }
 
   static Future<void> updateDonation(Donation donation) async {

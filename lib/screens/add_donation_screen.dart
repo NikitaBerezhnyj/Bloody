@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../models/donation.dart';
 import '../providers/donations_provider.dart';
-import '../services/donation_service.dart';
 import '../widgets/common/header.dart';
 import '../widgets/common/progress_bar.dart';
 import '../widgets/donation/navigation_buttons.dart';
@@ -96,9 +95,7 @@ class _AddDonationScreenState extends ConsumerState<AddDonationScreen> {
       notes: _notesController.text,
     );
 
-    await ref.read(donationsProvider.notifier).add(donation);
-    final donations = await DonationService.getDonations();
-    final newId = donations.isNotEmpty ? donations.first.id : null;
+    final newId = await ref.read(donationsProvider.notifier).add(donation);
     if (!mounted) return;
 
     Navigator.pushReplacement(

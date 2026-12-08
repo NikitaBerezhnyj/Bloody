@@ -6,6 +6,7 @@ import '../services/user_service.dart';
 import '../widgets/common/header.dart';
 import '../widgets/profile/profile_form.dart';
 import 'home_screen.dart';
+import 'settings_screen.dart';
 
 class CreateProfileScreen extends ConsumerWidget {
   const CreateProfileScreen({super.key});
@@ -18,6 +19,10 @@ class CreateProfileScreen extends ConsumerWidget {
         title: t.createProfileTitle,
         showBackButton: true,
         showSettingsButton: true,
+        onSettings: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+        ),
       ),
       body: ProfileForm(
         onSave: (user) async {

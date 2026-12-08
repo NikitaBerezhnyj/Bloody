@@ -233,6 +233,8 @@
   "importBackup": "Import",
   "importSuccess": "Data restored successfully",
   "importError": "Error: invalid file format",
+  "importConfirmTitle": "Replace your data?",
+  "importConfirmContent": "The profile and donations on this device will be replaced with the ones from the file.",
   "widgetSectionTitle": "Widget",
   "widgetPromptTitle": "Keep your finger on the pulse",
   "widgetPromptBody": "Add a widget to your home screen — and always know how many days are left until your next donation without opening the app.",

@@ -5,8 +5,8 @@ import '../l10n/app_localizations.dart';
 import '../providers/donations_provider.dart';
 import '../utils/donation_labels.dart';
 import '../widgets/common/header.dart';
-import 'add_donation_screen.dart';
 import 'donation_detail_screen.dart';
+import 'edit_donation_screen.dart';
 
 class JournalScreen extends ConsumerWidget {
   const JournalScreen({super.key});
@@ -137,12 +137,20 @@ class JournalScreen extends ConsumerWidget {
                         trailing: IconButton(
                           icon: const Icon(Icons.edit_outlined),
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => AddDonationScreen(),
-                              ),
-                            );
+                            // ChangesSavedScreen pops twice and expects the details screen underneath.
+                            Navigator.of(context)
+                              ..push(
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      DonationDetailScreen(donationId: d.id!),
+                                ),
+                              )
+                              ..push(
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      EditDonationScreen(donation: d),
+                                ),
+                              );
                           },
                         ),
                       ),

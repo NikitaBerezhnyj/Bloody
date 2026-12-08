@@ -35,6 +35,7 @@ class HomeBanner extends StatefulWidget {
 class _HomeBannerState extends State<HomeBanner> {
   final PageController _controller = PageController();
   int _currentPage = 0;
+  final int _messageSeed = Random().nextInt(1 << 16);
 
   String _generateMessage(UserStats stats) {
     final t = AppLocalizations.of(context)!;
@@ -51,8 +52,7 @@ class _HomeBannerState extends State<HomeBanner> {
       t.motivational9(stats.name),
     ];
 
-    final random = Random();
-    return messages[random.nextInt(messages.length)];
+    return messages[_messageSeed % messages.length];
   }
 
   @override

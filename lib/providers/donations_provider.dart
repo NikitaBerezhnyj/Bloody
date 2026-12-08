@@ -9,10 +9,11 @@ class DonationsNotifier extends AsyncNotifier<List<Donation>> {
   @override
   Future<List<Donation>> build() => DonationService.getDonations();
 
-  Future<void> add(Donation donation) async {
-    await DonationService.addDonation(donation);
+  Future<int> add(Donation donation) async {
+    final id = await DonationService.addDonation(donation);
     ref.invalidateSelf();
     await _reschedule();
+    return id;
   }
 
   Future<void> edit(Donation donation) async {

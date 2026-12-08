@@ -104,7 +104,7 @@ class WelcomeScreen extends ConsumerWidget {
     AppLocalizations t,
   ) async {
     final success = await BackupService.importBackup();
-    if (!context.mounted) return;
+    if (!context.mounted || success == null) return;
 
     if (success) {
       ref.invalidate(userProvider);

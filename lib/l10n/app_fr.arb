@@ -231,6 +231,8 @@
   "importBackup": "Importer",
   "importSuccess": "Données restaurées avec succès",
   "importError": "Erreur : format de fichier invalide",
+  "importConfirmTitle": "Remplacer vos données ?",
+  "importConfirmContent": "Le profil et les dons de cet appareil seront remplacés par ceux du fichier.",
   "widgetSectionTitle": "Widget",
   "widgetPromptTitle": "Gardez le rythme",
   "widgetPromptBody": "Ajoutez un widget à votre écran d’accueil pour savoir combien de jours il reste avant votre prochain don, sans même ouvrir l’application.",

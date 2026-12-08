@@ -28,13 +28,15 @@ class StepDateTime extends StatelessWidget {
           PickerTile(
             icon: Icons.calendar_today,
             label: t.date,
-            value: selectedDate != null ? formatDate(selectedDate!) : t.dateError,
+            value: selectedDate != null
+                ? formatDate(selectedDate!)
+                : t.dateError,
             onTap: () async {
               final now = DateTime.now();
               final picked = await showDatePicker(
                 context: context,
                 initialDate: selectedDate ?? now,
-                firstDate: DateTime(now.year - 1),
+                firstDate: DateTime(now.year - 100),
                 lastDate: now,
               );
               if (picked != null) onDateChanged(picked);
@@ -44,14 +46,18 @@ class StepDateTime extends StatelessWidget {
           PickerTile(
             icon: Icons.access_time,
             label: t.time,
-            value: selectedTime != null ? formatTime(selectedTime!) : t.timeError,
+            value: selectedTime != null
+                ? formatTime(selectedTime!)
+                : t.timeError,
             onTap: () async {
               final picked = await showTimePicker(
                 context: context,
                 initialTime: selectedTime ?? TimeOfDay.now(),
                 builder: (context, child) {
                   return MediaQuery(
-                    data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+                    data: MediaQuery.of(
+                      context,
+                    ).copyWith(alwaysUse24HourFormat: true),
                     child: child!,
                   );
                 },

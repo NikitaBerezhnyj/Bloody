@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WidgetPromptService {
@@ -10,6 +11,7 @@ class WidgetPromptService {
   }
 
   static Future<bool> shouldShow() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return false;
     final prefs = await SharedPreferences.getInstance();
     final alreadyShown = prefs.getBool(_shownKey) ?? false;
     final hasDonation = prefs.getBool(_hasDonationKey) ?? false;
