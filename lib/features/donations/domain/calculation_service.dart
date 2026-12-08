@@ -33,9 +33,11 @@ class CalculationService {
     final oneYearAgo = _daysAfter(today, -365);
 
     final wholeBloodDonations = donations
-        .where((d) =>
-          d.type == wholeBloodType &&
-          normalizeDate(d.date).isAfter(oneYearAgo))
+        .where(
+          (d) =>
+              d.type == wholeBloodType &&
+              normalizeDate(d.date).isAfter(oneYearAgo),
+        )
         .toList();
 
     final maxWholeBlood = user.gender == 'female'
@@ -46,7 +48,7 @@ class CalculationService {
 
     if (wholeBloodDonations.length >= maxWholeBlood) {
       final oldest = wholeBloodDonations.reduce(
-            (a, b) => normalizeDate(a.date).isBefore(b.date) ? a : b,
+        (a, b) => normalizeDate(a.date).isBefore(b.date) ? a : b,
       );
 
       nextByYearLimit = _daysAfter(oldest.date, 365);
@@ -58,8 +60,9 @@ class CalculationService {
       candidateDates.add(nextByYearLimit);
     }
 
-    final nextPossibleDate =
-    candidateDates.reduce((a, b) => a.isAfter(b) ? a : b);
+    final nextPossibleDate = candidateDates.reduce(
+      (a, b) => a.isAfter(b) ? a : b,
+    );
 
     // In UTC every day is 24 hours long; local days differ at clock changes.
     final daysLeft = DateTime.utc(

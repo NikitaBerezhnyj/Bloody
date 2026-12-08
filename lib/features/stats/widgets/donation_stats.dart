@@ -28,16 +28,17 @@ class DonationStats {
   factory DonationStats.forYear(List<Donation> all, int year) =>
       _compute(all.where((d) => d.date.year == year).toList(), all);
 
-  static DonationStats _compute(
-      List<Donation> donations,
-      List<Donation> all,
-      ) {
-    final now        = DateTime.now();
-    final total      = donations.length;
-    final wholeBlood = donations.where((d) => d.type == 'donationWholeBlood').length;
-    final plasma     = donations.where((d) => d.type == 'donationPlasma').length;
-    final platelets  = donations.where((d) => d.type == 'donationPlatelets').length;
-    final years      = all.map((d) => d.date.year).toSet().toList()..sort();
+  static DonationStats _compute(List<Donation> donations, List<Donation> all) {
+    final now = DateTime.now();
+    final total = donations.length;
+    final wholeBlood = donations
+        .where((d) => d.type == 'donationWholeBlood')
+        .length;
+    final plasma = donations.where((d) => d.type == 'donationPlasma').length;
+    final platelets = donations
+        .where((d) => d.type == 'donationPlatelets')
+        .length;
+    final years = all.map((d) => d.date.year).toSet().toList()..sort();
 
     int avg = 0;
     if (donations.length >= 2) {
