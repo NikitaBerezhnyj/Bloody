@@ -13,6 +13,7 @@ extension AchievementCard on Achievement {
       title: title,
       description: description,
       achieved: achieved,
+      badge: target?.toString(),
       progress: target == null ? null : min(donations / target, 1),
       progressText: target == null
           ? null
