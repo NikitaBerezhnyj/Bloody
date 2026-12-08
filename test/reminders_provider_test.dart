@@ -1,4 +1,5 @@
 import 'package:bloody/features/donations/data/donation_service.dart';
+import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:bloody/features/reminders/providers/reminders_provider.dart';
 import 'package:flutter/services.dart';
@@ -45,6 +46,11 @@ void main() {
                 : null;
           },
         );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('home_widget'),
+          (_) async => true,
+        );
     await DonationService.addDonation(donation(daysAgo(10)));
   });
 
@@ -75,5 +81,23 @@ void main() {
     expect(await setEnabled(true), isFalse);
 
     expect(container.read(remindersProvider), isFalse);
+  });
+
+  Future<void> save() =>
+      container.read(donationsProvider.notifier).add(donation(daysAgo(1)));
+
+  test('saving a donation asks for the permission', () async {
+    await save();
+
+    expect(calls, contains('requestNotificationsPermission'));
+  });
+
+  test('saving with reminders off asks for nothing', () async {
+    await setEnabled(false);
+    calls.clear();
+
+    await save();
+
+    expect(calls, isNot(contains('requestNotificationsPermission')));
   });
 }
