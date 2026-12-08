@@ -24,15 +24,9 @@ class StatsScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(donationsProvider),
         data: (donations) {
           if (donations.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const KoloMark(Icons.favorite_rounded),
-                  const SizedBox(height: KoloSpace.lg),
-                  Text(t.noDonations, textAlign: TextAlign.center),
-                ],
-              ),
+            return KoloEmptyState(
+              icon: Icons.favorite_rounded,
+              title: t.noDonations,
             );
           }
 
