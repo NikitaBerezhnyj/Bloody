@@ -54,9 +54,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final donationsAsync = ref.watch(donationsProvider);
     final daysLeftAsync = ref.watch(daysLeftProvider);
 
-    final user = userAsync.valueOrNull;
-    final donations = donationsAsync.valueOrNull ?? [];
-    final daysLeft = daysLeftAsync.valueOrNull ?? 0;
+    final user = userAsync.value;
+    final donations = donationsAsync.value ?? [];
+    final daysLeft = daysLeftAsync.value ?? 0;
 
     final hasDonations = donations.isNotEmpty;
     final requiresAgeConfirmation = (user?.age ?? 0) >= 65;

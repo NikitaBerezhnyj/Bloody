@@ -64,7 +64,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final t = AppLocalizations.of(context)!;
 
     final themeAsync = ref.watch(themeProvider);
-    final selectedTheme = themeAsync.valueOrNull ?? ThemeMode.system;
+    final selectedTheme = themeAsync.value ?? ThemeMode.system;
 
     return Scaffold(
       appBar: AppHeader(title: t.settingsTitle, showBackButton: true),

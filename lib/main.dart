@@ -34,7 +34,10 @@ void main() async {
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
-  runApp(const ProviderScope(child: BloodyApp()));
+  runApp(
+    // Riverpod 3 retries failed providers by default; keep errors immediate.
+    ProviderScope(retry: (_, _) => null, child: const BloodyApp()),
+  );
 }
 
 class BloodyApp extends ConsumerWidget {
@@ -45,8 +48,8 @@ class BloodyApp extends ConsumerWidget {
     final localeAsync = ref.watch(localeProvider);
     final themeAsync = ref.watch(themeProvider);
 
-    final locale = localeAsync.valueOrNull;
-    final themeMode = themeAsync.valueOrNull ?? ThemeMode.system;
+    final locale = localeAsync.value;
+    final themeMode = themeAsync.value ?? ThemeMode.system;
 
     return MaterialApp(
       title: 'Bloody',
