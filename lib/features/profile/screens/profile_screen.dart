@@ -12,6 +12,7 @@ import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/profile/screens/edit_profile_screen.dart';
+import 'package:bloody/features/reminders/data/notification_service.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -137,11 +138,13 @@ class ProfileScreen extends ConsumerWidget {
 
     final locale = ref.read(localeProvider).languageCode;
     final prompt = ref.read(widgetPromptProvider);
+    final prefs = ref.read(sharedPrefsProvider);
 
     final db = await DatabaseService.getDatabase();
     await db.delete('users');
     await db.delete('donations');
     await prompt.cleanShown();
+    await NotificationService.rescheduleAll(const [], locale, prefs);
 
     await WidgetService.updateWidget(donations: [], locale: locale);
 
