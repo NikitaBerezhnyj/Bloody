@@ -8,17 +8,7 @@ import 'database_service.dart';
 
 class BackupService {
   static Future<void> exportBackup(BuildContext context) async {
-    final db = await DatabaseService.getDatabase();
-
-    final users = await db.query('users');
-    final donations = await db.query('donations');
-
-    final payload = jsonEncode({
-      'version': 1,
-      'exportedAt': DateTime.now().toIso8601String(),
-      'users': users,
-      'donations': donations,
-    });
+    final payload = await buildBackup();
 
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/bloody_backup.json');
@@ -38,7 +28,27 @@ class BackupService {
     if (picked == null) return null;
 
     try {
-      final content = utf8.decode(await picked.readAsBytes());
+      return await restoreBackup(utf8.decode(await picked.readAsBytes()));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<String> buildBackup() async {
+    final db = await DatabaseService.getDatabase();
+
+    return jsonEncode({
+      'version': 1,
+      'exportedAt': DateTime.now().toIso8601String(),
+      'users': await db.query('users'),
+      'donations': await db.query('donations'),
+    });
+  }
+
+  /// Replaces the profile and the donations with the backup's. Returns false
+  /// and changes nothing when [content] is not a backup.
+  static Future<bool> restoreBackup(String content) async {
+    try {
       final Map<String, dynamic> data = jsonDecode(content);
 
       if (!data.containsKey('users') || !data.containsKey('donations')) {
