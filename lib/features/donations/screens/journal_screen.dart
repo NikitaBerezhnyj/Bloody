@@ -92,7 +92,7 @@ class JournalScreen extends ConsumerWidget {
                             size: 36,
                           ),
                           title: Text(
-                            "${typeLabel(t, d.type)} — ${formatDate(d.date)} ${formatTime(d.time)}",
+                            "${typeLabel(t, d.type)} — ${formatDate(context, d.date)} ${formatTime(context, d.time)}",
                           ),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

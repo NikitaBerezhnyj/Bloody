@@ -17,13 +17,17 @@ class DetailsSection extends StatelessWidget {
         (
           icon: Icons.calendar_today_rounded,
           label: t.statsFirstDonation,
-          value: _fmt(stats.firstDate!, t),
+          value: MaterialLocalizations.of(
+            context,
+          ).formatShortDate(stats.firstDate!),
         ),
       if (stats.lastDate != null)
         (
           icon: Icons.event_available_rounded,
           label: t.statsLastDonation,
-          value: _fmt(stats.lastDate!, t),
+          value: MaterialLocalizations.of(
+            context,
+          ).formatShortDate(stats.lastDate!),
         ),
       (
         icon: Icons.timelapse_rounded,
@@ -52,41 +56,5 @@ class DetailsSection extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  String _fmt(DateTime d, AppLocalizations t) {
-    final month = _monthName(d.month, t);
-    return '${d.day} $month ${d.year}';
-  }
-
-  String _monthName(int month, AppLocalizations t) {
-    switch (month) {
-      case 1:
-        return t.month1;
-      case 2:
-        return t.month2;
-      case 3:
-        return t.month3;
-      case 4:
-        return t.month4;
-      case 5:
-        return t.month5;
-      case 6:
-        return t.month6;
-      case 7:
-        return t.month7;
-      case 8:
-        return t.month8;
-      case 9:
-        return t.month9;
-      case 10:
-        return t.month10;
-      case 11:
-        return t.month11;
-      case 12:
-        return t.month12;
-      default:
-        return '';
-    }
   }
 }

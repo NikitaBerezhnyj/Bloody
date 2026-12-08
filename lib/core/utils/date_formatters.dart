@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
-String formatDate(DateTime d) =>
-    "${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}";
+String formatDate(BuildContext context, DateTime date) =>
+    MaterialLocalizations.of(context).formatCompactDate(date);
 
-String formatTime(TimeOfDay t) =>
-    "${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}";
+String formatTime(BuildContext context, TimeOfDay time) =>
+    MaterialLocalizations.of(context).formatTimeOfDay(
+      time,
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
 
 DateTime normalizeDate(DateTime date) =>
     DateTime(date.year, date.month, date.day);

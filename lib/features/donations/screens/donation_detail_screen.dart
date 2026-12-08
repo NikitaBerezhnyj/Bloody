@@ -27,8 +27,8 @@ class DonationDetailScreen extends ConsumerWidget {
 
     final d = donation;
 
-    final dateStr = formatDate(d.date);
-    final timeStr = formatTime(d.time);
+    final dateStr = formatDate(context, d.date);
+    final timeStr = formatTime(context, d.time);
 
     return Scaffold(
       appBar: KoloAppBar(

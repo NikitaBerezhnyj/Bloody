@@ -29,7 +29,7 @@ class StepDateTime extends StatelessWidget {
             icon: Icons.calendar_today_rounded,
             label: t.date,
             value: selectedDate != null
-                ? formatDate(selectedDate!)
+                ? formatDate(context, selectedDate!)
                 : t.dateError,
             onTap: () async {
               final now = DateTime.now();
@@ -47,7 +47,7 @@ class StepDateTime extends StatelessWidget {
             icon: Icons.access_time_rounded,
             label: t.time,
             value: selectedTime != null
-                ? formatTime(selectedTime!)
+                ? formatTime(context, selectedTime!)
                 : t.timeError,
             onTap: () async {
               final picked = await showTimePicker(

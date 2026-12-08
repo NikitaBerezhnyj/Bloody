@@ -108,7 +108,7 @@ class _ProfileFormState extends State<ProfileForm> {
         child: AbsorbPointer(
           child: TextFormField(
             controller: TextEditingController(
-              text: _birthday != null ? formatDate(_birthday!) : '',
+              text: _birthday != null ? formatDate(context, _birthday!) : '',
             ),
             decoration: InputDecoration(
               labelText: t.birthdayLabel,

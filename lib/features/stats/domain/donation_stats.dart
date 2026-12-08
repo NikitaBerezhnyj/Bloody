@@ -1,4 +1,3 @@
-import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 
 class DonationStats {
@@ -7,7 +6,6 @@ class DonationStats {
   final int plasma;
   final int platelets;
   final int avgIntervalDays;
-  final String lastDonationDate;
   final int daysSinceLast;
   final List<int> availableYears;
   final DateTime? firstDate;
@@ -21,7 +19,6 @@ class DonationStats {
     required this.plasma,
     required this.platelets,
     required this.avgIntervalDays,
-    required this.lastDonationDate,
     required this.daysSinceLast,
     required this.availableYears,
     this.firstDate,
@@ -59,7 +56,6 @@ class DonationStats {
     }
 
     final last = all.first;
-    final lastDate = formatDate(last.date);
 
     DateTime? firstDt;
     DateTime? lastDt;
@@ -89,7 +85,6 @@ class DonationStats {
       plasma: plasma,
       platelets: platelets,
       avgIntervalDays: avg,
-      lastDonationDate: lastDate,
       daysSinceLast: now.difference(last.date).inDays,
       availableYears: years,
       firstDate: firstDt,

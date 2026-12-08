@@ -91,7 +91,7 @@ class ProfileScreen extends ConsumerWidget {
                     DetailRow(
                       icon: Icons.cake_rounded,
                       label: t.birthdayLabel,
-                      value: formatDate(user.birthday),
+                      value: formatDate(context, user.birthday),
                     ),
                     DetailRow(
                       icon: Icons.person_outline_rounded,

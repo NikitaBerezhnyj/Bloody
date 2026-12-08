@@ -1,3 +1,4 @@
+import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -26,10 +27,8 @@ class StepConfirmation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final dateStr =
-        "${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}";
-    final timeStr =
-        "${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}";
+    final dateStr = formatDate(context, date);
+    final timeStr = formatTime(context, time);
 
     return StepWrapper(
       title: t.confirmation,
