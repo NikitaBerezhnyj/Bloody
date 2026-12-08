@@ -10,6 +10,9 @@ class CalculationService {
 
   static const String wholeBloodType = "donationWholeBlood";
 
+  static DateTime _daysAfter(DateTime date, int days) =>
+      DateTime(date.year, date.month, date.day + days);
+
   static Future<int> calculateDaysLeft(List<Donation> donations) async {
     if (donations.isEmpty) return 0;
 
@@ -25,9 +28,9 @@ class CalculationService {
 
     final cooldownDays = donationCooldownDays[lastDonation.type] ?? 60;
 
-    final nextByType = lastDate.add(Duration(days: cooldownDays));
+    final nextByType = _daysAfter(lastDate, cooldownDays);
 
-    final oneYearAgo = today.subtract(const Duration(days: 365));
+    final oneYearAgo = _daysAfter(today, -365);
 
     final wholeBloodDonations = donations
         .where((d) =>
@@ -46,8 +49,7 @@ class CalculationService {
             (a, b) => normalizeDate(a.date).isBefore(b.date) ? a : b,
       );
 
-      nextByYearLimit =
-          normalizeDate(oldest.date).add(const Duration(days: 365));
+      nextByYearLimit = _daysAfter(oldest.date, 365);
     }
 
     final candidateDates = [nextByType];
@@ -59,7 +61,12 @@ class CalculationService {
     final nextPossibleDate =
     candidateDates.reduce((a, b) => a.isAfter(b) ? a : b);
 
-    final daysLeft = nextPossibleDate.difference(today).inDays;
+    // In UTC every day is 24 hours long; local days differ at clock changes.
+    final daysLeft = DateTime.utc(
+      nextPossibleDate.year,
+      nextPossibleDate.month,
+      nextPossibleDate.day,
+    ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
 
     return daysLeft > 0 ? daysLeft : 0;
   }
