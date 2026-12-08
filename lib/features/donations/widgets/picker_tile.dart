@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 class PickerTile extends StatelessWidget {
@@ -21,12 +22,12 @@ class PickerTile extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: KoloRadius.inner,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           border: Border.all(color: colorScheme.outlineVariant),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: KoloRadius.inner,
         ),
         child: Row(
           children: [

@@ -78,7 +78,6 @@ class _TypeTile extends StatelessWidget {
             Text(
               '$count',
               style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
                 color: active
                     ? colorScheme.onSurface
                     : colorScheme.onSurfaceVariant,

@@ -35,7 +35,7 @@ const Map<String, int> donationCooldownDays = {
 };
 
 const typeIcons = {
-  'donationWholeBlood': Icons.bloodtype,
-  'donationPlasma': Icons.opacity,
-  'donationPlatelets': Icons.healing,
+  'donationWholeBlood': Icons.bloodtype_rounded,
+  'donationPlasma': Icons.opacity_rounded,
+  'donationPlatelets': Icons.healing_rounded,
 };

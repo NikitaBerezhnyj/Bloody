@@ -1,9 +1,8 @@
-import 'package:bloody/core/widgets/section_label.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/stats/domain/donation_stats.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
-import 'package:bloody/core/widgets/detail_card.dart';
 
 class DetailsSection extends StatelessWidget {
   final DonationStats stats;
@@ -16,24 +15,24 @@ class DetailsSection extends StatelessWidget {
     final items = <({IconData icon, String label, String value})>[
       if (stats.firstDate != null)
         (
-          icon: Icons.calendar_today_outlined,
+          icon: Icons.calendar_today_rounded,
           label: t.statsFirstDonation,
           value: _fmt(stats.firstDate!, t),
         ),
       if (stats.lastDate != null)
         (
-          icon: Icons.event_available_outlined,
+          icon: Icons.event_available_rounded,
           label: t.statsLastDonation,
           value: _fmt(stats.lastDate!, t),
         ),
       (
-        icon: Icons.timelapse_outlined,
+        icon: Icons.timelapse_rounded,
         label: t.statsAvgInterval,
         value: '${stats.avgIntervalDays} ${t.statsDays}',
       ),
       if (stats.bestYear != null)
         (
-          icon: Icons.workspace_premium_outlined,
+          icon: Icons.workspace_premium_rounded,
           label: t.statsBestYear,
           value: '${stats.bestYear} · ${stats.bestYearCount}×',
         ),
@@ -44,9 +43,8 @@ class DetailsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionLabel(label: t.statsDetails),
-        const SizedBox(height: 8),
-        DetailCard(
+        KoloSection(
+          title: t.statsDetails,
           children: [
             for (final item in items)
               DetailRow(icon: item.icon, label: item.label, value: item.value),

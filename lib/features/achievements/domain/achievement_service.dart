@@ -76,7 +76,7 @@ class AchievementService {
     return {
       'wholeBlood': AchievementCategory(
         name: t.donationWholeBlood,
-        icon: Icons.bloodtype,
+        icon: Icons.bloodtype_rounded,
         achievements: _levelled('wholeBlood', wholeBlood.length, [
           (t.achievementWholeBlood1, t.achievementWholeBlood1Description),
           (t.achievementWholeBlood3, t.achievementWholeBlood3Description),
@@ -89,7 +89,7 @@ class AchievementService {
       ),
       'plasma': AchievementCategory(
         name: t.donationPlasma,
-        icon: Icons.opacity,
+        icon: Icons.opacity_rounded,
         achievements: _levelled('plasma', plasma.length, [
           (t.achievementPlasma1, t.achievementPlasma1Description),
           (t.achievementPlasma3, t.achievementPlasma3Description),
@@ -102,7 +102,7 @@ class AchievementService {
       ),
       'platelets': AchievementCategory(
         name: t.donationPlatelets,
-        icon: Icons.healing,
+        icon: Icons.healing_rounded,
         achievements: _levelled('platelets', platelets.length, [
           (t.achievementPlatelets1, t.achievementPlatelets1Description),
           (t.achievementPlatelets3, t.achievementPlatelets3Description),
@@ -115,7 +115,7 @@ class AchievementService {
       ),
       'other': AchievementCategory(
         name: t.achievementOtherTitle,
-        icon: Icons.emoji_events,
+        icon: Icons.emoji_events_rounded,
         achievements: _buildSpecialAchievements(
           donations,
           isUniversal:
@@ -159,7 +159,7 @@ class AchievementService {
         title: t.achievementUniversal,
         achieved: isUniversal,
         description: t.achievementUniversalDescription,
-        icon: Icons.all_inclusive,
+        icon: Icons.all_inclusive_rounded,
       ),
     );
 
@@ -181,7 +181,7 @@ class AchievementService {
         title: t.achievementHolidayDonor,
         achieved: hasHolidayDonation,
         description: t.achievementHolidayDonorDescription,
-        icon: Icons.celebration,
+        icon: Icons.celebration_rounded,
       ),
     );
 
@@ -195,7 +195,7 @@ class AchievementService {
         title: t.achievementEarlyBird,
         achieved: hasEarlyBirdDonation,
         description: t.achievementEarlyBirdDescription,
-        icon: Icons.wb_sunny,
+        icon: Icons.wb_sunny_rounded,
       ),
     );
 

@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 class SelectionCard extends StatelessWidget {
@@ -21,7 +22,7 @@ class SelectionCard extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: KoloRadius.inner,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -33,7 +34,7 @@ class SelectionCard extends StatelessWidget {
                 : colorScheme.outlineVariant,
             width: isSelected ? 2 : 1,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: KoloRadius.inner,
         ),
         child: Row(
           children: [
@@ -55,7 +56,11 @@ class SelectionCard extends StatelessWidget {
             ),
             const Spacer(),
             if (isSelected)
-              Icon(Icons.check_circle, color: colorScheme.primary, size: 20),
+              Icon(
+                Icons.check_circle_rounded,
+                color: colorScheme.primary,
+                size: 20,
+              ),
           ],
         ),
       ),

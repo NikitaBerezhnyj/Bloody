@@ -151,45 +151,51 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
-          NavCard(
-            icon: Icons.person,
-            label: t.profileTitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const ProfileScreen()),
-            ),
-          ),
-          NavCard(
-            icon: Icons.list_alt,
-            label: t.journalTitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const JournalScreen()),
-            ),
-          ),
-          NavCard(
-            icon: Icons.bar_chart,
-            label: t.statsTitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const StatsScreen()),
-            ),
-          ),
-          NavCard(
-            icon: Icons.celebration,
-            label: t.achievementsTitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AchievementsScreen()),
-            ),
-          ),
-          NavCard(
-            icon: Icons.library_books_rounded,
-            label: t.recommendationsTitle,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const RecommendationsScreen()),
-            ),
+          KoloSection(
+            children: [
+              NavCard(
+                icon: Icons.person_rounded,
+                label: t.profileTitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                ),
+              ),
+              NavCard(
+                icon: Icons.list_alt_rounded,
+                label: t.journalTitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const JournalScreen()),
+                ),
+              ),
+              NavCard(
+                icon: Icons.bar_chart_rounded,
+                label: t.statsTitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const StatsScreen()),
+                ),
+              ),
+              NavCard(
+                icon: Icons.celebration_rounded,
+                label: t.achievementsTitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AchievementsScreen()),
+                ),
+              ),
+              NavCard(
+                icon: Icons.library_books_rounded,
+                label: t.recommendationsTitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const RecommendationsScreen(),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

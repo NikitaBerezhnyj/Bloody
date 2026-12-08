@@ -13,7 +13,7 @@ class RecommendationsScreen extends StatelessWidget {
     recommendations = [
       (
         title: t.recBeforeDonation,
-        icon: Icons.water_drop_outlined,
+        icon: Icons.water_drop_rounded,
         items: [
           t.recBeforeDonation1,
           t.recBeforeDonation2,
@@ -25,7 +25,7 @@ class RecommendationsScreen extends StatelessWidget {
       ),
       (
         title: t.recAfterDonation,
-        icon: Icons.healing_outlined,
+        icon: Icons.healing_rounded,
         items: [
           t.recAfterDonation1,
           t.recAfterDonation2,
@@ -36,7 +36,7 @@ class RecommendationsScreen extends StatelessWidget {
       ),
       (
         title: t.recNutrition,
-        icon: Icons.restaurant_outlined,
+        icon: Icons.restaurant_rounded,
         items: [
           t.recNutrition1,
           t.recNutrition2,
@@ -47,7 +47,7 @@ class RecommendationsScreen extends StatelessWidget {
       ),
       (
         title: t.recRestrictions,
-        icon: Icons.block_outlined,
+        icon: Icons.block_rounded,
         items: [
           t.recRestrictions1,
           t.recRestrictions2,
@@ -61,14 +61,17 @@ class RecommendationsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: KoloAppBar(title: t.recommendationsTitle),
-      body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        itemCount: recommendations.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 12),
-        itemBuilder: (context, index) {
-          final section = recommendations[index];
-          return _RecommendationCard(section: section);
-        },
+      body: SafeArea(
+        top: false,
+        child: ListView.separated(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          itemCount: recommendations.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            final section = recommendations[index];
+            return _RecommendationCard(section: section);
+          },
+        ),
       ),
     );
   }
@@ -98,7 +101,7 @@ class _RecommendationCard extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     color: colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: KoloRadius.inner,
                   ),
                   child: Icon(
                     section.icon,
@@ -110,9 +113,7 @@ class _RecommendationCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     section.title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: theme.textTheme.titleMedium,
                   ),
                 ),
               ],

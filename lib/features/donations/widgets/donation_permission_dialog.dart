@@ -7,50 +7,22 @@ class DonationPermissionDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
 
-    return Dialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.health_and_safety, size: 60, color: colorScheme.error),
-            const SizedBox(height: 16),
-            Text(
-              t.permissionDialogTitle,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              t.permissionDialogDescription,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: Text(t.no),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: Text(t.yes),
-                  ),
-                ),
-              ],
-            ),
-          ],
+    return AlertDialog(
+      icon: Icon(Icons.health_and_safety_rounded, color: colorScheme.error),
+      title: Text(t.permissionDialogTitle, textAlign: TextAlign.center),
+      content: Text(t.permissionDialogDescription, textAlign: TextAlign.center),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(t.no),
         ),
-      ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(t.yes),
+        ),
+      ],
     );
   }
 }

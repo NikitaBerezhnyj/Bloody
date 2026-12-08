@@ -28,7 +28,6 @@ class HeroSection extends StatelessWidget {
                     '${stats.total}',
                     style: theme.textTheme.displayLarge?.copyWith(
                       color: colorScheme.onPrimaryContainer,
-                      fontWeight: FontWeight.bold,
                       height: 1,
                     ),
                   ),
@@ -52,7 +51,7 @@ class HeroSection extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.opacity,
+              Icons.opacity_rounded,
               size: 72,
               color: colorScheme.onPrimaryContainer.withValues(alpha: 0.5),
             ),

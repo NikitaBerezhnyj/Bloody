@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/features/achievements/widgets/achievement_dialog.dart';
 
@@ -29,7 +30,7 @@ class AchievementTile extends StatelessWidget {
         : colorScheme.onSurfaceVariant;
 
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: KoloRadius.inner,
       onTap: achieved
           ? () => showDialog(
               context: context,

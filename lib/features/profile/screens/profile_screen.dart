@@ -12,7 +12,6 @@ import 'package:bloody/features/home_widget/data/widget_prompt_service.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
-import 'package:bloody/core/widgets/detail_card.dart';
 import 'package:bloody/features/profile/screens/edit_profile_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -51,7 +50,7 @@ class ProfileScreen extends ConsumerWidget {
             title: t.profileTitle,
             actions: [
               IconButton(
-                icon: const Icon(Icons.edit_outlined),
+                icon: const Icon(Icons.edit_rounded),
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -77,32 +76,26 @@ class ProfileScreen extends ConsumerWidget {
                     user.bloodType,
                     style: textTheme.headlineSmall?.copyWith(
                       color: colorScheme.primary,
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  user.name,
-                  style: textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                Text(user.name, style: textTheme.headlineSmall),
                 const SizedBox(height: 32),
-                DetailCard(
+                KoloSection(
                   children: [
                     DetailRow(
-                      icon: Icons.cake_outlined,
+                      icon: Icons.cake_rounded,
                       label: t.birthdayLabel,
                       value: formatDate(user.birthday),
                     ),
                     DetailRow(
-                      icon: Icons.person_outline,
+                      icon: Icons.person_outline_rounded,
                       label: t.genderLabel,
                       value: user.gender == 'male' ? t.male : t.female,
                     ),
                     DetailRow(
-                      icon: Icons.bloodtype_outlined,
+                      icon: Icons.bloodtype_rounded,
                       label: t.bloodTypeLabel,
                       value: bloodTypeLabel(user.bloodType),
                     ),

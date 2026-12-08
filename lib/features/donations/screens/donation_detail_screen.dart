@@ -5,7 +5,6 @@ import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/utils/date_formatters.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
-import 'package:bloody/core/widgets/detail_card.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/donations/screens/edit_donation_screen.dart';
 
@@ -36,7 +35,7 @@ class DonationDetailScreen extends ConsumerWidget {
         title: t.detailsView,
         actions: [
           IconButton(
-            icon: const Icon(Icons.edit_outlined),
+            icon: const Icon(Icons.edit_rounded),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -68,12 +67,7 @@ class DonationDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    typeLabel(t, d.type),
-                    style: textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  Text(typeLabel(t, d.type), style: textTheme.headlineSmall),
                   const SizedBox(height: 4),
                   Text(
                     '$dateStr  •  $timeStr',
@@ -87,15 +81,15 @@ class DonationDetailScreen extends ConsumerWidget {
 
             const SizedBox(height: 32),
 
-            DetailCard(
+            KoloSection(
               children: [
                 DetailRow(
-                  icon: Icons.calendar_today,
+                  icon: Icons.calendar_today_rounded,
                   label: t.date,
                   value: dateStr,
                 ),
                 DetailRow(
-                  icon: Icons.access_time,
+                  icon: Icons.access_time_rounded,
                   label: t.time,
                   value: timeStr,
                 ),
@@ -110,7 +104,11 @@ class DonationDetailScreen extends ConsumerWidget {
                   value: feelingLabel(t, d.feeling),
                 ),
                 if (d.notes.isNotEmpty)
-                  DetailRow(icon: Icons.notes, label: t.notes, value: d.notes),
+                  DetailRow(
+                    icon: Icons.notes_rounded,
+                    label: t.notes,
+                    value: d.notes,
+                  ),
               ],
             ),
 

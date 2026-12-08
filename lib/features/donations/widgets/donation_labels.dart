@@ -13,7 +13,7 @@ String typeLabel(AppLocalizations t, String key) => {
         k,
 }[key]!;
 
-IconData typeIcon(String key) => typeIcons[key] ?? Icons.bloodtype;
+IconData typeIcon(String key) => typeIcons[key] ?? Icons.bloodtype_rounded;
 
 class Feeling {
   final String key;

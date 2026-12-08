@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
@@ -33,7 +34,7 @@ class StepConfirmation extends StatelessWidget {
     return StepWrapper(
       title: t.confirmation,
       child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: KoloRadius.inner),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

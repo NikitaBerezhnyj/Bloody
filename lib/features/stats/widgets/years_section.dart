@@ -1,10 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
-import 'package:bloody/core/widgets/section_label.dart';
-import 'package:bloody/core/widgets/detail_card.dart';
 
 class YearsSection extends StatefulWidget {
   final List<Donation> donations;
@@ -40,16 +39,15 @@ class _YearsSectionState extends State<YearsSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionLabel(label: t.statsPerYear),
-        const SizedBox(height: 8),
-        DetailCard(
+        KoloSection(
+          title: t.statsPerYear,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
               child: Row(
                 children: [
                   Icon(
-                    Icons.calendar_today_outlined,
+                    Icons.calendar_today_rounded,
                     size: 20,
                     color: scheme.primary,
                   ),
@@ -58,13 +56,13 @@ class _YearsSectionState extends State<YearsSection> {
                     child: Text('$year', style: theme.textTheme.titleMedium),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.chevron_left),
+                    icon: const Icon(Icons.chevron_left_rounded),
                     onPressed: idx > 0
                         ? () => setState(() => _selectedYear = years[idx - 1])
                         : null,
                   ),
                   IconButton(
-                    icon: const Icon(Icons.chevron_right),
+                    icon: const Icon(Icons.chevron_right_rounded),
                     onPressed: idx < years.length - 1
                         ? () => setState(() => _selectedYear = years[idx + 1])
                         : null,

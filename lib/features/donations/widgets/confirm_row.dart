@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 class ConfirmRow extends StatelessWidget {
@@ -19,7 +20,7 @@ class ConfirmRow extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: KoloRadius.mark,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
@@ -43,7 +44,7 @@ class ConfirmRow extends StatelessWidget {
             ),
             if (onTap != null)
               Icon(
-                Icons.chevron_right,
+                Icons.chevron_right_rounded,
                 color: colorScheme.onSurfaceVariant,
                 size: 20,
               ),

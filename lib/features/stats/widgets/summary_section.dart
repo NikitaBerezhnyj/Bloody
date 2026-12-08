@@ -1,8 +1,8 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/stats/domain/donation_stats.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
-import 'package:bloody/core/widgets/detail_card.dart';
 
 class SummarySection extends StatelessWidget {
   final DonationStats stats;
@@ -26,14 +26,11 @@ class SummarySection extends StatelessWidget {
       children: [
         Text(
           '${stats.total}',
-          style: theme.textTheme.displayMedium?.copyWith(
-            color: scheme.primary,
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.displayMedium?.copyWith(color: scheme.primary),
         ),
         Text(t.statsTotalDonations, style: theme.textTheme.titleMedium),
         const SizedBox(height: 20),
-        DetailCard(
+        KoloSection(
           children: [
             for (final (key, count) in types)
               _TypeRow(
@@ -97,9 +94,7 @@ class _TypeRow extends StatelessWidget {
             child: Text(
               '$count',
               textAlign: TextAlign.end,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: theme.textTheme.titleMedium,
             ),
           ),
         ],

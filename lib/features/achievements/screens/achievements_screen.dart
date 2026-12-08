@@ -1,5 +1,4 @@
 import 'package:kolo_app/kolo_app.dart';
-import 'package:bloody/core/widgets/section_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/features/achievements/providers/achievements_provider.dart';
@@ -22,46 +21,54 @@ class AchievementsScreen extends ConsumerWidget {
         error: (_, _) => KoloErrorState(
           onRetry: () => ref.invalidate(achievementsProvider(localeCode)),
         ),
-        data: (achievements) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: achievements.entries.map((entry) {
-            final category = entry.value;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionLabel(label: category.name),
-                const SizedBox(height: 12),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    const columns = 3;
-                    const spacing = 16.0;
-                    final tileWidth =
-                        (constraints.maxWidth - spacing * (columns - 1)) /
-                        columns;
-                    return Wrap(
-                      spacing: spacing,
-                      runSpacing: spacing,
-                      children: category.achievements
-                          .map<Widget>(
-                            (a) => SizedBox(
-                              width: tileWidth,
-                              child: AchievementTile(
-                                icon: a.icon ?? category.icon,
-                                title: a.title,
-                                subtitle: a.level?.toString() ?? "",
-                                description: a.description ?? "",
-                                achieved: a.achieved,
+        data: (achievements) => SafeArea(
+          top: false,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: achievements.entries.map((entry) {
+              final category = entry.value;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.name,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      const columns = 3;
+                      const spacing = 16.0;
+                      final tileWidth =
+                          (constraints.maxWidth - spacing * (columns - 1)) /
+                          columns;
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: category.achievements
+                            .map<Widget>(
+                              (a) => SizedBox(
+                                width: tileWidth,
+                                child: AchievementTile(
+                                  icon: a.icon ?? category.icon,
+                                  title: a.title,
+                                  subtitle: a.level?.toString() ?? "",
+                                  description: a.description ?? "",
+                                  achieved: a.achieved,
+                                ),
                               ),
-                            ),
-                          )
-                          .toList(),
-                    );
-                  },
-                ),
-                const SizedBox(height: 24),
-              ],
-            );
-          }).toList(),
+                            )
+                            .toList(),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              );
+            }).toList(),
+          ),
         ),
       ),
     );

@@ -124,10 +124,9 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen>
 
                                   Text(
                                     a.title,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineSmall
-                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineSmall,
                                     textAlign: TextAlign.center,
                                   ),
 

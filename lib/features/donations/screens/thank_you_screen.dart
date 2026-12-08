@@ -28,7 +28,7 @@ class ThankYouScreen extends StatelessWidget {
             (a) => UnlockedAchievement(
               title: a.title,
               description: a.description!,
-              icon: a.icon ?? Icons.emoji_events,
+              icon: a.icon ?? Icons.emoji_events_rounded,
             ),
           )
           .toList();

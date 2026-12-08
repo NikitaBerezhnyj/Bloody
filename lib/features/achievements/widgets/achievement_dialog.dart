@@ -44,9 +44,7 @@ class AchievementDialog extends StatelessWidget {
               const SizedBox(height: 24),
               Text(
                 title,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: theme.textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),

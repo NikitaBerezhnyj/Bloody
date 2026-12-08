@@ -63,26 +63,21 @@ class _PromoView extends StatelessWidget {
           height: 160,
           decoration: BoxDecoration(
             color: colorScheme.primary,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.3),
-                blurRadius: 24,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            borderRadius: KoloRadius.container,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.opacity, color: Colors.white70, size: 28),
+              Icon(
+                Icons.opacity_rounded,
+                color: colorScheme.onPrimary,
+                size: 28,
+              ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 '42',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colorScheme.onPrimary,
                   fontSize: 48,
                   fontWeight: FontWeight.bold,
                   height: 1,
@@ -91,7 +86,9 @@ class _PromoView extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 t.daysUntilNextDonation,
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
+                style: textTheme.labelSmall?.copyWith(
+                  color: colorScheme.onPrimary,
+                ),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -100,9 +97,7 @@ class _PromoView extends StatelessWidget {
         const Spacer(),
         Text(
           t.widgetPromptTitle,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 12),
@@ -131,22 +126,20 @@ class _InstructionsView extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     final steps = [
-      (icon: Icons.touch_app_outlined, text: t.widgetStep1),
-      (icon: Icons.widgets_outlined, text: t.widgetStep2),
-      (icon: Icons.search, text: t.widgetStep3),
-      (icon: Icons.open_with, text: t.widgetStep4),
+      (icon: Icons.touch_app_rounded, text: t.widgetStep1),
+      (icon: Icons.widgets_rounded, text: t.widgetStep2),
+      (icon: Icons.search_rounded, text: t.widgetStep3),
+      (icon: Icons.open_with_rounded, text: t.widgetStep4),
     ];
 
     return Column(
       children: [
         const Spacer(),
-        Icon(Icons.widgets_outlined, color: colorScheme.primary, size: 48),
+        Icon(Icons.widgets_rounded, color: colorScheme.primary, size: 48),
         const SizedBox(height: 16),
         Text(
           t.widgetInstructionsTitle,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 32),
         ...steps.indexed.map(((int, ({IconData icon, String text})) entry) {
@@ -166,10 +159,8 @@ class _InstructionsView extends StatelessWidget {
                   child: Center(
                     child: Text(
                       '${i + 1}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: colorScheme.onPrimary,
                       ),
                     ),
                   ),
@@ -178,10 +169,7 @@ class _InstructionsView extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                      step.text,
-                      style: const TextStyle(fontSize: 15, height: 1.4),
-                    ),
+                    child: Text(step.text, style: theme.textTheme.bodyLarge),
                   ),
                 ),
               ],

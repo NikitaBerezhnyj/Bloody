@@ -26,7 +26,7 @@ class StepDateTime extends StatelessWidget {
       child: Column(
         children: [
           PickerTile(
-            icon: Icons.calendar_today,
+            icon: Icons.calendar_today_rounded,
             label: t.date,
             value: selectedDate != null
                 ? formatDate(selectedDate!)
@@ -44,7 +44,7 @@ class StepDateTime extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           PickerTile(
-            icon: Icons.access_time,
+            icon: Icons.access_time_rounded,
             label: t.time,
             value: selectedTime != null
                 ? formatTime(selectedTime!)

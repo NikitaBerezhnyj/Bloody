@@ -38,15 +38,18 @@ class StatsScreen extends ConsumerWidget {
 
           final stats = DonationStats.from(donations);
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-            children: [
-              SummarySection(stats: stats, t: t),
-              const SizedBox(height: 24),
-              YearsSection(donations: donations, t: t),
-              const SizedBox(height: 24),
-              DetailsSection(stats: stats, t: t),
-            ],
+          return SafeArea(
+            top: false,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+              children: [
+                SummarySection(stats: stats, t: t),
+                const SizedBox(height: 24),
+                YearsSection(donations: donations, t: t),
+                const SizedBox(height: 24),
+                DetailsSection(stats: stats, t: t),
+              ],
+            ),
           );
         },
       ),

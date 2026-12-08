@@ -80,14 +80,14 @@ class _HomeBannerState extends State<HomeBanner> {
             onPageChanged: (index) => setState(() => _currentPage = index),
             children: [
               _BannerCard(
-                icon: Icons.favorite,
+                icon: Icons.favorite_rounded,
                 text: widget.daysLeft > 0
                     ? t.cannotDonate(widget.daysLeft)
                     : t.canDonate,
                 highlighted: true,
               ),
               if (showStats)
-                _BannerCard(icon: Icons.emoji_events, text: message),
+                _BannerCard(icon: Icons.emoji_events_rounded, text: message),
             ],
           ),
         ),
