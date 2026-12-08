@@ -56,19 +56,7 @@ class DonationDetailScreen extends ConsumerWidget {
             Center(
               child: Column(
                 children: [
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      typeIcon(d.type),
-                      color: colorScheme.primary,
-                      size: 40,
-                    ),
-                  ),
+                  KoloMark(typeIcon(d.type), size: 80),
                   const SizedBox(height: 12),
                   Text(typeLabel(t, d.type), style: textTheme.headlineSmall),
                   const SizedBox(height: 4),

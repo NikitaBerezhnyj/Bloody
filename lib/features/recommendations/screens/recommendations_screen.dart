@@ -101,19 +101,7 @@ class _RecommendationCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: colorScheme.primaryContainer,
-                    borderRadius: KoloRadius.inner,
-                  ),
-                  child: Icon(
-                    section.icon,
-                    color: colorScheme.onPrimaryContainer,
-                    size: 22,
-                  ),
-                ),
+                KoloMark(section.icon, size: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
