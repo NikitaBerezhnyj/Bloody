@@ -84,8 +84,7 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
     final userAsync = ref.watch(userProvider);
 
     return userAsync.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () => const Scaffold(),
       error: (_, _) => Scaffold(
         body: KoloErrorState(onRetry: () => ref.invalidate(userProvider)),
       ),

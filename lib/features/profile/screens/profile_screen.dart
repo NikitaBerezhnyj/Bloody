@@ -26,41 +26,41 @@ class ProfileScreen extends ConsumerWidget {
 
     final userAsync = ref.watch(userProvider);
 
-    return userAsync.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (_, _) => Scaffold(
-        appBar: KoloAppBar(title: t.profileTitle),
-        body: KoloErrorState(onRetry: () => ref.invalidate(userProvider)),
-      ),
-      data: (user) {
-        if (user == null) {
-          Future.microtask(() {
-            if (!context.mounted) return;
-            Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const WelcomeScreen()),
-              (route) => false,
-            );
-          });
-          return const SizedBox.shrink();
-        }
+    final user = userAsync.value;
 
-        return Scaffold(
-          appBar: KoloAppBar(
-            title: t.profileTitle,
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.edit_rounded),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => EditProfileScreen(user: user),
-                  ),
+    return Scaffold(
+      appBar: KoloAppBar(
+        title: t.profileTitle,
+        actions: [
+          if (user != null)
+            IconButton(
+              icon: const Icon(Icons.edit_rounded),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => EditProfileScreen(user: user),
                 ),
               ),
-            ],
-          ),
-          body: SingleChildScrollView(
+            ),
+        ],
+      ),
+      body: KoloAsyncView(
+        value: userAsync,
+        loading: const KoloListSkeleton(),
+        onRetry: () => ref.invalidate(userProvider),
+        data: (user) {
+          if (user == null) {
+            Future.microtask(() {
+              if (!context.mounted) return;
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const WelcomeScreen()),
+                (route) => false,
+              );
+            });
+            return const SizedBox.shrink();
+          }
+
+          return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
@@ -103,16 +103,18 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ],
             ),
-          ),
-          bottomNavigationBar: SafeArea(
-            minimum: const EdgeInsets.all(KoloSpace.md),
-            child: OutlinedButton(
-              onPressed: () => _confirmAndLogout(context, ref),
-              child: Text(t.logout),
+          );
+        },
+      ),
+      bottomNavigationBar: user == null
+          ? null
+          : SafeArea(
+              minimum: const EdgeInsets.all(KoloSpace.md),
+              child: OutlinedButton(
+                onPressed: () => _confirmAndLogout(context, ref),
+                child: Text(t.logout),
+              ),
             ),
-          ),
-        );
-      },
     );
   }
 

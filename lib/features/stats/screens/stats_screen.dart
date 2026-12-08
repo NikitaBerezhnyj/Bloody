@@ -18,10 +18,10 @@ class StatsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: KoloAppBar(title: t.statsTitle),
-      body: donationsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            KoloErrorState(onRetry: () => ref.invalidate(donationsProvider)),
+      body: KoloAsyncView(
+        value: donationsAsync,
+        loading: const KoloListSkeleton(),
+        onRetry: () => ref.invalidate(donationsProvider),
         data: (donations) {
           if (donations.isEmpty) {
             return Center(
