@@ -181,7 +181,6 @@
   "deleteDonationContent": "¿Está seguro de que desea eliminar este registro de donación? Esta acción no se puede deshacer.",
   "donationDeleted": "Donación eliminada",
   "statsTotalDonations": "donaciones",
-  "statsLivesLabel": "personas salvadas",
   "statsPerYear": "Por año",
   "statsDonationsYear": "donaciones por año",
   "statsDetails": "Detalles",

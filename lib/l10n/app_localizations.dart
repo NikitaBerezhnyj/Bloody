@@ -636,12 +636,6 @@ abstract class AppLocalizations {
   /// **'donations'**
   String get statsTotalDonations;
 
-  /// No description provided for @statsLivesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'people saved'**
-  String get statsLivesLabel;
-
   /// No description provided for @statsPerYear.
   ///
   /// In en, this message translates to:

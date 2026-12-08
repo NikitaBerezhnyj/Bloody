@@ -181,7 +181,6 @@
   "deleteDonationContent": "Voulez-vous vraiment supprimer cet enregistrement de don ? Cette action est irréversible.",
   "donationDeleted": "Don supprimé",
   "statsTotalDonations": "dons",
-  "statsLivesLabel": "personnes sauvées",
   "statsPerYear": "Par année",
   "statsDonationsYear": "dons par an",
   "statsDetails": "Détails",
