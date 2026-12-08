@@ -23,9 +23,7 @@ class _WidgetPromptScreenState extends State<WidgetPromptScreen> {
             horizontal: 32 + koloGutter(MediaQuery.sizeOf(context).width),
           ),
           child: AnimatedSwitcher(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 300),
+            duration: koloDuration(context, const Duration(milliseconds: 300)),
             child: _showInstructions
                 ? const _InstructionsView()
                 : const _PromoView(),

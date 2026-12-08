@@ -24,9 +24,7 @@ class SelectionCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: KoloRadius.inner,
       child: AnimatedContainer(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 200),
+        duration: koloDuration(context, const Duration(milliseconds: 200)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: isSelected ? colorScheme.primaryContainer : null,

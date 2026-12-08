@@ -88,9 +88,7 @@ class _EditDonationScreenState extends ConsumerState<EditDonationScreen> {
           title: editing ? _fieldTitle(t, _editingField!) : t.editDonation,
         ),
         body: AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 250),
+          duration: koloDuration(context, const Duration(milliseconds: 250)),
           child: KeyedSubtree(
             key: ValueKey(_editingField),
             child: _buildBody(t),
