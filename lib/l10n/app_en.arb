@@ -68,10 +68,17 @@
   "statsTitle": "Statistics",
   "achievementsTitle": "Achievements",
   "canDonate": "You can donate blood",
-  "cannotDonate": "You can donate blood again in {days} days",
+  "cannotDonate": "You can donate blood again in {days, plural, one{{days} day} other{{days} days}}",
+  "@cannotDonate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "tooEarlyToDonate": "Too early to donate blood",
   "ageLimitBanner": "After 65, blood donation is allowed only with a doctor's permission.",
-  "motivational1": "You have donated {count} times — this has saved approximately {countTimesThree} lives!",
+  "motivational1": "You have donated {count, plural, one{{count} time} other{{count} times}} — this has saved approximately {countTimesThree, plural, one{{countTimesThree} life} other{{countTimesThree} lives}}!",
   "@motivational1": {
     "placeholders": {
       "count": {
@@ -82,7 +89,7 @@
       }
     }
   },
-  "motivational2": "Your donations ({count}) have helped save {countTimesThree} people!",
+  "motivational2": "Your donations ({count}) have helped save {countTimesThree, plural, one{{countTimesThree} person} other{{countTimesThree} people}}!",
   "@motivational2": {
     "placeholders": {
       "count": {
@@ -93,7 +100,7 @@
       }
     }
   },
-  "motivational3": "Well done, {name}! You have already done a good deed {count} times",
+  "motivational3": "Well done, {name}! You have already done a good deed {count, plural, one{{count} time} other{{count} times}}",
   "@motivational3": {
     "placeholders": {
       "name": {
@@ -104,7 +111,7 @@
       }
     }
   },
-  "motivational4": "Amazing! {count} donations — that’s really cool, {name}!",
+  "motivational4": "Amazing! {count, plural, one{{count} donation} other{{count} donations}} — that’s really cool, {name}!",
   "@motivational4": {
     "placeholders": {
       "count": {
@@ -179,7 +186,14 @@
   "deleteDonationTitle": "Delete entry?",
   "deleteDonationContent": "Are you sure you want to delete this donation entry? This action cannot be undone.",
   "donationDeleted": "Donation deleted",
-  "statsTotalDonations": "donations",
+  "statsTotalDonations": "{count, plural, one{donation} other{donations}}",
+  "@statsTotalDonations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statsPerYear": "By year",
   "previousYear": "Previous year",
   "nextYear": "Next year",

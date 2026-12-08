@@ -68,10 +68,10 @@
   "statsTitle": "Estadísticas",
   "achievementsTitle": "Logros",
   "canDonate": "Puede donar sangre",
-  "cannotDonate": "Podrá donar sangre nuevamente en {days} días",
+  "cannotDonate": "Podrá donar sangre nuevamente en {days, plural, one{{days} día} other{{days} días}}",
   "tooEarlyToDonate": "Aún es temprano para donar sangre",
   "ageLimitBanner": "Después de los 65 años, la donación de sangre solo es posible con permiso médico.",
-  "motivational1": "¡Has donado {count} veces — esto ha salvado aproximadamente {countTimesThree} vidas!",
+  "motivational1": "¡Has donado {count, plural, one{{count} vez} other{{count} veces}} — esto ha salvado aproximadamente {countTimesThree, plural, one{{countTimesThree} vida} other{{countTimesThree} vidas}}!",
   "@motivational1": {
     "placeholders": {
       "count": {
@@ -82,7 +82,7 @@
       }
     }
   },
-  "motivational2": "¡Tus donaciones ({count}) han ayudado a salvar {countTimesThree} personas!",
+  "motivational2": "¡Tus donaciones ({count}) han ayudado a salvar {countTimesThree, plural, one{{countTimesThree} persona} other{{countTimesThree} personas}}!",
   "@motivational2": {
     "placeholders": {
       "count": {
@@ -93,7 +93,7 @@
       }
     }
   },
-  "motivational3": "¡Bien hecho, {name}! Ya has hecho una buena acción {count} veces",
+  "motivational3": "¡Bien hecho, {name}! Ya has hecho una buena acción {count, plural, one{{count} vez} other{{count} veces}}",
   "@motivational3": {
     "placeholders": {
       "name": {
@@ -104,7 +104,7 @@
       }
     }
   },
-  "motivational4": "¡Impresionante! {count} donaciones — ¡eso es realmente genial, {name}!",
+  "motivational4": "¡Impresionante! {count, plural, one{{count} donación} other{{count} donaciones}} — ¡eso es realmente genial, {name}!",
   "@motivational4": {
     "placeholders": {
       "count": {
@@ -179,7 +179,7 @@
   "deleteDonationTitle": "¿Eliminar registro?",
   "deleteDonationContent": "¿Está seguro de que desea eliminar este registro de donación? Esta acción no se puede deshacer.",
   "donationDeleted": "Donación eliminada",
-  "statsTotalDonations": "donaciones",
+  "statsTotalDonations": "{count, plural, one{donación} other{donaciones}}",
   "statsPerYear": "Por año",
   "previousYear": "Año anterior",
   "nextYear": "Año siguiente",

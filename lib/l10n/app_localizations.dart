@@ -387,8 +387,8 @@ abstract class AppLocalizations {
   /// No description provided for @cannotDonate.
   ///
   /// In en, this message translates to:
-  /// **'You can donate blood again in {days} days'**
-  String cannotDonate(Object days);
+  /// **'You can donate blood again in {days, plural, one{{days} day} other{{days} days}}'**
+  String cannotDonate(int days);
 
   /// No description provided for @tooEarlyToDonate.
   ///
@@ -405,25 +405,25 @@ abstract class AppLocalizations {
   /// No description provided for @motivational1.
   ///
   /// In en, this message translates to:
-  /// **'You have donated {count} times — this has saved approximately {countTimesThree} lives!'**
+  /// **'You have donated {count, plural, one{{count} time} other{{count} times}} — this has saved approximately {countTimesThree, plural, one{{countTimesThree} life} other{{countTimesThree} lives}}!'**
   String motivational1(int count, int countTimesThree);
 
   /// No description provided for @motivational2.
   ///
   /// In en, this message translates to:
-  /// **'Your donations ({count}) have helped save {countTimesThree} people!'**
+  /// **'Your donations ({count}) have helped save {countTimesThree, plural, one{{countTimesThree} person} other{{countTimesThree} people}}!'**
   String motivational2(int count, int countTimesThree);
 
   /// No description provided for @motivational3.
   ///
   /// In en, this message translates to:
-  /// **'Well done, {name}! You have already done a good deed {count} times'**
+  /// **'Well done, {name}! You have already done a good deed {count, plural, one{{count} time} other{{count} times}}'**
   String motivational3(String name, int count);
 
   /// No description provided for @motivational4.
   ///
   /// In en, this message translates to:
-  /// **'Amazing! {count} donations — that’s really cool, {name}!'**
+  /// **'Amazing! {count, plural, one{{count} donation} other{{count} donations}} — that’s really cool, {name}!'**
   String motivational4(int count, String name);
 
   /// No description provided for @motivational5.
@@ -627,8 +627,8 @@ abstract class AppLocalizations {
   /// No description provided for @statsTotalDonations.
   ///
   /// In en, this message translates to:
-  /// **'donations'**
-  String get statsTotalDonations;
+  /// **'{count, plural, one{donation} other{donations}}'**
+  String statsTotalDonations(int count);
 
   /// No description provided for @statsPerYear.
   ///

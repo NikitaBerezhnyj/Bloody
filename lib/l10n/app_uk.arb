@@ -68,10 +68,10 @@
   "statsTitle": "Статистика",
   "achievementsTitle": "Досягнення",
   "canDonate": "Можна здавати кров",
-  "cannotDonate": "Кров можна здати знову через {days} днів",
+  "cannotDonate": "Кров можна здати знову через {days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дні}}",
   "tooEarlyToDonate": "Ще зарано здавати кров",
   "ageLimitBanner": "Після 65 років донорство крові можливе лише за дозволом лікаря.",
-  "motivational1": "Ви вже здали {count} разів — це врятувало приблизно {countTimesThree} життів!",
+  "motivational1": "Ви вже здали {count, plural, one{{count} раз} few{{count} рази} many{{count} разів} other{{count} рази}} — це врятувало приблизно {countTimesThree, plural, one{{countTimesThree} життя} few{{countTimesThree} життя} many{{countTimesThree} життів} other{{countTimesThree} життя}}!",
   "@motivational1": {
     "placeholders": {
       "count": {
@@ -82,7 +82,7 @@
       }
     }
   },
-  "motivational2": "Ваші донації ({count}) допомогли врятувати {countTimesThree} людей!",
+  "motivational2": "Ваші донації ({count}) допомогли врятувати {countTimesThree, plural, one{{countTimesThree} людину} few{{countTimesThree} людей} many{{countTimesThree} людей} other{{countTimesThree} людей}}!",
   "@motivational2": {
     "placeholders": {
       "count": {
@@ -93,7 +93,7 @@
       }
     }
   },
-  "motivational3": "Молодець, {name}! Ви вже {count} разів робили добру справу",
+  "motivational3": "Молодець, {name}! Ви вже {count, plural, one{{count} раз} few{{count} рази} many{{count} разів} other{{count} рази}} робили добру справу",
   "@motivational3": {
     "placeholders": {
       "name": {
@@ -104,7 +104,7 @@
       }
     }
   },
-  "motivational4": "Вражаюче! {count} донацій — це реально круто, {name}!",
+  "motivational4": "Вражаюче! {count, plural, one{{count} донація} few{{count} донації} many{{count} донацій} other{{count} донації}} — це реально круто, {name}!",
   "@motivational4": {
     "placeholders": {
       "count": {
@@ -179,7 +179,7 @@
   "deleteDonationTitle": "Видалити запис?",
   "deleteDonationContent": "Ви впевнені, що хочете видалити цей запис про донацію? Цю дію неможливо скасувати.",
   "donationDeleted": "Донацію видалено",
-  "statsTotalDonations": "донацій",
+  "statsTotalDonations": "{count, plural, one{донація} few{донації} many{донацій} other{донації}}",
   "statsPerYear": "По роках",
   "previousYear": "Попередній рік",
   "nextYear": "Наступний рік",

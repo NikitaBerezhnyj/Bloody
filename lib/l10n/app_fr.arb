@@ -68,10 +68,10 @@
   "statsTitle": "Statistiques",
   "achievementsTitle": "Succès",
   "canDonate": "Vous pouvez donner votre sang",
-  "cannotDonate": "Vous pourrez à nouveau donner votre sang dans {days} jours",
+  "cannotDonate": "Vous pourrez à nouveau donner votre sang dans {days, plural, one{{days} jour} other{{days} jours}}",
   "tooEarlyToDonate": "Il est encore trop tôt pour donner votre sang",
   "ageLimitBanner": "Après 65 ans, le don de sang n’est possible qu’avec l’autorisation d’un médecin.",
-  "motivational1": "Vous avez déjà donné votre sang {count} fois, sauvant ainsi environ {countTimesThree} vies !",
+  "motivational1": "Vous avez déjà donné votre sang {count} fois, sauvant ainsi environ {countTimesThree, plural, one{{countTimesThree} vie} other{{countTimesThree} vies}} !",
   "@motivational1": {
     "placeholders": {
       "count": {
@@ -82,7 +82,7 @@
       }
     }
   },
-  "motivational2": "Vos {count} dons ont contribué à sauver {countTimesThree} personnes !",
+  "motivational2": "{count, plural, one{Votre don a} other{Vos {count} dons ont}} contribué à sauver {countTimesThree, plural, one{{countTimesThree} personne} other{{countTimesThree} personnes}} !",
   "@motivational2": {
     "placeholders": {
       "count": {
@@ -104,7 +104,7 @@
       }
     }
   },
-  "motivational4": "Impressionnant ! {count} dons, c’est vraiment remarquable, {name} !",
+  "motivational4": "Impressionnant ! {count, plural, one{{count} don} other{{count} dons}}, c’est vraiment remarquable, {name} !",
   "@motivational4": {
     "placeholders": {
       "count": {
@@ -179,7 +179,7 @@
   "deleteDonationTitle": "Supprimer cet enregistrement ?",
   "deleteDonationContent": "Voulez-vous vraiment supprimer cet enregistrement de don ? Cette action est irréversible.",
   "donationDeleted": "Don supprimé",
-  "statsTotalDonations": "dons",
+  "statsTotalDonations": "{count, plural, one{don} other{dons}}",
   "statsPerYear": "Par année",
   "previousYear": "Année précédente",
   "nextYear": "Année suivante",

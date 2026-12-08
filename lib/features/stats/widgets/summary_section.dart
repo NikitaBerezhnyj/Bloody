@@ -28,7 +28,10 @@ class SummarySection extends StatelessWidget {
           '${stats.total}',
           style: theme.textTheme.displayMedium?.copyWith(color: scheme.primary),
         ),
-        Text(t.statsTotalDonations, style: theme.textTheme.titleMedium),
+        Text(
+          t.statsTotalDonations(stats.total),
+          style: theme.textTheme.titleMedium,
+        ),
         const SizedBox(height: 20),
         KoloSection(
           children: [
