@@ -44,31 +44,33 @@ class WelcomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          children: [
-            const Spacer(flex: 2),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            children: [
+              const Spacer(flex: 2),
 
-            const KoloMark(BloodyApp.icon, filled: true),
-            const SizedBox(height: 16),
-            Text(
-              'Bloody',
-              style: textTheme.displaySmall?.copyWith(
-                color: colorScheme.primary,
+              const KoloMark(BloodyApp.icon, filled: true),
+              const SizedBox(height: 16),
+              Text(
+                'Bloody',
+                style: textTheme.displaySmall?.copyWith(
+                  color: colorScheme.primary,
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              t.welcomeSubtitle,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
+              const SizedBox(height: 8),
+              Text(
+                t.welcomeSubtitle,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
 
-            const Spacer(flex: 2),
-          ],
+              const Spacer(flex: 2),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: KoloBottomAction(
