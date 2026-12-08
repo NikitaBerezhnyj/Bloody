@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -64,9 +65,6 @@ class _HomeBannerState extends State<HomeBanner> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     final showStats = widget.hasDonations && widget.userStats != null;
     final message = showStats ? _generateMessage(widget.userStats!) : '';
     final pages = showStats ? 2 : 1;
@@ -93,24 +91,7 @@ class _HomeBannerState extends State<HomeBanner> {
         ),
         if (pages > 1) ...[
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              pages,
-              (i) => AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                margin: const EdgeInsets.symmetric(horizontal: 4),
-                width: i == _currentPage ? 24 : 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: i == _currentPage
-                      ? colorScheme.primary
-                      : colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ),
+          KoloPageDots(count: pages, index: _currentPage),
         ],
       ],
     );
