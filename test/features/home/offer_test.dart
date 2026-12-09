@@ -23,7 +23,7 @@ void main() {
   });
 
   test('a restore is never offered over existing data', () {
-    expect(next(donations: true), Offer.profile);
+    expect(next(donations: true, allowed: true), Offer.profile);
     expect(next(profile: true), isNull);
   });
 

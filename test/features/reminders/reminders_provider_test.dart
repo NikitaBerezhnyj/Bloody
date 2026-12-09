@@ -85,16 +85,7 @@ void main() {
   Future<void> save() =>
       container.read(donationsProvider.notifier).add(donation(daysAgo(1)));
 
-  test('saving a donation asks for the permission', () async {
-    await save();
-
-    expect(calls, contains('requestNotificationsPermission'));
-  });
-
-  test('saving with reminders off asks for nothing', () async {
-    await setEnabled(false);
-    calls.clear();
-
+  test('saving a donation does not ask for the permission', () async {
     await save();
 
     expect(calls, isNot(contains('requestNotificationsPermission')));
