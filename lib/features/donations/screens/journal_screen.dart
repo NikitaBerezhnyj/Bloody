@@ -11,15 +11,6 @@ import 'package:bloody/features/donations/screens/donation_detail_screen.dart';
 class JournalScreen extends ConsumerWidget {
   const JournalScreen({super.key});
 
-  Future<bool> _confirmDelete(BuildContext context, AppLocalizations t) =>
-      showKoloConfirm(
-        context,
-        title: t.deleteDonation,
-        message: t.deleteDonationContent,
-        confirmLabel: KoloLocalizations.of(context).delete,
-        destructive: true,
-      );
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
@@ -78,10 +69,7 @@ class JournalScreen extends ConsumerWidget {
               }
               return Padding(
                 padding: const EdgeInsets.only(bottom: KoloSpace.sm),
-                child: _DonationTile(
-                  donation: row as Donation,
-                  confirmDelete: () => _confirmDelete(context, t),
-                ),
+                child: _DonationTile(donation: row as Donation),
               );
             },
           );
@@ -91,16 +79,14 @@ class JournalScreen extends ConsumerWidget {
   }
 }
 
-class _DonationTile extends ConsumerWidget {
+class _DonationTile extends StatelessWidget {
   final Donation donation;
-  final Future<bool> Function() confirmDelete;
 
-  const _DonationTile({required this.donation, required this.confirmDelete});
+  const _DonationTile({required this.donation});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
     final d = donation;
     final details = [
       formatDate(context, d.date),
@@ -108,43 +94,23 @@ class _DonationTile extends ConsumerWidget {
       if (d.feeling.isNotEmpty) feelingLabel(t, d.feeling),
     ].join(' · ');
 
-    return Dismissible(
-      key: ValueKey(d.id),
-      direction: DismissDirection.endToStart,
-      confirmDismiss: (_) => confirmDelete(),
-      onDismissed: (_) {
-        ref.read(donationsProvider.notifier).delete(d.id!);
-        ScaffoldMessenger.of(
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        onTap: () => Navigator.push(
           context,
-        ).showSnackBar(SnackBar(content: Text(t.donationDeleted)));
-      },
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: KoloSpace.lg),
-        decoration: BoxDecoration(
-          color: scheme.error,
-          borderRadius: KoloRadius.container,
-        ),
-        child: Icon(Icons.delete_rounded, color: scheme.onError),
-      ),
-      child: Card(
-        margin: EdgeInsets.zero,
-        child: ListTile(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => DonationDetailScreen(donationId: d.id!),
-            ),
+          MaterialPageRoute(
+            builder: (_) => DonationDetailScreen(donationId: d.id!),
           ),
-          leading: KoloMark(typeIcon(d.type), size: 40),
-          title: Text(typeLabel(t, d.type)),
-          subtitle: Text(
-            d.notes.isEmpty ? details : '$details\n${d.notes}',
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          trailing: const Icon(Icons.chevron_right_rounded),
         ),
+        leading: KoloMark(typeIcon(d.type), size: 40),
+        title: Text(typeLabel(t, d.type)),
+        subtitle: Text(
+          d.notes.isEmpty ? details : '$details\n${d.notes}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: const Icon(Icons.chevron_right_rounded),
       ),
     );
   }
