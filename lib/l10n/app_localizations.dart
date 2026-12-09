@@ -165,7 +165,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesOptional.
   ///
   /// In en, this message translates to:
-  /// **'Notes (Optional)'**
+  /// **'Notes (optional)'**
   String get notesOptional;
 
   /// No description provided for @notesEmpty.
@@ -501,7 +501,7 @@ abstract class AppLocalizations {
   /// No description provided for @thankYouBody.
   ///
   /// In en, this message translates to:
-  /// **'Your donation can save up to three lives. You are making the world better.'**
+  /// **'Your donation can save up to three lives.'**
   String get thankYouBody;
 
   /// No description provided for @goToJournal.
@@ -633,7 +633,7 @@ abstract class AppLocalizations {
   /// No description provided for @recBeforeDonation.
   ///
   /// In en, this message translates to:
-  /// **'Before Donation'**
+  /// **'Before donation'**
   String get recBeforeDonation;
 
   /// No description provided for @recBeforeDonation1.
@@ -675,7 +675,7 @@ abstract class AppLocalizations {
   /// No description provided for @recAfterDonation.
   ///
   /// In en, this message translates to:
-  /// **'After Donation'**
+  /// **'After donation'**
   String get recAfterDonation;
 
   /// No description provided for @recAfterDonation1.
@@ -729,7 +729,7 @@ abstract class AppLocalizations {
   /// No description provided for @recNutrition3.
   ///
   /// In en, this message translates to:
-  /// **'Avoid coffee and tea for 1–2 hours after meals — they hinder iron absorption'**
+  /// **'Avoid coffee and tea for 1–2 hours after meals, as they hinder iron absorption'**
   String get recNutrition3;
 
   /// No description provided for @recNutrition4.
@@ -741,7 +741,7 @@ abstract class AppLocalizations {
   /// No description provided for @recNutrition5.
   ///
   /// In en, this message translates to:
-  /// **'Stay hydrated — aim to drink 2 liters of water daily'**
+  /// **'Stay hydrated and aim to drink 2 liters of water daily'**
   String get recNutrition5;
 
   /// No description provided for @recRestrictions.
@@ -873,7 +873,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetPromptBody.
   ///
   /// In en, this message translates to:
-  /// **'Add a widget to your home screen — and always know how many days are left until your next donation without opening the app.'**
+  /// **'Add a widget to your home screen to see how many days are left until your next donation without opening the app.'**
   String get widgetPromptBody;
 
   /// No description provided for @widgetPromptAdd.
@@ -1011,43 +1011,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementWholeBlood1Description.
   ///
   /// In en, this message translates to:
-  /// **'Brave beginner – your first drop of whole blood saved a life.'**
+  /// **'Your first whole blood donation'**
   String get achievementWholeBlood1Description;
 
   /// No description provided for @achievementWholeBlood3Description.
   ///
   /// In en, this message translates to:
-  /// **'Three steps of courage: you are on the path of a true donor.'**
+  /// **'3 whole blood donations'**
   String get achievementWholeBlood3Description;
 
   /// No description provided for @achievementWholeBlood5Description.
   ///
   /// In en, this message translates to:
-  /// **'Red protector: five donations — five lives saved.'**
+  /// **'5 whole blood donations'**
   String get achievementWholeBlood5Description;
 
   /// No description provided for @achievementWholeBlood10Description.
   ///
   /// In en, this message translates to:
-  /// **'Steel heart: ten times you gave hope to those in need.'**
+  /// **'10 whole blood donations'**
   String get achievementWholeBlood10Description;
 
   /// No description provided for @achievementWholeBlood25Description.
   ///
   /// In en, this message translates to:
-  /// **'Blood hero: twenty-five donations — your contribution saved hundreds.'**
+  /// **'25 whole blood donations'**
   String get achievementWholeBlood25Description;
 
   /// No description provided for @achievementWholeBlood50Description.
   ///
   /// In en, this message translates to:
-  /// **'Tireless donor: fifty times you showed true dedication.'**
+  /// **'50 whole blood donations'**
   String get achievementWholeBlood50Description;
 
   /// No description provided for @achievementWholeBlood100Description.
   ///
   /// In en, this message translates to:
-  /// **'Legend of life: one hundred donations — a legendary deed for humanity.'**
+  /// **'100 whole blood donations'**
   String get achievementWholeBlood100Description;
 
   /// No description provided for @achievementPlasma1.
@@ -1095,43 +1095,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementPlasma1Description.
   ///
   /// In en, this message translates to:
-  /// **'Drop of kindness: first plasma donation — small but important.'**
+  /// **'Your first plasma donation'**
   String get achievementPlasma1Description;
 
   /// No description provided for @achievementPlasma3Description.
   ///
   /// In en, this message translates to:
-  /// **'Silver wave: three plasma donations — feel the power of help.'**
+  /// **'3 plasma donations'**
   String get achievementPlasma3Description;
 
   /// No description provided for @achievementPlasma5Description.
   ///
   /// In en, this message translates to:
-  /// **'Ray of hope: five times your plasma became a ray of life.'**
+  /// **'5 plasma donations'**
   String get achievementPlasma5Description;
 
   /// No description provided for @achievementPlasma10Description.
   ///
   /// In en, this message translates to:
-  /// **'Life defender: ten donations — a reliable shield for those in need.'**
+  /// **'10 plasma donations'**
   String get achievementPlasma10Description;
 
   /// No description provided for @achievementPlasma25Description.
   ///
   /// In en, this message translates to:
-  /// **'Golden stream: twenty-five times your plasma gave hope.'**
+  /// **'25 plasma donations'**
   String get achievementPlasma25Description;
 
   /// No description provided for @achievementPlasma50Description.
   ///
   /// In en, this message translates to:
-  /// **'Plasma guardian: fifty donations — your help is invaluable.'**
+  /// **'50 plasma donations'**
   String get achievementPlasma50Description;
 
   /// No description provided for @achievementPlasma100Description.
   ///
   /// In en, this message translates to:
-  /// **'Immortal donor: one hundred donations — your kindness leaves a mark over time.'**
+  /// **'100 plasma donations'**
   String get achievementPlasma100Description;
 
   /// No description provided for @achievementPlatelets1.
@@ -1179,43 +1179,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementPlatelets1Description.
   ///
   /// In en, this message translates to:
-  /// **'Tiny hero: first platelets — the first step to a great deed.'**
+  /// **'Your first platelet donation'**
   String get achievementPlatelets1Description;
 
   /// No description provided for @achievementPlatelets3Description.
   ///
   /// In en, this message translates to:
-  /// **'Little savior: three platelet donations — you are already changing the world.'**
+  /// **'3 platelet donations'**
   String get achievementPlatelets3Description;
 
   /// No description provided for @achievementPlatelets5Description.
   ///
   /// In en, this message translates to:
-  /// **'White knight: five times your platelets became a shield for life.'**
+  /// **'5 platelet donations'**
   String get achievementPlatelets5Description;
 
   /// No description provided for @achievementPlatelets10Description.
   ///
   /// In en, this message translates to:
-  /// **'Blood defender: ten donations — a reliable protector of humanity.'**
+  /// **'10 platelet donations'**
   String get achievementPlatelets10Description;
 
   /// No description provided for @achievementPlatelets25Description.
   ///
   /// In en, this message translates to:
-  /// **'Thrombo-master: twenty-five donations — mastery in every drop.'**
+  /// **'25 platelet donations'**
   String get achievementPlatelets25Description;
 
   /// No description provided for @achievementPlatelets50Description.
   ///
   /// In en, this message translates to:
-  /// **'Life guard: fifty platelet donations — your dedication impresses.'**
+  /// **'50 platelet donations'**
   String get achievementPlatelets50Description;
 
   /// No description provided for @achievementPlatelets100Description.
   ///
   /// In en, this message translates to:
-  /// **'Legend of rescue: one hundred donations — you are a true hero of humanity.'**
+  /// **'100 platelet donations'**
   String get achievementPlatelets100Description;
 
   /// No description provided for @shareAchievementText.
