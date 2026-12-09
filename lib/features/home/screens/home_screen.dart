@@ -159,7 +159,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             if (offer != null) ...[
               const SizedBox(height: KoloSpace.md),
-              HomeOfferCard(offer: offer),
+              OfferCard(offer: offer),
             ],
             if (daysLeft <= 3) ...[
               const SizedBox(height: KoloSpace.md),

@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 
-class HomeOfferCard extends ConsumerWidget {
+class OfferCard extends ConsumerWidget {
   final Offer offer;
 
-  const HomeOfferCard({super.key, required this.offer});
+  const OfferCard({super.key, required this.offer});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
