@@ -268,13 +268,7 @@
       }
     }
   },
-  "homeThisYear": "this year",
-  "homeSinceLast": "{days, plural, one{day} other{days}} since the last",
-  "@homeSinceLast": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  }
+  "homeYearLimit": "whole blood in a year",
+  "homePrepareTitle": "Prepare for donation",
+  "homePrepareHint": "Food, water and rest before and after"
 }

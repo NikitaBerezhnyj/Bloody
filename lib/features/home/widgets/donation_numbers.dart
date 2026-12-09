@@ -1,21 +1,26 @@
+import 'package:bloody/features/donations/domain/calculation_service.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
-import 'package:bloody/features/stats/domain/donation_stats.dart';
+import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 class DonationNumbers extends StatelessWidget {
   final List<Donation> donations;
+  final User user;
 
-  const DonationNumbers({super.key, required this.donations});
+  const DonationNumbers({
+    super.key,
+    required this.donations,
+    required this.user,
+  });
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final stats = DonationStats.from(donations);
-    final thisYear = donations
-        .where((d) => d.date.year == DateTime.now().year)
-        .length;
+    final total = donations.length;
+    final inYear = CalculationService.wholeBloodInLastYear(donations).length;
+    final limit = CalculationService.wholeBloodLimit(user);
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -25,14 +30,15 @@ class DonationNumbers extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (value, label) in [
-            (stats.total, t.statsTotalDonations(stats.total)),
-            (thisYear, t.homeThisYear),
-            (stats.daysSinceLast, t.homeSinceLast(stats.daysSinceLast)),
-          ])
-            Expanded(
-              child: _Number(value: value, label: label),
+          Expanded(
+            child: _Number(
+              value: '$total',
+              label: t.statsTotalDonations(total),
             ),
+          ),
+          Expanded(
+            child: _Number(value: '$inYear/$limit', label: t.homeYearLimit),
+          ),
         ],
       ),
     );
@@ -40,7 +46,7 @@ class DonationNumbers extends StatelessWidget {
 }
 
 class _Number extends StatelessWidget {
-  final int value;
+  final String value;
   final String label;
 
   const _Number({required this.value, required this.label});
@@ -54,7 +60,7 @@ class _Number extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            '$value',
+            value,
             style: theme.textTheme.headlineMedium?.copyWith(
               fontFeatures: koloTabularFigures,
             ),

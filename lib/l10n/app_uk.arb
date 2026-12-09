@@ -233,6 +233,7 @@
   "homeDaysLabel": "{days, plural, one{день} few{дні} many{днів} other{дня}} до наступної донації",
   "homeAvailableFrom": "Можна здавати з {date}",
   "lastDonation": "Остання донація",
-  "homeThisYear": "цього року",
-  "homeSinceLast": "{days, plural, one{день} few{дні} many{днів} other{дня}} від останньої"
+  "homeYearLimit": "цільної крові за рік",
+  "homePrepareTitle": "Підготуватися до донації",
+  "homePrepareHint": "Їжа, вода та відпочинок до і після"
 }

@@ -233,6 +233,7 @@
   "homeDaysLabel": "{days, plural, one{día} other{días}} hasta la próxima donación",
   "homeAvailableFrom": "Puedes donar desde el {date}",
   "lastDonation": "Última donación",
-  "homeThisYear": "este año",
-  "homeSinceLast": "{days, plural, one{día} other{días}} desde la última"
+  "homeYearLimit": "sangre total en un año",
+  "homePrepareTitle": "Prepararse para donar",
+  "homePrepareHint": "Comida, agua y descanso antes y después"
 }

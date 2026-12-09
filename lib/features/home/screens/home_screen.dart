@@ -12,6 +12,7 @@ import 'package:bloody/features/recommendations/screens/recommendations_screen.d
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
+import 'package:bloody/features/home/widgets/prepare_card.dart';
 import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
@@ -58,6 +59,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final donations = donationsAsync.value ?? [];
     final daysLeft = daysLeftAsync.value ?? 0;
 
+    final loaded =
+        userAsync.hasValue && donationsAsync.hasValue && daysLeftAsync.hasValue;
     final requiresAgeConfirmation = (user?.age ?? 0) >= 65;
 
     Future<void> addDonation() async {
@@ -133,38 +136,54 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           vertical: KoloSpace.md,
         ),
         children: [
-          DonationCountdown(daysLeft: daysLeft, donations: donations),
-          if (donations.isNotEmpty) ...[
-            const SizedBox(height: KoloSpace.lg),
-            LastDonationCard(donation: donations.first),
-          ],
-          if (requiresAgeConfirmation) ...[
-            const SizedBox(height: KoloSpace.lg),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.info_outline_rounded,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: KoloSpace.sm),
-                Expanded(
-                  child: Text(
-                    t.ageLimitBanner,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+          if (!loaded)
+            const KoloSkeleton(
+              width: double.infinity,
+              height: 360,
+              borderRadius: KoloRadius.container,
+            )
+          else ...[
+            DonationCountdown(
+              daysLeft: daysLeft,
+              donations: donations,
+              user: user,
+            ),
+            if (user != null && daysLeft <= 3) ...[
+              const SizedBox(height: KoloSpace.md),
+              const PrepareCard(),
+            ],
+            if (donations.isNotEmpty) ...[
+              const SizedBox(height: KoloSpace.lg),
+              LastDonationCard(donation: donations.first),
+            ],
+            if (requiresAgeConfirmation) ...[
+              const SizedBox(height: KoloSpace.lg),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline_rounded,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: KoloSpace.sm),
+                  Expanded(
+                    child: Text(
+                      t.ageLimitBanner,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ],
         ],
       ),
       bottomNavigationBar: KoloBottomAction(
         label: t.addDonation,
         icon: Icons.add_rounded,
-        onPressed: addDonation,
+        onPressed: loaded ? addDonation : null,
       ),
     );
   }

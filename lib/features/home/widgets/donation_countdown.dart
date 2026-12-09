@@ -1,6 +1,7 @@
 import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/home/widgets/donation_numbers.dart';
+import 'package:bloody/features/profile/domain/user.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
@@ -8,11 +9,13 @@ import 'package:kolo_app/kolo_app.dart';
 class DonationCountdown extends StatelessWidget {
   final int daysLeft;
   final List<Donation> donations;
+  final User? user;
 
   const DonationCountdown({
     super.key,
     required this.daysLeft,
     required this.donations,
+    required this.user,
   });
 
   @override
@@ -76,9 +79,9 @@ class DonationCountdown extends StatelessWidget {
               ),
             ),
           ),
-          if (donations.isNotEmpty) ...[
+          if (donations.isNotEmpty && user != null) ...[
             const Divider(indent: KoloSpace.md, endIndent: KoloSpace.md),
-            DonationNumbers(donations: donations),
+            DonationNumbers(donations: donations, user: user!),
           ],
         ],
       ),
