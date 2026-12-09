@@ -5,9 +5,7 @@ import 'package:bloody/features/progress/screens/progress_screen.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-// Material's medium window class starts at 600dp.
-const _railWidth = 600.0;
+import 'package:kolo_app/kolo_app.dart';
 
 class AppShell extends ConsumerWidget {
   const AppShell({super.key});
@@ -17,7 +15,7 @@ class AppShell extends ConsumerWidget {
     final t = AppLocalizations.of(context)!;
     final tab = ref.watch(appTabProvider);
 
-    final wide = MediaQuery.sizeOf(context).width >= _railWidth;
+    final wide = MediaQuery.sizeOf(context).width >= koloMediumWidth;
     final icons = [
       Icons.home_rounded,
       Icons.list_alt_rounded,
