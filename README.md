@@ -1,7 +1,7 @@
 # Bloody
 
 <p align="center">
-  <img src="./assets/icon.png" alt="App logo" width="200"/>
+  <img src="./assets/icon/icon.png" alt="App logo" width="200"/>
 </p>
 
 Bloody is a simple app for blood donors that allows you to:
