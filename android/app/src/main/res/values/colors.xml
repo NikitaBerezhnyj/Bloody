@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#FFCDD2</color>
+    <!-- surface of the app theme, so the first Flutter frame lands on the same colour. -->
+    <color name="splash_background">#F3F3F5</color>
 	<color name="ic_launcher_background">#FFCDD2</color>
 </resources>
