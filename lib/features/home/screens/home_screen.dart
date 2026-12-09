@@ -12,6 +12,7 @@ import 'package:bloody/features/recommendations/screens/recommendations_screen.d
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
+import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
 import 'package:bloody/features/home_widget/screens/widget_prompt_screen.dart';
@@ -61,6 +62,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     Future<void> addDonation() async {
       if (user == null) return;
+
+      if (daysLeft > 0) {
+        final proceed = await showKoloConfirm(
+          context,
+          title: t.tooEarlyToDonate,
+          message: t.homeAvailableFrom(
+            formatDate(context, DateTime.now().add(Duration(days: daysLeft))),
+          ),
+          confirmLabel: t.addDonation,
+        );
+        if (!proceed || !context.mounted) return;
+      }
 
       if (requiresAgeConfirmation) {
         final hasPermission = await showDialog<bool>(
@@ -149,9 +162,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       bottomNavigationBar: KoloBottomAction(
-        label: daysLeft > 0 ? t.tooEarlyToDonate : t.addDonation,
+        label: t.addDonation,
         icon: Icons.add_rounded,
-        onPressed: daysLeft > 0 ? null : addDonation,
+        onPressed: addDonation,
       ),
     );
   }
