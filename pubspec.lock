@@ -345,47 +345,47 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/kolo_app"
-      ref: "v0.3.1"
-      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      ref: "v0.3.2"
+      resolved-ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.1"
+    version: "0.3.2"
   kolo_backup:
     dependency: "direct main"
     description:
       path: "packages/kolo_backup"
-      ref: "v0.3.1"
-      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      ref: "v0.3.2"
+      resolved-ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.1"
+    version: "0.3.2"
   kolo_notifications:
     dependency: "direct main"
     description:
       path: "packages/kolo_notifications"
-      ref: "v0.3.1"
-      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      ref: "v0.3.2"
+      resolved-ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.1"
+    version: "0.3.2"
   kolo_share:
     dependency: transitive
     description:
       path: "packages/kolo_share"
-      ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
-      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
+      resolved-ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.1"
+    version: "0.3.2"
   kolo_ui:
     dependency: transitive
     description:
       path: "packages/kolo_ui"
-      ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
-      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
+      resolved-ref: "22ffd29b0ecd541db33ece8bffcb8f598001e265"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.1"
+    version: "0.3.2"
   leak_tracker:
     dependency: transitive
     description:
