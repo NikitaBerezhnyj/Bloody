@@ -1,0 +1,130 @@
+{
+  "code": "fr",
+  "meta": {
+    "title": "Bloody — le compagnon du donneur de sang",
+    "description": "Bloody est une appli simple pour les donneurs : notez vos dons de sang total, de plasma et de plaquettes, voyez quand vous pouvez redonner et gardez votre historique sur votre appareil."
+  },
+  "hero": {
+    "title": "Sachez quand vous pouvez redonner",
+    "subtitle": "Notez vos dons, suivez le compte à rebours jusqu'au prochain et gardez votre historique, le tout sur votre appareil.",
+    "google_play": "Google Play",
+    "github_apk": "APK depuis GitHub",
+    "download_note": "Version officielle sur Google Play avec mises à jour automatiques. Ou installation directe de l'APK depuis GitHub, sans compte Google.",
+    "eyebrow": "Une appli pour les donneurs de sang"
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "items": [
+      {
+        "icon": "event",
+        "title": "Compte à rebours jusqu'au prochain don",
+        "desc": "La date du prochain don possible s'affiche sur l'écran d'accueil, selon le type de don et la limite annuelle."
+      },
+      {
+        "icon": "water_drop",
+        "title": "Sang total, plasma, plaquettes",
+        "desc": "Un suivi séparé pour chaque type de don dans un seul journal."
+      },
+      {
+        "icon": "bar_chart",
+        "title": "Statistiques",
+        "desc": "Combien de fois vous avez donné et comment votre historique s'accumule au fil du temps."
+      },
+      {
+        "icon": "emoji_events",
+        "title": "Succès",
+        "desc": "Débloquez des niveaux en donnant et partagez une carte avec votre résultat."
+      },
+      {
+        "icon": "lightbulb",
+        "title": "Recommandations",
+        "desc": "Des conseils sur quoi manger, boire et éviter, faciles à retrouver juste avant un don."
+      },
+      {
+        "icon": "notifications_none",
+        "title": "Rappels",
+        "desc": "Une notification quand vous pouvez redonner, pour ne pas avoir à retenir la date."
+      },
+      {
+        "icon": "widgets",
+        "title": "Widget d'écran d'accueil",
+        "desc": "Voyez le compte à rebours sans ouvrir l'appli (Android)."
+      },
+      {
+        "icon": "settings_backup_restore",
+        "title": "Sauvegarde",
+        "desc": "Exportez votre historique dans un fichier JSON et importez-le sur un autre appareil. Rien n'est envoyé en ligne."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Politique de confidentialité",
+    "github": "GitHub",
+    "license": "Licence",
+    "rights": "Tous droits réservés."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 09.12.2026",
+    "intro": "Bloody (l'« appli », « nous ») respecte votre vie privée. Cette politique explique quelles données l'appli traite et celles qu'elle ne collecte pas.",
+    "sections": [
+      {
+        "h": "Données traitées",
+        "p": "Bloody enregistre votre profil, votre historique de dons et vos réglages <strong>localement sur votre appareil</strong>. Ces données ne sont envoyées ni à nos serveurs ni à des tiers."
+      },
+      {
+        "h": "Ni statistiques ni comptes",
+        "p": "Bloody n'utilise aucun service d'analyse ni de rapport de plantage, n'affiche pas de publicité, ne collecte pas l'identifiant publicitaire de votre appareil et ne demande pas de compte. La version publiée de l'appli ne demande pas d'accès au réseau."
+      },
+      {
+        "h": "Notifications",
+        "p": "L'appli peut demander l'autorisation d'afficher des notifications locales qui vous rappellent quand le prochain don est possible. Ces rappels sont créés sur votre appareil."
+      },
+      {
+        "h": "Sauvegarde",
+        "p": "Bloody crée un fichier de sauvegarde uniquement à votre demande et le transmet au menu de partage de votre appareil, où vous choisissez sa destination. L'import ne lit que le fichier que vous choisissez. Bloody n'envoie pas lui-même les fichiers de sauvegarde."
+      },
+      {
+        "h": "Suppression des données",
+        "p": "La désinstallation supprime les données stockées localement, sauf si le système d'exploitation ou une sauvegarde système les a conservées. Les fichiers de sauvegarde que vous avez enregistrés ou partagés restent là où vous les avez mis jusqu'à ce que vous les supprimiez."
+      },
+      {
+        "h": "Informations médicales",
+        "p": "Bloody est un outil de suivi et ne donne pas de conseil médical. Suivez les règles de votre service du sang et l'avis de votre médecin."
+      },
+      {
+        "h": "Enfants",
+        "p": "Bloody n'est pas destinée aux personnes de moins de 13 ans et ne collecte pas sciemment de données d'enfants."
+      },
+      {
+        "h": "Modifications de cette politique",
+        "p": "Nous pouvons mettre à jour cette politique lorsque l'appli change. La date de la dernière mise à jour figure toujours en haut de cette page."
+      }
+    ],
+    "contact_h": "Contact",
+    "contact_p": "Les questions sur cette politique peuvent être envoyées à :",
+    "back_home": "← Retour à l'accueil"
+  },
+  "how": {
+    "title": "Comment ça marche",
+    "subtitle": "Trois étapes et vous arrêtez de compter les jours",
+    "steps": [
+      {
+        "title": "Notez un don",
+        "desc": "Choisissez le type (sang total, plasma ou plaquettes) et la date. Quelques appuis suffisent."
+      },
+      {
+        "title": "Suivez le compte à rebours",
+        "desc": "Bloody indique quand le prochain don de ce type est possible et tient compte de la limite annuelle."
+      },
+      {
+        "title": "Préparez-vous",
+        "desc": "Lisez quoi manger, boire et éviter avant d'y aller, et recevez un rappel quand la date arrive."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Arrêtez de compter les jours",
+    "subtitle": "Installez Bloody et laissez-le retenir la date pour vous."
+  }
+}

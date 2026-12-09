@@ -1,0 +1,130 @@
+{
+  "code": "en",
+  "meta": {
+    "title": "Bloody — a blood donor's companion",
+    "description": "Bloody is a simple app for blood donors: log whole blood, plasma and platelet donations, see when the next one is possible, and keep your history on your device."
+  },
+  "hero": {
+    "title": "Know when you can donate again",
+    "subtitle": "Log your donations, see a countdown to the next one and keep your history — all on your device.",
+    "google_play": "Google Play",
+    "github_apk": "APK from GitHub",
+    "download_note": "Official version on Google Play with auto-updates. Or direct APK installation from GitHub — without a Google account.",
+    "eyebrow": "An app for blood donors"
+  },
+  "features": {
+    "title": "Features",
+    "items": [
+      {
+        "icon": "event",
+        "title": "Countdown to the next donation",
+        "desc": "The date of the next possible donation is on the home screen, calculated by donation type and yearly limit."
+      },
+      {
+        "icon": "water_drop",
+        "title": "Whole blood, plasma, platelets",
+        "desc": "Keep a separate record for each type of donation in one journal."
+      },
+      {
+        "icon": "bar_chart",
+        "title": "Statistics",
+        "desc": "See how many times you have donated and how your history adds up over time."
+      },
+      {
+        "icon": "emoji_events",
+        "title": "Achievements",
+        "desc": "Unlock levels as you donate, and share a card with your result."
+      },
+      {
+        "icon": "lightbulb",
+        "title": "Recommendations",
+        "desc": "Advice on what to eat, drink and avoid, easy to find again right before a donation."
+      },
+      {
+        "icon": "notifications_none",
+        "title": "Reminders",
+        "desc": "A notification when you can donate again, so you don't have to remember the date."
+      },
+      {
+        "icon": "widgets",
+        "title": "Home-screen widget",
+        "desc": "Glance at the countdown without opening the app (Android)."
+      },
+      {
+        "icon": "settings_backup_restore",
+        "title": "Backup",
+        "desc": "Export your history to a JSON file and import it on another device. Nothing is uploaded anywhere."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "github": "GitHub",
+    "license": "License",
+    "rights": "All rights reserved."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: 09.12.2026",
+    "intro": "Bloody (the \"app\", \"we\") respects your privacy. This policy explains what data the app processes and what it does not collect.",
+    "sections": [
+      {
+        "h": "What Data We Process",
+        "p": "Bloody stores your profile, donation history and settings <strong>locally on your device</strong>. This data is not sent to our servers or to any third party."
+      },
+      {
+        "h": "No Analytics, No Accounts",
+        "p": "Bloody does not use analytics or crash-reporting services, does not show ads, does not collect your device's advertising ID and does not require an account. The release version of the app does not request network access."
+      },
+      {
+        "h": "Notifications",
+        "p": "The app may ask for permission to show local notifications that remind you when the next donation is possible. These reminders are created on your device."
+      },
+      {
+        "h": "Backup",
+        "p": "Bloody creates a backup file only when you ask for one, and hands it to your device's share menu, where you choose where it goes. Importing reads only the file you pick. Bloody does not upload backup files itself."
+      },
+      {
+        "h": "Data Deletion",
+        "p": "Uninstalling the app removes the locally stored data, unless it was kept by the operating system or a system backup. Backup files you saved or shared stay where you put them until you delete them."
+      },
+      {
+        "h": "Medical Information",
+        "p": "Bloody is a tracker and does not give medical advice. Follow the rules of your blood service and the advice of your doctor."
+      },
+      {
+        "h": "Children",
+        "p": "Bloody is not intended for individuals under the age of 13 and does not knowingly collect data from children."
+      },
+      {
+        "h": "Changes to This Policy",
+        "p": "We may update this policy when the app changes. The date of the latest update is always shown at the beginning of this page."
+      }
+    ],
+    "contact_h": "Contact",
+    "contact_p": "Questions about this policy can be sent to:",
+    "back_home": "← Back to Home"
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Three steps, and you stop counting days",
+    "steps": [
+      {
+        "title": "Log a donation",
+        "desc": "Pick the type — whole blood, plasma or platelets — and the date. It takes a few taps."
+      },
+      {
+        "title": "See the countdown",
+        "desc": "Bloody shows when the next donation is possible for that type and keeps the yearly limit in mind."
+      },
+      {
+        "title": "Get ready",
+        "desc": "Read what to eat, drink and avoid before you go, and get a reminder when the date comes."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Stop counting days",
+    "subtitle": "Install Bloody and let it remember the date for you."
+  }
+}
