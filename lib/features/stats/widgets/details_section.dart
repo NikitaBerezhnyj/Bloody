@@ -29,11 +29,12 @@ class DetailsSection extends StatelessWidget {
             context,
           ).formatShortDate(stats.lastDate!),
         ),
-      (
-        icon: Icons.timelapse_rounded,
-        label: t.statsAvgInterval,
-        value: '${stats.avgIntervalDays} ${t.statsDays}',
-      ),
+      if (stats.total > 1)
+        (
+          icon: Icons.timelapse_rounded,
+          label: t.statsAvgInterval,
+          value: '${stats.avgIntervalDays} ${t.statsDays}',
+        ),
       if (stats.bestYear != null)
         (
           icon: Icons.workspace_premium_rounded,

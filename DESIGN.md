@@ -12,8 +12,10 @@ None.
 
 ## Own components
 
-- Bottom navigation: home, journal, progress (`NavigationBar`). Tips, profile and settings are icons in the home app bar.
-- Countdown card: the one display number on home, the days to the next donation and the date it opens; a check mark and "you can donate" when it is open.
+- Navigation: home, journal, progress; a `NavigationBar` below 600dp, a `NavigationRail` from 600dp. Back on a tab returns to home. Tips, profile and settings are icons in the home app bar.
+- Countdown card: the one display number on home, the days to the next donation and the date it opens; a check mark and "you can donate" when it is open. Below it, two small numbers: total donations and whole blood in the last year against the limit. A skeleton stands in until the data has loaded.
+- Prepare card: a tappable row to the tips, shown when 3 days or fewer are left.
+- Add donation: the bottom action is always enabled; too early asks for confirmation instead of blocking, so past donations can be entered.
 - Last donation: a `KoloSection` row on home that opens the donation.
 - Progress: statistics and achievements behind one segmented control.
 - Journal: donations grouped by year, one tappable tile each; edit lives on the details screen.
