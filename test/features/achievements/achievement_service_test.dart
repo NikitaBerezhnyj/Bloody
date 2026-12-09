@@ -6,7 +6,7 @@ import 'package:bloody/features/profile/domain/user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fixtures.dart';
+import '../../helpers/fixtures.dart';
 
 void main() {
   final t = lookupAppLocalizations(const Locale('en'));

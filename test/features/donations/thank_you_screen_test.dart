@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'helpers/fake_db.dart';
-import 'helpers/fixtures.dart';
+import '../../helpers/fake_db.dart';
+import '../../helpers/fixtures.dart';
 
 void main() {
   useFakeDatabase();

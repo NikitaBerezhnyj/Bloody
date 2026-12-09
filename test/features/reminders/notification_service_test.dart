@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'helpers/fixtures.dart';
+import '../../helpers/fixtures.dart';
 
 const _channel = MethodChannel('dexterous.com/flutter/local_notifications');
 

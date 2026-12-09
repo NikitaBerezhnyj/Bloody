@@ -3,7 +3,7 @@ import 'package:bloody/features/donations/domain/donation.dart';
 import 'package:bloody/features/donations/domain/calculation_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fixtures.dart';
+import '../../helpers/fixtures.dart';
 
 void main() {
   int daysLeft(List<Donation> donations, [User? user]) =>

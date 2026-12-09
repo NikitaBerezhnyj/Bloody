@@ -2,8 +2,8 @@ import 'package:bloody/core/db/app_database.dart';
 import 'package:bloody/features/backup/data/backup_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fake_db.dart';
-import 'helpers/fixtures.dart';
+import '../../helpers/fake_db.dart';
+import '../../helpers/fixtures.dart';
 
 void main() {
   useFakeDatabase();
