@@ -65,14 +65,6 @@
   "statsTitle": "Statistics",
   "achievementsTitle": "Achievements",
   "canDonate": "You can donate blood",
-  "cannotDonate": "You can donate blood again in {days, plural, one{{days} day} other{{days} days}}",
-  "@cannotDonate": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "tooEarlyToDonate": "Too early to donate blood",
   "ageLimitBanner": "After 65, blood donation is allowed only with a doctor's permission.",
   "addDonation": "Add donation",

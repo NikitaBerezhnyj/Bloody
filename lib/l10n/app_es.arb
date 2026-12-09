@@ -65,7 +65,6 @@
   "statsTitle": "Estadísticas",
   "achievementsTitle": "Logros",
   "canDonate": "Puede donar sangre",
-  "cannotDonate": "Podrá donar sangre nuevamente en {days, plural, one{{days} día} other{{days} días}}",
   "tooEarlyToDonate": "Aún es temprano para donar sangre",
   "ageLimitBanner": "Después de los 65 años, la donación de sangre solo es posible con permiso médico.",
   "addDonation": "Agregar donación",

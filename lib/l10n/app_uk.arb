@@ -65,7 +65,6 @@
   "statsTitle": "Статистика",
   "achievementsTitle": "Досягнення",
   "canDonate": "Можна здавати кров",
-  "cannotDonate": "Кров можна здати знову через {days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дні}}",
   "tooEarlyToDonate": "Ще зарано здавати кров",
   "ageLimitBanner": "Після 65 років донорство крові можливе лише за дозволом лікаря.",
   "addDonation": "Додавання донації",

@@ -366,12 +366,6 @@ abstract class AppLocalizations {
   /// **'You can donate blood'**
   String get canDonate;
 
-  /// No description provided for @cannotDonate.
-  ///
-  /// In en, this message translates to:
-  /// **'You can donate blood again in {days, plural, one{{days} day} other{{days} days}}'**
-  String cannotDonate(int days);
-
   /// No description provided for @tooEarlyToDonate.
   ///
   /// In en, this message translates to:

@@ -65,7 +65,6 @@
   "statsTitle": "Statistiques",
   "achievementsTitle": "Succès",
   "canDonate": "Vous pouvez donner votre sang",
-  "cannotDonate": "Vous pourrez à nouveau donner votre sang dans {days, plural, one{{days} jour} other{{days} jours}}",
   "tooEarlyToDonate": "Il est encore trop tôt pour donner votre sang",
   "ageLimitBanner": "Après 65 ans, le don de sang n’est possible qu’avec l’autorisation d’un médecin.",
   "addDonation": "Ajouter un don",
