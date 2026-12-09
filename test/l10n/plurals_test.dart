@@ -13,7 +13,7 @@ void main() {
       'донація',
     ]);
     expect(t.cannotDonate(1), endsWith('через 1 день'));
-    expect(t.motivational5('A', 3), endsWith('3 дні!'));
+    expect(t.homeDaysLabel(3), startsWith('дні'));
     expect(t.widgetDaysLeft(22), startsWith('дні'));
     expect(t.cannotDonate(3), endsWith('через 3 дні'));
     expect(t.cannotDonate(60), endsWith('через 60 днів'));

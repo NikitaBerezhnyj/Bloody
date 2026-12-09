@@ -1,0 +1,66 @@
+import 'package:bloody/core/utils/format.dart';
+import 'package:bloody/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
+
+class DonationCountdown extends StatelessWidget {
+  final int daysLeft;
+
+  const DonationCountdown({super.key, required this.daysLeft});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final availableOn = DateTime.now().add(Duration(days: daysLeft));
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Semantics(
+        container: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: KoloSpace.lg,
+            vertical: KoloSpace.xl,
+          ),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              children: [
+                if (daysLeft == 0) ...[
+                  const KoloMark(Icons.check_rounded, size: 72, filled: true),
+                  const SizedBox(height: KoloSpace.md),
+                  Text(
+                    t.canDonate,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                ] else ...[
+                  Text(
+                    '$daysLeft',
+                    style: theme.textTheme.displayLarge?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontFeatures: koloTabularFigures,
+                    ),
+                  ),
+                  Text(
+                    t.homeDaysLabel(daysLeft),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: KoloSpace.sm),
+                  Text(
+                    t.homeAvailableFrom(formatDate(context, availableOn)),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

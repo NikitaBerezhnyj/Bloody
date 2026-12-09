@@ -63,7 +63,6 @@
   "logout": "Вийти з акаунта",
   "logoutConfirmTitle": "Вийти з акаунта?",
   "logoutConfirmContent": "Усі дані будуть видалені з пристрою. Ви впевнені?",
-  "welcomeUser": "Привіт, {name}!",
   "journalTitle": "Журнал донацій",
   "statsTitle": "Статистика",
   "achievementsTitle": "Досягнення",
@@ -71,86 +70,6 @@
   "cannotDonate": "Кров можна здати знову через {days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дні}}",
   "tooEarlyToDonate": "Ще зарано здавати кров",
   "ageLimitBanner": "Після 65 років донорство крові можливе лише за дозволом лікаря.",
-  "motivational1": "Ви вже здали {count, plural, one{{count} раз} few{{count} рази} many{{count} разів} other{{count} рази}} — це врятувало приблизно {countTimesThree, plural, one{{countTimesThree} життя} few{{countTimesThree} життя} many{{countTimesThree} життів} other{{countTimesThree} життя}}!",
-  "@motivational1": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational2": "Ваші донації ({count}) допомогли врятувати {countTimesThree, plural, one{{countTimesThree} людину} few{{countTimesThree} людей} many{{countTimesThree} людей} other{{countTimesThree} людей}}!",
-  "@motivational2": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational3": "Молодець, {name}! Ви вже {count, plural, one{{count} раз} few{{count} рази} many{{count} разів} other{{count} рази}} робили добру справу",
-  "@motivational3": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational4": "Вражаюче! {count, plural, one{{count} донація} few{{count} донації} many{{count} донацій} other{{count} донації}} — це реально круто, {name}!",
-  "@motivational4": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational5": "{name}, не забувайте — кожна донація важлива. {daysSince, plural, one{Минув уже {daysSince} день} few{Минуло вже {daysSince} дні} many{Минуло вже {daysSince} днів} other{Минуло вже {daysSince} дні}}!",
-  "@motivational5": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "daysSince": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational6": "Ваша сила допомагає змінювати світ, {name}!",
-  "@motivational6": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational7": "{name}, ви справжній герой для людей навколо!",
-  "@motivational7": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational8": "Кожна крапля крові має значення — і ви це знаєте!",
-  "motivational9": "Дякуємо, {name}! Світ стає кращим завдяки вашим донаціям",
-  "@motivational9": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "addDonation": "Додавання донації",
   "editDonation": "Редагування донації",
   "donationType": "Тип донації",
@@ -190,8 +109,6 @@
   "widgetDaysLeft": "{days, plural, one{день до наступної\nдонації} few{дні до наступної\nдонації} many{днів до наступної\nдонації} other{дні до наступної\nдонації}}",
   "daysUntilNextDonation": "дні до донації",
   "statsFirstDonation": "Перша донація",
-  "statsLastDonation": "Остання донація",
-  "statsAvgInterval": "Середній інтервал",
   "statsBestYear": "Найактивніший рік",
   "statsDays": "дн.",
   "recommendationsTitle": "Рекомендації",
@@ -315,5 +232,8 @@
   "navHome": "Головна",
   "navJournal": "Журнал",
   "navProgress": "Прогрес",
-  "navTips": "Поради"
+  "navTips": "Поради",
+  "homeDaysLabel": "{days, plural, one{день} few{дні} many{днів} other{дня}} до наступної донації",
+  "homeAvailableFrom": "Можна здавати з {date}",
+  "lastDonation": "Остання донація"
 }

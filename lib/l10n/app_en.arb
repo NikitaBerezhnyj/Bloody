@@ -63,7 +63,6 @@
   "logout": "Log out",
   "logoutConfirmTitle": "Log out?",
   "logoutConfirmContent": "All data will be removed from the device. Are you sure?",
-  "welcomeUser": "Hello, {name}!",
   "journalTitle": "Donation journal",
   "statsTitle": "Statistics",
   "achievementsTitle": "Achievements",
@@ -78,86 +77,6 @@
   },
   "tooEarlyToDonate": "Too early to donate blood",
   "ageLimitBanner": "After 65, blood donation is allowed only with a doctor's permission.",
-  "motivational1": "You have donated {count, plural, one{{count} time} other{{count} times}} — this has saved approximately {countTimesThree, plural, one{{countTimesThree} life} other{{countTimesThree} lives}}!",
-  "@motivational1": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational2": "Your donations ({count}) have helped save {countTimesThree, plural, one{{countTimesThree} person} other{{countTimesThree} people}}!",
-  "@motivational2": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational3": "Well done, {name}! You have already done a good deed {count, plural, one{{count} time} other{{count} times}}",
-  "@motivational3": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational4": "Amazing! {count, plural, one{{count} donation} other{{count} donations}} — that’s really cool, {name}!",
-  "@motivational4": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational5": "{name}, remember — every donation matters. It’s been {daysSince, plural, one{{daysSince} day} other{{daysSince} days}} since your last one!",
-  "@motivational5": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "daysSince": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational6": "Your strength helps change the world, {name}!",
-  "@motivational6": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational7": "{name}, you are a true hero for the people around you!",
-  "@motivational7": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational8": "Every drop of blood counts — and you know it!",
-  "motivational9": "Thank you, {name}! The world is better thanks to your donations",
-  "@motivational9": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "addDonation": "Add donation",
   "editDonation": "Edit donation",
   "donationType": "Donation type",
@@ -211,8 +130,6 @@
   },
   "daysUntilNextDonation": "days until next donation",
   "statsFirstDonation": "First donation",
-  "statsLastDonation": "Last donation",
-  "statsAvgInterval": "Average interval",
   "statsBestYear": "Best year",
   "statsDays": "days",
   "recommendationsTitle": "Recommendations",
@@ -336,5 +253,22 @@
   "navHome": "Home",
   "navJournal": "Journal",
   "navProgress": "Progress",
-  "navTips": "Tips"
+  "navTips": "Tips",
+  "homeDaysLabel": "{days, plural, one{day} other{days}} until the next donation",
+  "homeAvailableFrom": "You can donate from {date}",
+  "lastDonation": "Last donation",
+  "@homeDaysLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeAvailableFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

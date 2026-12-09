@@ -63,7 +63,6 @@
   "logout": "Se déconnecter",
   "logoutConfirmTitle": "Se déconnecter ?",
   "logoutConfirmContent": "Toutes les données seront supprimées de cet appareil. Voulez-vous continuer ?",
-  "welcomeUser": "Bonjour, {name} !",
   "journalTitle": "Journal des dons",
   "statsTitle": "Statistiques",
   "achievementsTitle": "Succès",
@@ -71,86 +70,6 @@
   "cannotDonate": "Vous pourrez à nouveau donner votre sang dans {days, plural, one{{days} jour} other{{days} jours}}",
   "tooEarlyToDonate": "Il est encore trop tôt pour donner votre sang",
   "ageLimitBanner": "Après 65 ans, le don de sang n’est possible qu’avec l’autorisation d’un médecin.",
-  "motivational1": "Vous avez déjà donné votre sang {count} fois, sauvant ainsi environ {countTimesThree, plural, one{{countTimesThree} vie} other{{countTimesThree} vies}} !",
-  "@motivational1": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational2": "{count, plural, one{Votre don a} other{Vos {count} dons ont}} contribué à sauver {countTimesThree, plural, one{{countTimesThree} personne} other{{countTimesThree} personnes}} !",
-  "@motivational2": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational3": "Bravo, {name} ! Vous avez déjà fait une bonne action {count} fois.",
-  "@motivational3": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational4": "Impressionnant ! {count, plural, one{{count} don} other{{count} dons}}, c’est vraiment remarquable, {name} !",
-  "@motivational4": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational5": "{name}, n’oubliez pas que chaque don compte. Cela fait déjà {daysSince, plural, one{{daysSince} jour} other{{daysSince} jours}} !",
-  "@motivational5": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "daysSince": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational6": "Votre force contribue à changer le monde, {name} !",
-  "@motivational6": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational7": "{name}, vous êtes un véritable héros pour les personnes qui vous entourent !",
-  "@motivational7": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational8": "Chaque goutte de sang compte, et vous le savez !",
-  "motivational9": "Merci, {name} ! Grâce à vos dons, le monde devient meilleur.",
-  "@motivational9": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "addDonation": "Ajouter un don",
   "editDonation": "Modifier un don",
   "donationType": "Type de don",
@@ -313,5 +232,8 @@
   "navHome": "Accueil",
   "navJournal": "Journal",
   "navProgress": "Progrès",
-  "navTips": "Conseils"
+  "navTips": "Conseils",
+  "homeDaysLabel": "{days, plural, one{jour} other{jours}} avant le prochain don",
+  "homeAvailableFrom": "Vous pouvez donner à partir du {date}",
+  "lastDonation": "Dernier don"
 }

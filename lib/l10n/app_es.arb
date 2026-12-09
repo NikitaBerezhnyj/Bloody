@@ -63,7 +63,6 @@
   "logout": "Cerrar sesión",
   "logoutConfirmTitle": "¿Cerrar sesión?",
   "logoutConfirmContent": "Todos los datos se eliminarán del dispositivo. ¿Está seguro?",
-  "welcomeUser": "¡Hola, {name}!",
   "journalTitle": "Registro de donaciones",
   "statsTitle": "Estadísticas",
   "achievementsTitle": "Logros",
@@ -71,86 +70,6 @@
   "cannotDonate": "Podrá donar sangre nuevamente en {days, plural, one{{days} día} other{{days} días}}",
   "tooEarlyToDonate": "Aún es temprano para donar sangre",
   "ageLimitBanner": "Después de los 65 años, la donación de sangre solo es posible con permiso médico.",
-  "motivational1": "¡Has donado {count, plural, one{{count} vez} other{{count} veces}} — esto ha salvado aproximadamente {countTimesThree, plural, one{{countTimesThree} vida} other{{countTimesThree} vidas}}!",
-  "@motivational1": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational2": "¡Tus donaciones ({count}) han ayudado a salvar {countTimesThree, plural, one{{countTimesThree} persona} other{{countTimesThree} personas}}!",
-  "@motivational2": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "countTimesThree": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational3": "¡Bien hecho, {name}! Ya has hecho una buena acción {count, plural, one{{count} vez} other{{count} veces}}",
-  "@motivational3": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational4": "¡Impresionante! {count, plural, one{{count} donación} other{{count} donaciones}} — ¡eso es realmente genial, {name}!",
-  "@motivational4": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational5": "{name}, recuerda — cada donación importa. ¡{daysSince, plural, one{Ha pasado {daysSince} día} other{Han pasado {daysSince} días}} desde la última!",
-  "@motivational5": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "daysSince": {
-        "type": "int"
-      }
-    }
-  },
-  "motivational6": "¡Tu fuerza ayuda a cambiar el mundo, {name}!",
-  "@motivational6": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational7": "¡{name}, eres un verdadero héroe para quienes te rodean!",
-  "@motivational7": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "motivational8": "Cada gota de sangre cuenta — ¡y tú lo sabes!",
-  "motivational9": "¡Gracias, {name}! El mundo es mejor gracias a tus donaciones",
-  "@motivational9": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "addDonation": "Agregar donación",
   "editDonation": "Editar donación",
   "donationType": "Tipo de donación",
@@ -190,8 +109,6 @@
   "widgetDaysLeft": "{days, plural, one{día hasta la próxima\ndonación} other{días hasta la próxima\ndonación}}",
   "daysUntilNextDonation": "días hasta la próxima donación",
   "statsFirstDonation": "Primera donación",
-  "statsLastDonation": "Última donación",
-  "statsAvgInterval": "Intervalo promedio",
   "statsBestYear": "Año más activo",
   "statsDays": "días",
   "recommendationsTitle": "Recomendaciones",
@@ -315,5 +232,8 @@
   "navHome": "Inicio",
   "navJournal": "Diario",
   "navProgress": "Progreso",
-  "navTips": "Consejos"
+  "navTips": "Consejos",
+  "homeDaysLabel": "{days, plural, one{día} other{días}} hasta la próxima donación",
+  "homeAvailableFrom": "Puedes donar desde el {date}",
+  "lastDonation": "Última donación"
 }

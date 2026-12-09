@@ -354,12 +354,6 @@ abstract class AppLocalizations {
   /// **'All data will be removed from the device. Are you sure?'**
   String get logoutConfirmContent;
 
-  /// No description provided for @welcomeUser.
-  ///
-  /// In en, this message translates to:
-  /// **'Hello, {name}!'**
-  String welcomeUser(Object name);
-
   /// No description provided for @journalTitle.
   ///
   /// In en, this message translates to:
@@ -401,60 +395,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After 65, blood donation is allowed only with a doctor\'s permission.'**
   String get ageLimitBanner;
-
-  /// No description provided for @motivational1.
-  ///
-  /// In en, this message translates to:
-  /// **'You have donated {count, plural, one{{count} time} other{{count} times}} — this has saved approximately {countTimesThree, plural, one{{countTimesThree} life} other{{countTimesThree} lives}}!'**
-  String motivational1(int count, int countTimesThree);
-
-  /// No description provided for @motivational2.
-  ///
-  /// In en, this message translates to:
-  /// **'Your donations ({count}) have helped save {countTimesThree, plural, one{{countTimesThree} person} other{{countTimesThree} people}}!'**
-  String motivational2(int count, int countTimesThree);
-
-  /// No description provided for @motivational3.
-  ///
-  /// In en, this message translates to:
-  /// **'Well done, {name}! You have already done a good deed {count, plural, one{{count} time} other{{count} times}}'**
-  String motivational3(String name, int count);
-
-  /// No description provided for @motivational4.
-  ///
-  /// In en, this message translates to:
-  /// **'Amazing! {count, plural, one{{count} donation} other{{count} donations}} — that’s really cool, {name}!'**
-  String motivational4(int count, String name);
-
-  /// No description provided for @motivational5.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, remember — every donation matters. It’s been {daysSince, plural, one{{daysSince} day} other{{daysSince} days}} since your last one!'**
-  String motivational5(String name, int daysSince);
-
-  /// No description provided for @motivational6.
-  ///
-  /// In en, this message translates to:
-  /// **'Your strength helps change the world, {name}!'**
-  String motivational6(String name);
-
-  /// No description provided for @motivational7.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, you are a true hero for the people around you!'**
-  String motivational7(String name);
-
-  /// No description provided for @motivational8.
-  ///
-  /// In en, this message translates to:
-  /// **'Every drop of blood counts — and you know it!'**
-  String get motivational8;
-
-  /// No description provided for @motivational9.
-  ///
-  /// In en, this message translates to:
-  /// **'Thank you, {name}! The world is better thanks to your donations'**
-  String motivational9(String name);
 
   /// No description provided for @addDonation.
   ///
@@ -1391,6 +1331,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tips'**
   String get navTips;
+
+  /// No description provided for @homeDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day} other{days}} until the next donation'**
+  String homeDaysLabel(int days);
+
+  /// No description provided for @homeAvailableFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'You can donate from {date}'**
+  String homeAvailableFrom(String date);
+
+  /// No description provided for @lastDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last donation'**
+  String get lastDonation;
 }
 
 class _AppLocalizationsDelegate
