@@ -93,8 +93,8 @@
   "detailsView": "Détails du don",
   "noDonations": "Vous n’avez encore effectué aucun don",
   "deleteDonation": "Supprimer le don",
-  "deleteDonationTitle": "Supprimer cet enregistrement ?",
-  "deleteDonationContent": "Voulez-vous vraiment supprimer cet enregistrement de don ? Cette action est irréversible.",
+  "deleteDonationTitle": "Supprimer le don ?",
+  "deleteDonationContent": "Cette entrée sera supprimée définitivement.",
   "donationDeleted": "Don supprimé",
   "statsTotalDonations": "{count, plural, one{don} other{dons}}",
   "statsPerYear": "Par année",
@@ -244,6 +244,15 @@
       },
       "limit": {
         "type": "int"
+      }
+    }
+  },
+  "tooEarlyBody": "Vous pourrez donner à partir du {date}. Continuez seulement si vous saisissez un don déjà effectué.",
+  "addAnyway": "Ajouter quand même",
+  "@tooEarlyBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   }

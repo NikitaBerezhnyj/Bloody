@@ -93,8 +93,8 @@
   "detailsView": "Перегляд деталей",
   "noDonations": "Поки що немає жодної донації",
   "deleteDonation": "Видалити донацію",
-  "deleteDonationTitle": "Видалити запис?",
-  "deleteDonationContent": "Ви впевнені, що хочете видалити цей запис про донацію? Цю дію неможливо скасувати.",
+  "deleteDonationTitle": "Видалити донацію?",
+  "deleteDonationContent": "Запис буде видалено назавжди.",
   "donationDeleted": "Донацію видалено",
   "statsTotalDonations": "{count, plural, one{донація} few{донації} many{донацій} other{донації}}",
   "statsPerYear": "По роках",
@@ -244,6 +244,15 @@
       },
       "limit": {
         "type": "int"
+      }
+    }
+  },
+  "tooEarlyBody": "Можна здавати з {date}. Продовжуйте, лише якщо вносите донацію, яка вже була.",
+  "addAnyway": "Додати все одно",
+  "@tooEarlyBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   }

@@ -537,13 +537,13 @@ abstract class AppLocalizations {
   /// No description provided for @deleteDonationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete entry?'**
+  /// **'Delete donation?'**
   String get deleteDonationTitle;
 
   /// No description provided for @deleteDonationContent.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete this donation entry? This action cannot be undone.'**
+  /// **'This entry will be deleted permanently.'**
   String get deleteDonationContent;
 
   /// No description provided for @donationDeleted.
@@ -1355,6 +1355,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{inYear} of {limit} whole blood donations in a year'**
   String homeYearLimitSemantics(int inYear, int limit);
+
+  /// No description provided for @tooEarlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can donate from {date}. Continue only if you are adding a donation that already happened.'**
+  String tooEarlyBody(String date);
+
+  /// No description provided for @addAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get addAnyway;
 }
 
 class _AppLocalizationsDelegate

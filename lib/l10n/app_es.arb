@@ -93,8 +93,8 @@
   "detailsView": "Ver detalles",
   "noDonations": "Aún no hay donaciones",
   "deleteDonation": "Eliminar donación",
-  "deleteDonationTitle": "¿Eliminar registro?",
-  "deleteDonationContent": "¿Está seguro de que desea eliminar este registro de donación? Esta acción no se puede deshacer.",
+  "deleteDonationTitle": "¿Eliminar la donación?",
+  "deleteDonationContent": "Esta entrada se eliminará de forma permanente.",
   "donationDeleted": "Donación eliminada",
   "statsTotalDonations": "{count, plural, one{donación} other{donaciones}}",
   "statsPerYear": "Por año",
@@ -244,6 +244,15 @@
       },
       "limit": {
         "type": "int"
+      }
+    }
+  },
+  "tooEarlyBody": "Podrás donar a partir del {date}. Continúa solo si registras una donación que ya se hizo.",
+  "addAnyway": "Añadir de todos modos",
+  "@tooEarlyBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   }

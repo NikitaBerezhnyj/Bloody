@@ -70,10 +70,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         final proceed = await showKoloConfirm(
           context,
           title: t.tooEarlyToDonate,
-          message: t.homeAvailableFrom(
+          message: t.tooEarlyBody(
             formatDate(context, DateTime.now().add(Duration(days: daysLeft))),
           ),
-          confirmLabel: t.addDonation,
+          confirmLabel: t.addAnyway,
         );
         if (!proceed || !context.mounted) return;
       }
