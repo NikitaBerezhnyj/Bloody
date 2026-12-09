@@ -1337,6 +1337,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore your profile and donations from a Bloody backup file.'**
   String get restoreOfferBody;
+
+  /// No description provided for @reminderOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a reminder?'**
+  String get reminderOfferTitle;
+
+  /// No description provided for @reminderOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll notify you when you can donate again.'**
+  String get reminderOfferBody;
+
+  /// No description provided for @reminderOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get reminderOfferAccept;
+
+  /// No description provided for @reminderOfferDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, we\'ll remind you.'**
+  String get reminderOfferDone;
 }
 
 class _AppLocalizationsDelegate

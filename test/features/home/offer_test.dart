@@ -5,11 +5,13 @@ void main() {
   Offer? next({
     bool donations = false,
     bool profile = false,
-    Set<Offer> declined = const {},
+    bool allowed = false,
+    Set<Offer> answered = const {},
   }) => nextOffer(
     hasDonations: donations,
     hasProfile: profile,
-    declined: declined,
+    notificationsAllowed: allowed,
+    answered: answered,
   );
 
   test('an empty app offers the restore first', () {
@@ -17,7 +19,7 @@ void main() {
   });
 
   test('the profile follows once the restore is declined', () {
-    expect(next(declined: {Offer.restore}), Offer.profile);
+    expect(next(answered: {Offer.restore}), Offer.profile);
   });
 
   test('a restore is never offered over existing data', () {
@@ -25,7 +27,19 @@ void main() {
     expect(next(profile: true), isNull);
   });
 
-  test('a declined offer stays away', () {
-    expect(next(donations: true, declined: {Offer.profile}), isNull);
+  test(
+    'reminders wait for a first donation and then come before the profile',
+    () {
+      expect(next(), isNot(Offer.reminder));
+      expect(next(donations: true), Offer.reminder);
+      expect(next(donations: true, allowed: true), Offer.profile);
+    },
+  );
+
+  test('an answered offer stays away', () {
+    expect(
+      next(donations: true, answered: {Offer.reminder, Offer.profile}),
+      isNull,
+    );
   });
 }

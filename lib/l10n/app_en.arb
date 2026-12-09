@@ -278,5 +278,9 @@
   "profileOfferBody": "Add your gender and birthday so the yearly limit is exact. Until then the limit is 4 donations a year.",
   "profileOfferAccept": "Add details",
   "restoreOfferTitle": "Have a backup?",
-  "restoreOfferBody": "Restore your profile and donations from a Bloody backup file."
+  "restoreOfferBody": "Restore your profile and donations from a Bloody backup file.",
+  "reminderOfferTitle": "Get a reminder?",
+  "reminderOfferBody": "We'll notify you when you can donate again.",
+  "reminderOfferAccept": "Remind me",
+  "reminderOfferDone": "Done, we'll remind you."
 }

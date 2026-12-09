@@ -12,7 +12,6 @@ Future<Database> openAppDatabase() async {
       await db.execute('''
         CREATE TABLE users(
           id INTEGER PRIMARY KEY AUTOINCREMENT,
-          name TEXT,
           birthday TEXT,
           gender TEXT,
           bloodType TEXT,

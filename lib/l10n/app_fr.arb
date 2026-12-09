@@ -250,5 +250,9 @@
   "profileOfferBody": "Indiquez votre sexe et votre date de naissance pour que la limite annuelle soit exacte. Sans eux, la limite est de 4 dons par an.",
   "profileOfferAccept": "Ajouter",
   "restoreOfferTitle": "Vous avez une sauvegarde ?",
-  "restoreOfferBody": "Restaurez votre profil et vos dons depuis une sauvegarde Bloody."
+  "restoreOfferBody": "Restaurez votre profil et vos dons depuis une sauvegarde Bloody.",
+  "reminderOfferTitle": "Un rappel ?",
+  "reminderOfferBody": "Nous vous préviendrons quand vous pourrez à nouveau donner.",
+  "reminderOfferAccept": "Me rappeler",
+  "reminderOfferDone": "C’est fait, nous vous préviendrons."
 }

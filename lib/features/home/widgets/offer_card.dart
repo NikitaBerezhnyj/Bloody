@@ -23,6 +23,25 @@ class HomeOfferCard extends ConsumerWidget {
         t.restoreFromBackup,
         () => importBackup(context, ref, confirm: false),
       ),
+      Offer.reminder => (
+        Icons.notifications_none_rounded,
+        t.reminderOfferTitle,
+        t.reminderOfferBody,
+        t.reminderOfferAccept,
+        () async {
+          final granted = await ref
+              .read(homeOfferProvider.notifier)
+              .acceptReminder();
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                granted ? t.reminderOfferDone : t.notificationsBlocked,
+              ),
+            ),
+          );
+        },
+      ),
       Offer.profile => (
         Icons.person_rounded,
         t.profileOfferTitle,

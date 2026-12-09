@@ -65,7 +65,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final loaded =
         userAsync.hasValue && donationsAsync.hasValue && daysLeftAsync.hasValue;
-    final offer = ref.watch(homeOfferProvider);
+    final offer = ref.watch(homeOfferProvider).value;
     final requiresAgeConfirmation = (user?.age ?? 0) >= 65;
 
     Future<void> addDonation() async {

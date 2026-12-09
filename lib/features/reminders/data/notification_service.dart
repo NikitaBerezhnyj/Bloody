@@ -12,6 +12,8 @@ class NotificationService {
 
   static Future<void> init() => _notifications.init();
 
+  static Future<bool> permissionGranted() => _notifications.permissionGranted();
+
   static Future<bool?> requestPermission() =>
       _notifications.requestPermission();
 

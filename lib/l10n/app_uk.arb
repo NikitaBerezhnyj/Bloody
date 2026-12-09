@@ -250,5 +250,9 @@
   "profileOfferBody": "Вкажи стать і дату народження, щоб річний ліміт рахувався точно. Поки їх немає, ліміт — 4 донації на рік.",
   "profileOfferAccept": "Додати дані",
   "restoreOfferTitle": "Є копія?",
-  "restoreOfferBody": "Віднови профіль і донації з резервної копії Bloody."
+  "restoreOfferBody": "Віднови профіль і донації з резервної копії Bloody.",
+  "reminderOfferTitle": "Нагадати про наступну донацію?",
+  "reminderOfferBody": "Надішлемо сповіщення, коли знову можна буде здати кров.",
+  "reminderOfferAccept": "Нагадувати",
+  "reminderOfferDone": "Готово, нагадаємо."
 }
