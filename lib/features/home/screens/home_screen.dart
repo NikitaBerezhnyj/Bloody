@@ -7,16 +7,11 @@ import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
 import 'package:bloody/app/app.dart';
 import 'package:bloody/features/donations/widgets/donation_permission_dialog.dart';
-import 'package:bloody/features/home/widgets/nav_card.dart';
 import 'package:bloody/features/profile/screens/profile_screen.dart';
-import 'package:bloody/features/donations/screens/journal_screen.dart';
-import 'package:bloody/features/stats/screens/stats_screen.dart';
-import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/home_banner.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
-import 'package:bloody/features/achievements/screens/achievements_screen.dart';
 import 'package:bloody/features/home_widget/screens/widget_prompt_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -106,6 +101,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         mark: const KoloMark(BloodyApp.icon, size: 32, filled: true),
         actions: [
           IconButton(
+            icon: const Icon(Icons.person_rounded),
+            tooltip: t.profileTitle,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProfileScreen()),
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.settings_rounded),
             tooltip: KoloLocalizations.of(context).settingsTitle,
             onPressed: () => Navigator.push(
@@ -155,52 +158,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
-          KoloSection(
-            children: [
-              NavCard(
-                icon: Icons.person_rounded,
-                label: t.profileTitle,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
-                ),
-              ),
-              NavCard(
-                icon: Icons.list_alt_rounded,
-                label: t.journalTitle,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const JournalScreen()),
-                ),
-              ),
-              NavCard(
-                icon: Icons.bar_chart_rounded,
-                label: t.statsTitle,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const StatsScreen()),
-                ),
-              ),
-              NavCard(
-                icon: Icons.celebration_rounded,
-                label: t.achievementsTitle,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const AchievementsScreen()),
-                ),
-              ),
-              NavCard(
-                icon: Icons.library_books_rounded,
-                label: t.recommendationsTitle,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const RecommendationsScreen(),
-                  ),
-                ),
-              ),
-            ],
-          ),
         ],
       ),
       bottomNavigationBar: KoloBottomAction(

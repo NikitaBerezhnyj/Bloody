@@ -309,5 +309,9 @@
   "longAgoBody": "Cela fait longtemps que vous n’avez pas donné votre sang. C’est peut-être le moment d’aider à nouveau.",
   "reminderChannelName": "Rappels de don",
   "reminderChannelDescription": "Rappels concernant la date de votre prochain don possible",
-  "shareAchievementTitle": "Partager le succès"
+  "shareAchievementTitle": "Partager le succès",
+  "navHome": "Accueil",
+  "navJournal": "Journal",
+  "navProgress": "Progrès",
+  "navTips": "Conseils"
 }

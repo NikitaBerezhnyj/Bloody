@@ -1,5 +1,4 @@
-import 'package:bloody/features/achievements/screens/achievements_screen.dart';
-import 'package:bloody/features/donations/screens/journal_screen.dart';
+import 'package:bloody/features/home/providers/navigation_provider.dart';
 import 'package:bloody/features/donations/screens/thank_you_screen.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +22,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
     }
   }
+
+  ProviderContainer tabs(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(ThankYouScreen)));
 
   Future<void> unlockFirstDonation(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -55,8 +57,9 @@ void main() {
     await tester.tap(find.text('All achievements'));
     await settle(tester);
 
-    expect(find.byType(AchievementsScreen), findsOneWidget);
-    expect(find.byType(JournalScreen), findsNothing);
+    final container = tabs(tester);
+    expect(container.read(appTabProvider), AppTab.progress);
+    expect(container.read(progressViewProvider), ProgressView.achievements);
   });
 
   testWidgets('closing the unlock screen goes to the journal', (tester) async {
@@ -65,6 +68,6 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await settle(tester);
 
-    expect(find.byType(JournalScreen), findsOneWidget);
+    expect(tabs(tester).read(appTabProvider), AppTab.journal);
   });
 }

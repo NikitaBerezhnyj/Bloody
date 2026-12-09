@@ -7,7 +7,7 @@ import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/screens/create_profile_screen.dart';
-import 'package:bloody/features/home/screens/home_screen.dart';
+import 'package:bloody/features/home/screens/app_shell.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
 
 class WelcomeScreen extends ConsumerWidget {
@@ -24,7 +24,7 @@ class WelcomeScreen extends ConsumerWidget {
       next.whenData((user) {
         if (user != null) {
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const HomeScreen()),
+            MaterialPageRoute(builder: (_) => const AppShell()),
             (route) => false,
           );
         }

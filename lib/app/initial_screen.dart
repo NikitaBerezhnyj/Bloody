@@ -1,6 +1,6 @@
 import 'package:bloody/features/donations/providers/donation_repository_provider.dart';
 import 'package:bloody/features/profile/providers/user_repository_provider.dart';
-import 'package:bloody/features/home/screens/home_screen.dart';
+import 'package:bloody/features/home/screens/app_shell.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/profile/screens/welcome_screen.dart';
@@ -48,7 +48,7 @@ class _InitialScreenState extends ConsumerState<InitialScreen> {
       error: (_, _) => Scaffold(
         body: KoloErrorState(onRetry: () => ref.invalidate(userProvider)),
       ),
-      data: (user) => user == null ? const WelcomeScreen() : const HomeScreen(),
+      data: (user) => user == null ? const WelcomeScreen() : const AppShell(),
     );
   }
 }

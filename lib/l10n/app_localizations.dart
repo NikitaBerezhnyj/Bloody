@@ -1367,6 +1367,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share achievement'**
   String get shareAchievementTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get navJournal;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// No description provided for @navTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get navTips;
 }
 
 class _AppLocalizationsDelegate

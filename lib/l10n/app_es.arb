@@ -311,5 +311,9 @@
   "longAgoBody": "Ha pasado mucho tiempo desde tu última donación. Quizás es hora de ayudar de nuevo.",
   "reminderChannelName": "Recordatorios de donación",
   "reminderChannelDescription": "Recordatorios sobre tu próxima donación posible",
-  "shareAchievementTitle": "Compartir logro"
+  "shareAchievementTitle": "Compartir logro",
+  "navHome": "Inicio",
+  "navJournal": "Diario",
+  "navProgress": "Progreso",
+  "navTips": "Consejos"
 }

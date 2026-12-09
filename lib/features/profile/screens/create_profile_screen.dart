@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
-import 'package:bloody/features/home/screens/home_screen.dart';
+import 'package:bloody/features/home/screens/app_shell.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
 
 class CreateProfileScreen extends ConsumerWidget {
@@ -34,7 +34,7 @@ class CreateProfileScreen extends ConsumerWidget {
           ref.invalidate(userProvider);
           if (!context.mounted) return;
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const HomeScreen()),
+            MaterialPageRoute(builder: (_) => const AppShell()),
             (route) => false,
           );
         },
