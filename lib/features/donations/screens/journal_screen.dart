@@ -40,14 +40,25 @@ class JournalScreen extends ConsumerWidget {
             );
           }
 
-          return ListView(
+          final byYear = <int, List<Donation>>{};
+          for (final d in donations) {
+            byYear.putIfAbsent(d.date.year, () => []).add(d);
+          }
+          final rows = [
+            for (final e in byYear.entries) ...[e.key, ...e.value],
+          ];
+          final theme = Theme.of(context);
+
+          return ListView.builder(
             padding: EdgeInsets.symmetric(
               horizontal: side,
               vertical: KoloSpace.md,
             ),
-            children: [
-              for (final year in {for (final d in donations) d.date.year}) ...[
-                Padding(
+            itemCount: rows.length,
+            itemBuilder: (context, i) {
+              final row = rows[i];
+              if (row is int) {
+                return Padding(
                   padding: const EdgeInsets.fromLTRB(
                     KoloSpace.xs,
                     KoloSpace.sm,
@@ -57,23 +68,22 @@ class JournalScreen extends ConsumerWidget {
                   child: Semantics(
                     header: true,
                     child: Text(
-                      '$year',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
+                      '$row',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.primary,
                       ),
                     ),
                   ),
+                );
+              }
+              return Padding(
+                padding: const EdgeInsets.only(bottom: KoloSpace.sm),
+                child: _DonationTile(
+                  donation: row as Donation,
+                  confirmDelete: () => _confirmDelete(context, t),
                 ),
-                for (final d in donations.where((d) => d.date.year == year))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: KoloSpace.sm),
-                    child: _DonationTile(
-                      donation: d,
-                      confirmDelete: () => _confirmDelete(context, t),
-                    ),
-                  ),
-              ],
-            ],
+              );
+            },
           );
         },
       ),
