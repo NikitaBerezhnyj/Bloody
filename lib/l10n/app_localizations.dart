@@ -1349,6 +1349,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Food, water and rest before and after'**
   String get homePrepareHint;
+
+  /// No description provided for @homeYearLimitSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{inYear} of {limit} whole blood donations in a year'**
+  String homeYearLimitSemantics(int inYear, int limit);
 }
 
 class _AppLocalizationsDelegate

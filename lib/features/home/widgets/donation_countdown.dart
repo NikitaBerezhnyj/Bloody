@@ -31,6 +31,11 @@ class DonationCountdown extends StatelessWidget {
         children: [
           Semantics(
             container: true,
+            label: daysLeft == 0
+                ? t.canDonate
+                : '$daysLeft ${t.homeDaysLabel(daysLeft)}. '
+                      '${t.homeAvailableFrom(formatDate(context, availableOn))}',
+            excludeSemantics: true,
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: KoloSpace.lg,

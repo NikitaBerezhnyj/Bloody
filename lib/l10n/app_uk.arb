@@ -235,5 +235,16 @@
   "lastDonation": "Остання донація",
   "homeYearLimit": "цільної крові за рік",
   "homePrepareTitle": "Підготуватися до донації",
-  "homePrepareHint": "Їжа, вода та відпочинок до і після"
+  "homePrepareHint": "Їжа, вода та відпочинок до і після",
+  "homeYearLimitSemantics": "{inYear} з {limit} донацій цільної крові за рік",
+  "@homeYearLimitSemantics": {
+    "placeholders": {
+      "inYear": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
 }

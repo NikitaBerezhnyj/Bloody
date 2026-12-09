@@ -270,5 +270,16 @@
   },
   "homeYearLimit": "whole blood in a year",
   "homePrepareTitle": "Prepare for donation",
-  "homePrepareHint": "Food, water and rest before and after"
+  "homePrepareHint": "Food, water and rest before and after",
+  "homeYearLimitSemantics": "{inYear} of {limit} whole blood donations in a year",
+  "@homeYearLimitSemantics": {
+    "placeholders": {
+      "inYear": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
 }

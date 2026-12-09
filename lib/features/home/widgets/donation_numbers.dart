@@ -37,7 +37,11 @@ class DonationNumbers extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: _Number(value: '$inYear/$limit', label: t.homeYearLimit),
+            child: Semantics(
+              label: t.homeYearLimitSemantics(inYear, limit),
+              excludeSemantics: true,
+              child: _Number(value: '$inYear/$limit', label: t.homeYearLimit),
+            ),
           ),
         ],
       ),

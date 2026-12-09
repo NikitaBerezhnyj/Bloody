@@ -235,5 +235,16 @@
   "lastDonation": "Dernier don",
   "homeYearLimit": "sang total sur un an",
   "homePrepareTitle": "Se préparer au don",
-  "homePrepareHint": "Alimentation, eau et repos avant et après"
+  "homePrepareHint": "Alimentation, eau et repos avant et après",
+  "homeYearLimitSemantics": "{inYear} sur {limit} dons de sang total sur un an",
+  "@homeYearLimitSemantics": {
+    "placeholders": {
+      "inYear": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
 }
