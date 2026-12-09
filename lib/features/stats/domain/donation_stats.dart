@@ -6,7 +6,6 @@ class DonationStats {
   final int plasma;
   final int platelets;
   final int avgIntervalDays;
-  final int daysSinceLast;
   final List<int> availableYears;
   final DateTime? firstDate;
   final DateTime? lastDate;
@@ -19,7 +18,6 @@ class DonationStats {
     required this.plasma,
     required this.platelets,
     required this.avgIntervalDays,
-    required this.daysSinceLast,
     required this.availableYears,
     this.firstDate,
     this.lastDate,
@@ -34,7 +32,6 @@ class DonationStats {
       _compute(all.where((d) => d.date.year == year).toList(), all);
 
   static DonationStats _compute(List<Donation> donations, List<Donation> all) {
-    final now = DateTime.now();
     final total = donations.length;
     final wholeBlood = donations
         .where((d) => d.type == 'donationWholeBlood')
@@ -54,8 +51,6 @@ class DonationStats {
       }
       avg = sum ~/ (sorted.length - 1);
     }
-
-    final last = all.first;
 
     DateTime? firstDt;
     DateTime? lastDt;
@@ -85,7 +80,6 @@ class DonationStats {
       plasma: plasma,
       platelets: platelets,
       avgIntervalDays: avg,
-      daysSinceLast: now.difference(last.date).inDays,
       availableYears: years,
       firstDate: firstDt,
       lastDate: lastDt,

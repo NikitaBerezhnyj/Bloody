@@ -16,6 +16,8 @@ User donor({String gender = 'male', DateTime? birthday}) => User(
   bloodType: 'A+',
 );
 
+DateTime today() => daysAgo(0);
+
 DateTime daysAgo(int n) {
   final now = DateTime.now();
   return DateTime(now.year, now.month, now.day - n);

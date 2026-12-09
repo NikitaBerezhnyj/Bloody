@@ -1,6 +1,7 @@
 import 'package:bloody/features/donations/providers/donation_repository_provider.dart';
 import 'package:bloody/features/profile/providers/user_repository_provider.dart';
 import 'package:bloody/app/initial_screen.dart';
+import 'package:bloody/core/time/app_lifecycle_provider.dart';
 import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -16,6 +17,7 @@ class BloodyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(appLifecycleProvider);
     ref.listen(localeProvider, (_, locale) async {
       final donations = await ref
           .read(donationRepositoryProvider)

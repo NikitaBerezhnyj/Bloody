@@ -7,12 +7,16 @@ import '../../helpers/fixtures.dart';
 
 void main() {
   int daysLeft(List<Donation> donations, [User? user]) =>
-      CalculationService.calculateDaysLeft(donations, user ?? donor());
+      CalculationService.calculateDaysLeft(donations, user ?? donor(), today());
 
   test('is zero without donations or without a profile', () {
     expect(daysLeft([]), 0);
     expect(
-      CalculationService.calculateDaysLeft([donation(daysAgo(1))], null),
+      CalculationService.calculateDaysLeft(
+        [donation(daysAgo(1))],
+        null,
+        today(),
+      ),
       0,
     );
   });
@@ -58,5 +62,12 @@ void main() {
     );
 
     expect(left, 65);
+  });
+
+  test('the date it opens is a calendar day, also across a clock change', () {
+    final today = DateTime(2026, 10, 20);
+
+    expect(CalculationService.availableOn(today, 10), DateTime(2026, 10, 30));
+    expect(CalculationService.availableOn(today, 60), DateTime(2026, 12, 19));
   });
 }

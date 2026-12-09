@@ -16,9 +16,14 @@ class CalculationService {
   static int wholeBloodLimit(User user) =>
       user.gender == 'female' ? maxWholeBloodFemale : maxWholeBloodMale;
 
-  static List<Donation> wholeBloodInLastYear(List<Donation> donations) {
-    final now = DateTime.now();
-    final oneYearAgo = _daysAfter(DateTime(now.year, now.month, now.day), -365);
+  static DateTime availableOn(DateTime today, int daysLeft) =>
+      _daysAfter(today, daysLeft);
+
+  static List<Donation> wholeBloodInLastYear(
+    List<Donation> donations,
+    DateTime today,
+  ) {
+    final oneYearAgo = _daysAfter(today, -365);
     return donations
         .where(
           (d) =>
@@ -28,11 +33,12 @@ class CalculationService {
         .toList();
   }
 
-  static int calculateDaysLeft(List<Donation> donations, User? user) {
+  static int calculateDaysLeft(
+    List<Donation> donations,
+    User? user,
+    DateTime today,
+  ) {
     if (donations.isEmpty || user == null) return 0;
-
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
 
     final lastDonation = donations.reduce(
       (a, b) => b.date.isAfter(a.date) ? b : a,
@@ -43,7 +49,7 @@ class CalculationService {
 
     final nextByType = _daysAfter(lastDate, cooldownDays);
 
-    final wholeBloodDonations = wholeBloodInLastYear(donations);
+    final wholeBloodDonations = wholeBloodInLastYear(donations, today);
     final maxWholeBlood = wholeBloodLimit(user);
 
     DateTime? nextByYearLimit;

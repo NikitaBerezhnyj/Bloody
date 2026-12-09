@@ -13,7 +13,9 @@ import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
 import 'package:bloody/features/home/widgets/prepare_card.dart';
+import 'package:bloody/core/time/time_service_provider.dart';
 import 'package:bloody/core/utils/format.dart';
+import 'package:bloody/features/donations/domain/calculation_service.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
 import 'package:bloody/features/home_widget/screens/widget_prompt_screen.dart';
@@ -71,7 +73,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           context,
           title: t.tooEarlyToDonate,
           message: t.tooEarlyBody(
-            formatDate(context, DateTime.now().add(Duration(days: daysLeft))),
+            formatDate(
+              context,
+              CalculationService.availableOn(
+                ref.read(currentDateProvider),
+                daysLeft,
+              ),
+            ),
           ),
           confirmLabel: t.addAnyway,
         );

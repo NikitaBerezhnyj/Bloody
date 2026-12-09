@@ -1,3 +1,4 @@
+import 'package:bloody/core/time/time_service.dart';
 import 'package:bloody/features/profile/domain/user.dart';
 import 'dart:ui';
 
@@ -26,7 +27,11 @@ class WidgetService {
       daysText = '';
       labelText = _canDonateNow(locale);
     } else {
-      final daysLeft = CalculationService.calculateDaysLeft(donations, user);
+      final daysLeft = CalculationService.calculateDaysLeft(
+        donations,
+        user,
+        TimeService().getToday(),
+      );
 
       if (daysLeft <= 0) {
         showIcon = true;

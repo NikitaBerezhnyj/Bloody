@@ -1,4 +1,3 @@
-import 'package:bloody/features/donations/providers/days_left_provider.dart';
 import 'package:bloody/features/donations/screens/journal_screen.dart';
 import 'package:bloody/features/home/providers/navigation_provider.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
@@ -10,34 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 // Material's medium window class starts at 600dp.
 const _railWidth = 600.0;
 
-class AppShell extends ConsumerStatefulWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key});
 
   @override
-  ConsumerState<AppShell> createState() => _AppShellState();
-}
-
-class _AppShellState extends ConsumerState<AppShell>
-    with WidgetsBindingObserver {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) ref.invalidate(daysLeftProvider);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     final tab = ref.watch(appTabProvider);
 

@@ -8,18 +8,23 @@ import 'package:kolo_app/kolo_app.dart';
 class DonationNumbers extends StatelessWidget {
   final List<Donation> donations;
   final User user;
+  final DateTime today;
 
   const DonationNumbers({
     super.key,
     required this.donations,
     required this.user,
+    required this.today,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final total = donations.length;
-    final inYear = CalculationService.wholeBloodInLastYear(donations).length;
+    final inYear = CalculationService.wholeBloodInLastYear(
+      donations,
+      today,
+    ).length;
     final limit = CalculationService.wholeBloodLimit(user);
 
     return Padding(
