@@ -230,7 +230,6 @@
   "navHome": "Inicio",
   "navJournal": "Diario",
   "navProgress": "Progreso",
-  "navTips": "Consejos",
   "homeDaysLabel": "{days, plural, one{día} other{días}} hasta la próxima donación",
   "homeAvailableFrom": "Puedes donar desde el {date}",
   "lastDonation": "Última donación"

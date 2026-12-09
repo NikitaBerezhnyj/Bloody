@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum AppTab { home, journal, progress, tips }
+enum AppTab { home, journal, progress }
 
 enum ProgressView { stats, achievements }
 

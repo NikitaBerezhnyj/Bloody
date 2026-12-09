@@ -2,7 +2,6 @@ import 'package:bloody/features/donations/screens/journal_screen.dart';
 import 'package:bloody/features/home/providers/navigation_provider.dart';
 import 'package:bloody/features/home/screens/home_screen.dart';
 import 'package:bloody/features/progress/screens/progress_screen.dart';
-import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,12 +17,7 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       body: IndexedStack(
         index: tab.index,
-        children: const [
-          HomeScreen(),
-          JournalScreen(),
-          ProgressScreen(),
-          RecommendationsScreen(),
-        ],
+        children: const [HomeScreen(), JournalScreen(), ProgressScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab.index,
@@ -44,11 +38,6 @@ class AppShell extends ConsumerWidget {
             icon: const Icon(Icons.bar_chart_outlined),
             selectedIcon: const Icon(Icons.bar_chart_rounded),
             label: t.navProgress,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.library_books_outlined),
-            selectedIcon: const Icon(Icons.library_books_rounded),
-            label: t.navTips,
           ),
         ],
       ),

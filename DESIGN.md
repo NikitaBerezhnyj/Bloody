@@ -12,7 +12,7 @@ None.
 
 ## Own components
 
-- Bottom navigation: home, journal, progress, tips (`NavigationBar`). Profile and settings are icons in the home app bar.
+- Bottom navigation: home, journal, progress (`NavigationBar`). Tips, profile and settings are icons in the home app bar.
 - Countdown card: the one display number on home, the days to the next donation and the date it opens; a check mark and "you can donate" when it is open.
 - Last donation: a `KoloSection` row on home that opens the donation.
 - Progress: statistics and achievements behind one segmented control.

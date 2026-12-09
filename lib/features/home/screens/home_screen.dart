@@ -8,6 +8,7 @@ import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dar
 import 'package:bloody/app/app.dart';
 import 'package:bloody/features/donations/widgets/donation_permission_dialog.dart';
 import 'package:bloody/features/profile/screens/profile_screen.dart';
+import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
@@ -87,6 +88,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         title: 'Bloody',
         mark: const KoloMark(BloodyApp.icon, size: 32, filled: true),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.library_books_rounded),
+            tooltip: t.recommendationsTitle,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const RecommendationsScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.person_rounded),
             tooltip: t.profileTitle,

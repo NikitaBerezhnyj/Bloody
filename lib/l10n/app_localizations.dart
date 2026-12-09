@@ -1314,12 +1314,6 @@ abstract class AppLocalizations {
   /// **'Progress'**
   String get navProgress;
 
-  /// No description provided for @navTips.
-  ///
-  /// In en, this message translates to:
-  /// **'Tips'**
-  String get navTips;
-
   /// No description provided for @homeDaysLabel.
   ///
   /// In en, this message translates to:

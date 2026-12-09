@@ -230,7 +230,6 @@
   "navHome": "Головна",
   "navJournal": "Журнал",
   "navProgress": "Прогрес",
-  "navTips": "Поради",
   "homeDaysLabel": "{days, plural, one{день} few{дні} many{днів} other{дня}} до наступної донації",
   "homeAvailableFrom": "Можна здавати з {date}",
   "lastDonation": "Остання донація"

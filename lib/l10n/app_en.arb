@@ -251,7 +251,6 @@
   "navHome": "Home",
   "navJournal": "Journal",
   "navProgress": "Progress",
-  "navTips": "Tips",
   "homeDaysLabel": "{days, plural, one{day} other{days}} until the next donation",
   "homeAvailableFrom": "You can donate from {date}",
   "lastDonation": "Last donation",
