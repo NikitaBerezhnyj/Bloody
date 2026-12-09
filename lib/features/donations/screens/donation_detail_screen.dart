@@ -17,7 +17,6 @@ class DonationDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
 
     final donations = ref.watch(donationsProvider).value ?? [];
@@ -60,13 +59,6 @@ class DonationDetailScreen extends ConsumerWidget {
                   KoloMark(typeIcon(d.type), size: 80),
                   const SizedBox(height: KoloSpace.md),
                   Text(typeLabel(t, d.type), style: textTheme.headlineSmall),
-                  const SizedBox(height: KoloSpace.xs),
-                  Text(
-                    '$dateStr  •  $timeStr',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
                 ],
               ),
             ),
