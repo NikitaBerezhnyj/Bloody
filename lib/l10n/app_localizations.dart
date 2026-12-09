@@ -963,7 +963,7 @@ abstract class AppLocalizations {
   /// No description provided for @achievementEarlyBirdDescription.
   ///
   /// In en, this message translates to:
-  /// **'Donate before 10:00 AM'**
+  /// **'Donate before 10:00 AM: the early bird saves lives'**
   String get achievementEarlyBirdDescription;
 
   /// No description provided for @achievementWholeBlood1.
@@ -1011,43 +1011,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementWholeBlood1Description.
   ///
   /// In en, this message translates to:
-  /// **'Your first whole blood donation'**
+  /// **'Your first whole blood donation: where it all starts'**
   String get achievementWholeBlood1Description;
 
   /// No description provided for @achievementWholeBlood3Description.
   ///
   /// In en, this message translates to:
-  /// **'3 whole blood donations'**
+  /// **'3 whole blood donations: starting to look like a habit'**
   String get achievementWholeBlood3Description;
 
   /// No description provided for @achievementWholeBlood5Description.
   ///
   /// In en, this message translates to:
-  /// **'5 whole blood donations'**
+  /// **'5 whole blood donations: five times lending a hand'**
   String get achievementWholeBlood5Description;
 
   /// No description provided for @achievementWholeBlood10Description.
   ///
   /// In en, this message translates to:
-  /// **'10 whole blood donations'**
+  /// **'10 whole blood donations: ten times giving hope'**
   String get achievementWholeBlood10Description;
 
   /// No description provided for @achievementWholeBlood25Description.
   ///
   /// In en, this message translates to:
-  /// **'25 whole blood donations'**
+  /// **'25 whole blood donations: twenty-five, and it shows'**
   String get achievementWholeBlood25Description;
 
   /// No description provided for @achievementWholeBlood50Description.
   ///
   /// In en, this message translates to:
-  /// **'50 whole blood donations'**
+  /// **'50 whole blood donations: fifty times of steady showing up'**
   String get achievementWholeBlood50Description;
 
   /// No description provided for @achievementWholeBlood100Description.
   ///
   /// In en, this message translates to:
-  /// **'100 whole blood donations'**
+  /// **'100 whole blood donations: a hundred is a rare milestone'**
   String get achievementWholeBlood100Description;
 
   /// No description provided for @achievementPlasma1.
@@ -1095,43 +1095,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementPlasma1Description.
   ///
   /// In en, this message translates to:
-  /// **'Your first plasma donation'**
+  /// **'Your first plasma donation: where it all starts'**
   String get achievementPlasma1Description;
 
   /// No description provided for @achievementPlasma3Description.
   ///
   /// In en, this message translates to:
-  /// **'3 plasma donations'**
+  /// **'3 plasma donations: starting to look like a habit'**
   String get achievementPlasma3Description;
 
   /// No description provided for @achievementPlasma5Description.
   ///
   /// In en, this message translates to:
-  /// **'5 plasma donations'**
+  /// **'5 plasma donations: five times lending a hand'**
   String get achievementPlasma5Description;
 
   /// No description provided for @achievementPlasma10Description.
   ///
   /// In en, this message translates to:
-  /// **'10 plasma donations'**
+  /// **'10 plasma donations: ten times giving hope'**
   String get achievementPlasma10Description;
 
   /// No description provided for @achievementPlasma25Description.
   ///
   /// In en, this message translates to:
-  /// **'25 plasma donations'**
+  /// **'25 plasma donations: twenty-five, and it shows'**
   String get achievementPlasma25Description;
 
   /// No description provided for @achievementPlasma50Description.
   ///
   /// In en, this message translates to:
-  /// **'50 plasma donations'**
+  /// **'50 plasma donations: fifty times of steady showing up'**
   String get achievementPlasma50Description;
 
   /// No description provided for @achievementPlasma100Description.
   ///
   /// In en, this message translates to:
-  /// **'100 plasma donations'**
+  /// **'100 plasma donations: a hundred is a rare milestone'**
   String get achievementPlasma100Description;
 
   /// No description provided for @achievementPlatelets1.
@@ -1179,43 +1179,43 @@ abstract class AppLocalizations {
   /// No description provided for @achievementPlatelets1Description.
   ///
   /// In en, this message translates to:
-  /// **'Your first platelet donation'**
+  /// **'Your first platelet donation: where it all starts'**
   String get achievementPlatelets1Description;
 
   /// No description provided for @achievementPlatelets3Description.
   ///
   /// In en, this message translates to:
-  /// **'3 platelet donations'**
+  /// **'3 platelet donations: starting to look like a habit'**
   String get achievementPlatelets3Description;
 
   /// No description provided for @achievementPlatelets5Description.
   ///
   /// In en, this message translates to:
-  /// **'5 platelet donations'**
+  /// **'5 platelet donations: five times lending a hand'**
   String get achievementPlatelets5Description;
 
   /// No description provided for @achievementPlatelets10Description.
   ///
   /// In en, this message translates to:
-  /// **'10 platelet donations'**
+  /// **'10 platelet donations: ten times giving hope'**
   String get achievementPlatelets10Description;
 
   /// No description provided for @achievementPlatelets25Description.
   ///
   /// In en, this message translates to:
-  /// **'25 platelet donations'**
+  /// **'25 platelet donations: twenty-five, and it shows'**
   String get achievementPlatelets25Description;
 
   /// No description provided for @achievementPlatelets50Description.
   ///
   /// In en, this message translates to:
-  /// **'50 platelet donations'**
+  /// **'50 platelet donations: fifty times of steady showing up'**
   String get achievementPlatelets50Description;
 
   /// No description provided for @achievementPlatelets100Description.
   ///
   /// In en, this message translates to:
-  /// **'100 platelet donations'**
+  /// **'100 platelet donations: a hundred is a rare milestone'**
   String get achievementPlatelets100Description;
 
   /// No description provided for @shareAchievementText.
