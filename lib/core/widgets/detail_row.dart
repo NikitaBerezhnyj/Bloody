@@ -23,7 +23,7 @@ class DetailRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: KoloSpace.md,
-        vertical: 14,
+        vertical: KoloSpace.md,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,7 +40,7 @@ class DetailRow extends StatelessWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: KoloSpace.xs),
                 Text(value, style: theme.textTheme.titleSmall),
               ],
             ),

@@ -27,7 +27,7 @@ class SelectionCard extends StatelessWidget {
         duration: koloDuration(context, const Duration(milliseconds: 200)),
         padding: const EdgeInsets.symmetric(
           horizontal: KoloSpace.md,
-          vertical: 14,
+          vertical: KoloSpace.md,
         ),
         decoration: BoxDecoration(
           color: isSelected ? colorScheme.primaryContainer : null,
@@ -49,7 +49,7 @@ class SelectionCard extends StatelessWidget {
                     ? colorScheme.primary
                     : colorScheme.onSurfaceVariant,
               ),
-            const SizedBox(width: 12),
+            const SizedBox(width: KoloSpace.sm),
             Text(
               label,
               style: TextStyle(

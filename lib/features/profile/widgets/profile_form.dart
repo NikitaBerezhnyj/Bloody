@@ -102,7 +102,7 @@ class _ProfileFormState extends State<ProfileForm> {
           if (_autoValidate) _formKey.currentState?.validate();
         },
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: KoloSpace.md),
       GestureDetector(
         onTap: () => _pickBirthday(context, t),
         child: AbsorbPointer(
@@ -122,7 +122,7 @@ class _ProfileFormState extends State<ProfileForm> {
           ),
         ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: KoloSpace.md),
       DropdownButtonFormField<String>(
         initialValue: _genderKey,
         decoration: InputDecoration(labelText: t.genderLabel),
@@ -132,7 +132,7 @@ class _ProfileFormState extends State<ProfileForm> {
         onChanged: (val) => setState(() => _genderKey = val),
         validator: (v) => validateRequired(v, t.genderError),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: KoloSpace.md),
       DropdownButtonFormField<String>(
         initialValue: _bloodType,
         decoration: InputDecoration(labelText: t.bloodTypeLabel),

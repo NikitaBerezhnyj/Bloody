@@ -33,7 +33,7 @@ class ProgressBar extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation(colorScheme.primary),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: KoloSpace.sm),
           Text(
             '${AppLocalizations.of(context)!.step} ${current + 1} / $total',
             style: textTheme.bodySmall,

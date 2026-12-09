@@ -71,7 +71,7 @@ class RecommendationsScreen extends StatelessWidget {
             32,
           ),
           itemCount: recommendations.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          separatorBuilder: (_, _) => const SizedBox(height: KoloSpace.md),
           itemBuilder: (context, index) {
             final section = recommendations[index];
             return _RecommendationCard(section: section);
@@ -102,7 +102,7 @@ class _RecommendationCard extends StatelessWidget {
             Row(
               children: [
                 KoloMark(section.icon, size: 40),
-                const SizedBox(width: 12),
+                const SizedBox(width: KoloSpace.sm),
                 Expanded(
                   child: Text(
                     section.title,
@@ -114,12 +114,12 @@ class _RecommendationCard extends StatelessWidget {
             const SizedBox(height: KoloSpace.md),
             ...section.items.map(
               (advice) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.only(bottom: KoloSpace.sm),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 7),
+                      padding: const EdgeInsets.only(top: KoloSpace.sm),
                       child: Container(
                         width: 6,
                         height: 6,
@@ -129,7 +129,7 @@ class _RecommendationCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: KoloSpace.sm),
                     Expanded(
                       child: Text(advice, style: theme.textTheme.bodyMedium),
                     ),

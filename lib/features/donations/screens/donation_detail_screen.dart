@@ -58,7 +58,7 @@ class DonationDetailScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   KoloMark(typeIcon(d.type), size: 80),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: KoloSpace.md),
                   Text(typeLabel(t, d.type), style: textTheme.headlineSmall),
                   const SizedBox(height: KoloSpace.xs),
                   Text(

@@ -103,7 +103,7 @@ class _PromoView extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: KoloSpace.md),
         Text(
           t.widgetPromptBody,
           style: textTheme.bodyMedium?.copyWith(
@@ -148,7 +148,7 @@ class _InstructionsView extends StatelessWidget {
         ...steps.indexed.map(((int, ({IconData icon, String text})) entry) {
           final (i, step) = entry;
           return Padding(
-            padding: const EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.only(bottom: KoloSpace.lg),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -171,7 +171,7 @@ class _InstructionsView extends StatelessWidget {
                 const SizedBox(width: KoloSpace.md),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 6),
+                    padding: const EdgeInsets.only(top: KoloSpace.xs),
                     child: Text(step.text, style: theme.textTheme.bodyLarge),
                   ),
                 ),

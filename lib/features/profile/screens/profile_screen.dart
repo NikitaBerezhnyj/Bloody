@@ -84,7 +84,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: KoloSpace.md),
                 Text(user.name, style: textTheme.headlineSmall),
                 const SizedBox(height: KoloSpace.xl),
                 KoloSection(

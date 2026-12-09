@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
 import 'package:bloody/features/donations/widgets/selection_card.dart';
@@ -23,7 +24,7 @@ class StepFeeling extends StatelessWidget {
         children: getFeelings(t).map((f) {
           final isSelected = selected == f.key;
           return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(bottom: KoloSpace.md),
             child: SelectionCard(
               icon: f.icon,
               label: f.label,

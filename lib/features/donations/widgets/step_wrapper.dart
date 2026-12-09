@@ -25,7 +25,7 @@ class StepWrapper extends StatelessWidget {
           children: [
             const SizedBox(height: KoloSpace.lg),
             Text(title, style: textTheme.titleLarge),
-            const SizedBox(height: 20),
+            const SizedBox(height: KoloSpace.lg),
             child,
           ],
         ),

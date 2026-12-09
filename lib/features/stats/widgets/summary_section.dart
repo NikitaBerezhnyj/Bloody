@@ -32,7 +32,7 @@ class SummarySection extends StatelessWidget {
           t.statsTotalDonations(stats.total),
           style: theme.textTheme.titleMedium,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: KoloSpace.lg),
         KoloSection(
           children: [
             for (final (key, count) in types)
@@ -70,7 +70,7 @@ class _TypeRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: KoloSpace.md,
-        vertical: 14,
+        vertical: KoloSpace.md,
       ),
       child: Row(
         children: [

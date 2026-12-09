@@ -26,7 +26,7 @@ class PickerTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: KoloSpace.md,
-          vertical: 14,
+          vertical: KoloSpace.md,
         ),
         decoration: BoxDecoration(
           border: Border.all(color: colorScheme.outlineVariant),
@@ -35,7 +35,7 @@ class PickerTile extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, color: colorScheme.primary),
-            const SizedBox(width: 12),
+            const SizedBox(width: KoloSpace.sm),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -45,7 +45,7 @@ class PickerTile extends StatelessWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: KoloSpace.xs),
                 Text(
                   value,
                   style: const TextStyle(fontWeight: FontWeight.w500),

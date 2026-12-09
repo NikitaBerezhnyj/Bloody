@@ -42,7 +42,7 @@ class NavigationButtons extends StatelessWidget {
                 child: Text(t.back),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: KoloSpace.sm),
           ],
           Expanded(
             flex: 2,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/features/donations/widgets/picker_tile.dart';
@@ -42,7 +43,7 @@ class StepDateTime extends StatelessWidget {
               if (picked != null) onDateChanged(picked);
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: KoloSpace.md),
           PickerTile(
             icon: Icons.access_time_rounded,
             label: t.time,

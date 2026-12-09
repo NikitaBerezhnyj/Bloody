@@ -90,7 +90,7 @@ class _HomeBannerState extends State<HomeBanner> {
           ),
         ),
         if (pages > 1) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: KoloSpace.md),
           KoloPageDots(count: pages, index: _currentPage),
         ],
       ],
@@ -118,7 +118,7 @@ class _BannerCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       color: highlighted ? colorScheme.primaryContainer : null,
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(KoloSpace.lg),
         child: Row(
           children: [
             Icon(

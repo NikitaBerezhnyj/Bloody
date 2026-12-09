@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/donations/widgets/donation_labels.dart';
@@ -24,7 +25,7 @@ class StepDonationType extends StatelessWidget {
         children: donationTypes.map((key) {
           final isSelected = selected == key;
           return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(bottom: KoloSpace.md),
             child: SelectionCard(
               icon: typeIcon(key),
               label: typeLabel(t, key),

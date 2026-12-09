@@ -142,7 +142,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Icons.warning_rounded,
                       color: colorScheme.onErrorContainer,
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: KoloSpace.sm),
                     Expanded(
                       child: Text(
                         t.ageLimitBanner,
