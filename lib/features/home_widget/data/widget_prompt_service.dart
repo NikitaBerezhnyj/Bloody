@@ -22,9 +22,4 @@ class WidgetPromptService {
   Future<void> markShown() async {
     await _prefs.setBool(_shownKey, true);
   }
-
-  Future<void> cleanShown() async {
-    await _prefs.remove(_shownKey);
-    await _prefs.remove(_hasDonationKey);
-  }
 }

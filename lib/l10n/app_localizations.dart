@@ -324,24 +324,6 @@ abstract class AppLocalizations {
   /// **'Profile updated!'**
   String get profileUpdated;
 
-  /// No description provided for @deleteAllData.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete all data'**
-  String get deleteAllData;
-
-  /// No description provided for @deleteAllDataTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete all data?'**
-  String get deleteAllDataTitle;
-
-  /// No description provided for @deleteAllDataContent.
-  ///
-  /// In en, this message translates to:
-  /// **'All data will be removed from the device. Are you sure?'**
-  String get deleteAllDataContent;
-
   /// No description provided for @journalTitle.
   ///
   /// In en, this message translates to:
