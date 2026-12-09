@@ -25,21 +25,24 @@ class ProgressScreen extends ConsumerWidget {
               koloSidePadding(MediaQuery.sizeOf(context).width),
               KoloSpace.sm,
             ),
-            child: SegmentedButton<ProgressView>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: ProgressView.stats,
-                  label: Text(t.statsTitle),
-                ),
-                ButtonSegment(
-                  value: ProgressView.achievements,
-                  label: Text(t.achievementsTitle),
-                ),
-              ],
-              selected: {view},
-              onSelectionChanged: (s) =>
-                  ref.read(progressViewProvider.notifier).select(s.first),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<ProgressView>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: ProgressView.stats,
+                    label: Text(t.statsTitle),
+                  ),
+                  ButtonSegment(
+                    value: ProgressView.achievements,
+                    label: Text(t.achievementsTitle),
+                  ),
+                ],
+                selected: {view},
+                onSelectionChanged: (s) =>
+                    ref.read(progressViewProvider.notifier).select(s.first),
+              ),
             ),
           ),
           Expanded(

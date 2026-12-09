@@ -12,7 +12,11 @@ None.
 
 ## Own components
 
-- Home banner: the countdown to the next donation, then a page with an encouragement. Its height follows the text size and long text scrolls.
+- Bottom navigation: home, journal, progress, tips (`NavigationBar`). Profile and settings are icons in the home app bar.
+- Countdown card: the one display number on home, the days to the next donation and the date it opens; a check mark and "you can donate" when it is open.
+- Last donation: a `KoloSection` row on home that opens the donation.
+- Progress: statistics and achievements behind one segmented control.
+- Journal: donations grouped by year, one tappable tile each; edit lives on the details screen.
 - Donation wizard: a progress bar, then picker tiles, selection cards and a confirmation of tappable rows. Back and next sit side by side; next is the wider one.
 - Detail rows: icon, label and value, inside a `KoloSection`.
 - Achievements: round tiles with the level inside, three in a row, two with large text.
