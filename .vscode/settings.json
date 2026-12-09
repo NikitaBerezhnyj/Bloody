@@ -1,0 +1,18 @@
+{
+    "editor.formatOnSave": true,
+    "[dart]": {
+        "editor.rulers": [
+            80
+        ]
+    },
+    "cSpell.words": [
+        "appbundle",
+        "AUTOINCREMENT",
+        "GITHUB",
+        "nikitaberezhnyj",
+        "prefs",
+        "pubspec",
+        "subosito",
+        "temurin"
+    ]
+}
