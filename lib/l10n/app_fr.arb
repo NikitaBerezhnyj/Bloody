@@ -232,5 +232,7 @@
   "navProgress": "Progrès",
   "homeDaysLabel": "{days, plural, one{jour} other{jours}} avant le prochain don",
   "homeAvailableFrom": "Vous pouvez donner à partir du {date}",
-  "lastDonation": "Dernier don"
+  "lastDonation": "Dernier don",
+  "homeThisYear": "cette année",
+  "homeSinceLast": "{days, plural, one{jour} other{jours}} depuis le dernier"
 }

@@ -232,5 +232,7 @@
   "navProgress": "Прогрес",
   "homeDaysLabel": "{days, plural, one{день} few{дні} many{днів} other{дня}} до наступної донації",
   "homeAvailableFrom": "Можна здавати з {date}",
-  "lastDonation": "Остання донація"
+  "lastDonation": "Остання донація",
+  "homeThisYear": "цього року",
+  "homeSinceLast": "{days, plural, one{день} few{дні} many{днів} other{дня}} від останньої"
 }

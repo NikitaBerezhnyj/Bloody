@@ -267,5 +267,14 @@
         "type": "String"
       }
     }
+  },
+  "homeThisYear": "this year",
+  "homeSinceLast": "{days, plural, one{day} other{days}} since the last",
+  "@homeSinceLast": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -1331,6 +1331,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last donation'**
   String get lastDonation;
+
+  /// No description provided for @homeThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'this year'**
+  String get homeThisYear;
+
+  /// No description provided for @homeSinceLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{day} other{days}} since the last'**
+  String homeSinceLast(int days);
 }
 
 class _AppLocalizationsDelegate
