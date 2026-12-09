@@ -18,7 +18,6 @@ class ProfileForm extends StatefulWidget {
 
 class _ProfileFormState extends State<ProfileForm> {
   final _formKey = GlobalKey<FormState>();
-  late TextEditingController _nameController;
   DateTime? _birthday;
   String? _genderKey;
   String? _bloodType;
@@ -28,23 +27,15 @@ class _ProfileFormState extends State<ProfileForm> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController();
     if (widget.initialUser != null) _initFromUser(widget.initialUser!);
   }
 
   void _initFromUser(User user) {
     if (_initialized) return;
-    _nameController.text = user.name;
     _birthday = user.birthday;
     _genderKey = user.gender;
     _bloodType = user.bloodType;
     _initialized = true;
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
   }
 
   Future<void> _pickBirthday(BuildContext context, AppLocalizations t) async {
@@ -73,14 +64,12 @@ class _ProfileFormState extends State<ProfileForm> {
 
     if (!_formKey.currentState!.validate() ||
         _birthday == null ||
-        _genderKey == null ||
-        _bloodType == null) {
+        _genderKey == null) {
       return;
     }
 
     final user = User(
       id: widget.initialUser?.id,
-      name: _nameController.text.trim(),
       birthday: _birthday!,
       gender: _genderKey!,
       bloodType: _bloodType!,
@@ -94,15 +83,6 @@ class _ProfileFormState extends State<ProfileForm> {
     final genderMap = {"male": t.male, "female": t.female};
 
     final formFields = <Widget>[
-      TextFormField(
-        controller: _nameController,
-        decoration: InputDecoration(labelText: t.nameLabel),
-        validator: (v) => validateName(v, t.nameError),
-        onChanged: (_) {
-          if (_autoValidate) _formKey.currentState?.validate();
-        },
-      ),
-      const SizedBox(height: KoloSpace.md),
       GestureDetector(
         onTap: () => _pickBirthday(context, t),
         child: AbsorbPointer(
@@ -136,14 +116,12 @@ class _ProfileFormState extends State<ProfileForm> {
       DropdownButtonFormField<String>(
         initialValue: _bloodType,
         decoration: InputDecoration(labelText: t.bloodTypeLabel),
-        items: bloodTypes
-            .map(
-              (bt) =>
-                  DropdownMenuItem(value: bt, child: Text(bloodTypeLabel(bt))),
-            )
-            .toList(),
+        items: [
+          const DropdownMenuItem(value: null, child: Text('—')),
+          for (final bt in bloodTypes)
+            DropdownMenuItem(value: bt, child: Text(bloodTypeLabel(bt))),
+        ],
         onChanged: (val) => setState(() => _bloodType = val),
-        validator: (v) => validateRequired(v, t.bloodTypeError),
       ),
     ];
 

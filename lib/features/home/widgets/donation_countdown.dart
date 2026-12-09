@@ -88,9 +88,9 @@ class DonationCountdown extends ConsumerWidget {
               ),
             ),
           ),
-          if (donations.isNotEmpty && user != null) ...[
+          if (donations.isNotEmpty) ...[
             const Divider(indent: KoloSpace.md, endIndent: KoloSpace.md),
-            DonationNumbers(donations: donations, user: user!, today: today),
+            DonationNumbers(donations: donations, user: user, today: today),
           ],
         ],
       ),

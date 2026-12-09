@@ -21,7 +21,6 @@ class UserRepository {
     if (existing.isEmpty) {
       final userWithTimestamp = User(
         id: user.id,
-        name: user.name,
         birthday: user.birthday,
         gender: user.gender,
         bloodType: user.bloodType,

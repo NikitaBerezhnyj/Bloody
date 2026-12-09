@@ -11,13 +11,6 @@ int calculateAge(DateTime birthday) {
   return age;
 }
 
-String? validateName(String? value, String errorText) {
-  if (value == null || value.trim().isEmpty) {
-    return errorText;
-  }
-  return null;
-}
-
 String? validateBirthday(
   DateTime? birthday,
   String emptyError,

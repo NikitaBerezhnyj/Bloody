@@ -13,8 +13,9 @@ class CalculationService {
   static DateTime _daysAfter(DateTime date, int days) =>
       DateTime(date.year, date.month, date.day + days);
 
-  static int wholeBloodLimit(User user) =>
-      user.gender == 'female' ? maxWholeBloodFemale : maxWholeBloodMale;
+  // Without a profile the lower limit applies, so nobody exceeds theirs.
+  static int wholeBloodLimit(User? user) =>
+      user?.gender == 'male' ? maxWholeBloodMale : maxWholeBloodFemale;
 
   static DateTime availableOn(DateTime today, int daysLeft) =>
       _daysAfter(today, daysLeft);
@@ -38,7 +39,7 @@ class CalculationService {
     User? user,
     DateTime today,
   ) {
-    if (donations.isEmpty || user == null) return 0;
+    if (donations.isEmpty) return 0;
 
     final lastDonation = donations.reduce(
       (a, b) => b.date.isAfter(a.date) ? b : a,

@@ -1,17 +1,15 @@
 class User {
   final int? id;
-  final String name;
   final DateTime birthday;
   final String gender;
-  final String bloodType;
+  final String? bloodType;
   final String? createdAt;
 
   User({
     this.id,
-    required this.name,
     required this.birthday,
     required this.gender,
-    required this.bloodType,
+    this.bloodType,
     this.createdAt,
   });
 
@@ -28,7 +26,6 @@ class User {
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'name': name,
       'birthday': birthday.toIso8601String(),
       'gender': gender,
       'bloodType': bloodType,
@@ -39,7 +36,6 @@ class User {
   factory User.fromMap(Map<String, dynamic> map) {
     return User(
       id: map['id'] as int?,
-      name: map['name'],
       birthday: DateTime.parse(map['birthday']),
       gender: map['gender'],
       bloodType: map['bloodType'],

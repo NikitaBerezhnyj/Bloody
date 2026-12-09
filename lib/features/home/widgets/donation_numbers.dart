@@ -7,7 +7,7 @@ import 'package:kolo_app/kolo_app.dart';
 
 class DonationNumbers extends StatelessWidget {
   final List<Donation> donations;
-  final User user;
+  final User? user;
   final DateTime today;
 
   const DonationNumbers({

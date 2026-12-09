@@ -8,9 +8,9 @@ import 'package:bloody/features/profile/providers/user_provider.dart';
 import 'package:bloody/features/profile/widgets/profile_form.dart';
 
 class EditProfileScreen extends ConsumerWidget {
-  final User user;
+  final User? user;
 
-  const EditProfileScreen({super.key, required this.user});
+  const EditProfileScreen({super.key, this.user});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

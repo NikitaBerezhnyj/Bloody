@@ -210,41 +210,11 @@ abstract class AppLocalizations {
   /// **'{count} days ago'**
   String daysAgoMany(int count);
 
-  /// No description provided for @welcomeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track your blood donations'**
-  String get welcomeSubtitle;
-
-  /// No description provided for @createProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Create profile'**
-  String get createProfile;
-
   /// No description provided for @restoreFromBackup.
   ///
   /// In en, this message translates to:
   /// **'Restore from file'**
   String get restoreFromBackup;
-
-  /// No description provided for @createProfileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile creation'**
-  String get createProfileTitle;
-
-  /// No description provided for @nameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get nameLabel;
-
-  /// No description provided for @nameError.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a name'**
-  String get nameError;
 
   /// No description provided for @birthdayLabel.
   ///
@@ -293,12 +263,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blood type'**
   String get bloodTypeLabel;
-
-  /// No description provided for @bloodTypeError.
-  ///
-  /// In en, this message translates to:
-  /// **'Select blood type'**
-  String get bloodTypeError;
 
   /// No description provided for @changesSaved.
   ///
@@ -1343,6 +1307,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add anyway'**
   String get addAnyway;
+
+  /// No description provided for @profileOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself'**
+  String get profileOfferTitle;
+
+  /// No description provided for @profileOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your gender and birthday so the yearly limit is exact. Until then the limit is 4 donations a year.'**
+  String get profileOfferBody;
+
+  /// No description provided for @profileOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get profileOfferAccept;
+
+  /// No description provided for @restoreOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a backup?'**
+  String get restoreOfferTitle;
+
+  /// No description provided for @restoreOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore your profile and donations from a Bloody backup file.'**
+  String get restoreOfferBody;
 }
 
 class _AppLocalizationsDelegate

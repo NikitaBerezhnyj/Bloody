@@ -1,5 +1,4 @@
 import 'package:kolo_app/kolo_app.dart';
-import 'package:bloody/features/profile/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/core/constants/app_constants.dart';
@@ -46,14 +45,18 @@ class ProfileScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(userProvider),
         data: (user) {
           if (user == null) {
-            Future.microtask(() {
-              if (!context.mounted) return;
-              Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (_) => const WelcomeScreen()),
-                (route) => false,
-              );
-            });
-            return const SizedBox.shrink();
+            return KoloEmptyState(
+              icon: Icons.person_rounded,
+              title: t.profileOfferTitle,
+              message: t.profileOfferBody,
+              action: FilledButton.tonal(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+                ),
+                child: Text(t.profileOfferAccept),
+              ),
+            );
           }
 
           return SingleChildScrollView(
@@ -71,15 +74,15 @@ class ProfileScreen extends ConsumerWidget {
                     color: colorScheme.primaryContainer,
                     shape: BoxShape.circle,
                   ),
-                  child: Text(
-                    user.bloodType,
-                    style: textTheme.headlineSmall?.copyWith(
-                      color: colorScheme.primary,
-                    ),
-                  ),
+                  child: user.bloodType == null
+                      ? Icon(Icons.person_rounded, color: colorScheme.primary)
+                      : Text(
+                          user.bloodType!,
+                          style: textTheme.headlineSmall?.copyWith(
+                            color: colorScheme.primary,
+                          ),
+                        ),
                 ),
-                const SizedBox(height: KoloSpace.md),
-                Text(user.name, style: textTheme.headlineSmall),
                 const SizedBox(height: KoloSpace.xl),
                 KoloSection(
                   children: [
@@ -93,11 +96,12 @@ class ProfileScreen extends ConsumerWidget {
                       label: t.genderLabel,
                       value: user.gender == 'male' ? t.male : t.female,
                     ),
-                    DetailRow(
-                      icon: Icons.bloodtype_rounded,
-                      label: t.bloodTypeLabel,
-                      value: bloodTypeLabel(user.bloodType),
-                    ),
+                    if (user.bloodType != null)
+                      DetailRow(
+                        icon: Icons.bloodtype_rounded,
+                        label: t.bloodTypeLabel,
+                        value: bloodTypeLabel(user.bloodType!),
+                      ),
                   ],
                 ),
               ],

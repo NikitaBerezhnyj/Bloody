@@ -39,12 +39,7 @@
       }
     }
   },
-  "welcomeSubtitle": "Відстежуй свої донації крові",
-  "createProfile": "Створити профіль",
   "restoreFromBackup": "Відновити з файлу",
-  "createProfileTitle": "Створення профілю",
-  "nameLabel": "Ім'я",
-  "nameError": "Введи ім'я",
   "birthdayLabel": "Дата народження",
   "birthdayError": "Обери дату народження",
   "birthdayValidation": "Вік має бути від 18 років",
@@ -53,7 +48,6 @@
   "female": "Жінка",
   "genderError": "Обери стать",
   "bloodTypeLabel": "Група крові",
-  "bloodTypeError": "Обери групу крові",
   "changesSaved": "Зміни збережено",
   "profileTitle": "Профіль",
   "editProfile": "Редагувати профіль",
@@ -251,5 +245,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileOfferTitle": "Розкажи про себе",
+  "profileOfferBody": "Вкажи стать і дату народження, щоб річний ліміт рахувався точно. Поки їх немає, ліміт — 4 донації на рік.",
+  "profileOfferAccept": "Додати дані",
+  "restoreOfferTitle": "Є копія?",
+  "restoreOfferBody": "Віднови профіль і донації з резервної копії Bloody."
 }

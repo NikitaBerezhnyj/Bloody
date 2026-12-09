@@ -39,12 +39,7 @@
       }
     }
   },
-  "welcomeSubtitle": "Track your blood donations",
-  "createProfile": "Create profile",
   "restoreFromBackup": "Restore from file",
-  "createProfileTitle": "Profile creation",
-  "nameLabel": "Name",
-  "nameError": "Enter a name",
   "birthdayLabel": "Date of birth",
   "birthdayError": "Select your date of birth",
   "birthdayValidation": "Age must be 18 or older",
@@ -53,7 +48,6 @@
   "female": "Female",
   "genderError": "Select gender",
   "bloodTypeLabel": "Blood type",
-  "bloodTypeError": "Select blood type",
   "changesSaved": "Changes saved",
   "profileTitle": "Profile",
   "editProfile": "Edit profile",
@@ -279,5 +273,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileOfferTitle": "Tell us about yourself",
+  "profileOfferBody": "Add your gender and birthday so the yearly limit is exact. Until then the limit is 4 donations a year.",
+  "profileOfferAccept": "Add details",
+  "restoreOfferTitle": "Have a backup?",
+  "restoreOfferBody": "Restore your profile and donations from a Bloody backup file."
 }

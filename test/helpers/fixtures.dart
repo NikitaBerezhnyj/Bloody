@@ -10,7 +10,6 @@ Donation donation(
 }) => Donation(id: id, date: date, time: time, type: type);
 
 User donor({String gender = 'male', DateTime? birthday}) => User(
-  name: 'Olena',
   birthday: birthday ?? DateTime(1995, 4, 17),
   gender: gender,
   bloodType: 'A+',

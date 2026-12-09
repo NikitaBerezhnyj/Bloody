@@ -9,16 +9,25 @@ void main() {
   int daysLeft(List<Donation> donations, [User? user]) =>
       CalculationService.calculateDaysLeft(donations, user ?? donor(), today());
 
-  test('is zero without donations or without a profile', () {
+  test('is zero without donations', () {
     expect(daysLeft([]), 0);
+  });
+
+  test('without a profile the cooldown still counts', () {
     expect(
       CalculationService.calculateDaysLeft(
         [donation(daysAgo(1))],
         null,
         today(),
       ),
-      0,
+      59,
     );
+  });
+
+  test('without a profile the lower yearly limit applies', () {
+    expect(CalculationService.wholeBloodLimit(null), 4);
+    expect(CalculationService.wholeBloodLimit(donor(gender: 'female')), 4);
+    expect(CalculationService.wholeBloodLimit(donor()), 5);
   });
 
   test('each type has its own cooldown', () {

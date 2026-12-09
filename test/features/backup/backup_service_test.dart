@@ -27,7 +27,7 @@ void main() {
 
     expect(await backups().restoreBackup(bloodyBackup.decode(backup)), isTrue);
     expect(await dates(), [DateTime(2026, 3, 2)]);
-    expect((await userRepository().getUser())?.name, 'Olena');
+    expect((await userRepository().getUser())?.bloodType, 'A+');
   });
 
   test('data of another shape changes nothing', () async {

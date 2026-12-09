@@ -1,6 +1,5 @@
 import 'package:bloody/features/backup/providers/backup_service_provider.dart';
-import 'package:bloody/features/donations/providers/donations_provider.dart';
-import 'package:bloody/features/profile/providers/user_provider.dart';
+import 'package:bloody/features/backup/widgets/import_backup.dart';
 import 'package:bloody/features/reminders/providers/reminders_provider.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -64,31 +63,6 @@ class _BackupSection extends ConsumerWidget {
     }
   }
 
-  Future<void> _import(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations t,
-  ) async {
-    final confirmed = await showKoloConfirm(
-      context,
-      title: t.importConfirmTitle,
-      message: t.importConfirmContent,
-      confirmLabel: t.importBackup,
-    );
-    if (!confirmed) return;
-
-    final success = await ref.read(backupServiceProvider).importBackup();
-    if (!context.mounted || success == null) return;
-
-    if (success) {
-      ref.invalidate(userProvider);
-      ref.read(donationsProvider.notifier).imported();
-    }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(success ? t.importSuccess : t.importError)),
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
@@ -104,7 +78,7 @@ class _BackupSection extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.download_rounded),
           title: Text(t.importBackup),
-          onTap: () => _import(context, ref, t),
+          onTap: () => importBackup(context, ref),
         ),
       ],
     );

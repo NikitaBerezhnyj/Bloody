@@ -39,12 +39,7 @@
       }
     }
   },
-  "welcomeSubtitle": "Sigue tus donaciones de sangre",
-  "createProfile": "Crear perfil",
   "restoreFromBackup": "Restaurar desde archivo",
-  "createProfileTitle": "Creación de perfil",
-  "nameLabel": "Nombre",
-  "nameError": "Ingrese un nombre",
   "birthdayLabel": "Fecha de nacimiento",
   "birthdayError": "Seleccione una fecha de nacimiento",
   "birthdayValidation": "La edad debe ser de al menos 18 años",
@@ -53,7 +48,6 @@
   "female": "Mujer",
   "genderError": "Seleccione un género",
   "bloodTypeLabel": "Tipo de sangre",
-  "bloodTypeError": "Seleccione un tipo de sangre",
   "changesSaved": "Cambios guardados",
   "profileTitle": "Perfil",
   "editProfile": "Editar perfil",
@@ -251,5 +245,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileOfferTitle": "Cuéntanos sobre ti",
+  "profileOfferBody": "Indica tu sexo y fecha de nacimiento para que el límite anual sea exacto. Sin ellos, el límite es de 4 donaciones al año.",
+  "profileOfferAccept": "Añadir datos",
+  "restoreOfferTitle": "¿Tienes una copia?",
+  "restoreOfferBody": "Restaura tu perfil y tus donaciones desde una copia de Bloody."
 }

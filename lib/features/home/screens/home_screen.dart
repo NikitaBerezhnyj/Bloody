@@ -11,7 +11,9 @@ import 'package:bloody/features/profile/screens/profile_screen.dart';
 import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
+import 'package:bloody/features/home/providers/offer_provider.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
+import 'package:bloody/features/home/widgets/offer_card.dart';
 import 'package:bloody/features/home/widgets/prepare_card.dart';
 import 'package:bloody/core/time/time_service_provider.dart';
 import 'package:bloody/core/utils/format.dart';
@@ -63,11 +65,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final loaded =
         userAsync.hasValue && donationsAsync.hasValue && daysLeftAsync.hasValue;
+    final offer = ref.watch(homeOfferProvider);
     final requiresAgeConfirmation = (user?.age ?? 0) >= 65;
 
     Future<void> addDonation() async {
-      if (user == null) return;
-
       if (daysLeft > 0) {
         final proceed = await showKoloConfirm(
           context,
@@ -156,7 +157,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               donations: donations,
               user: user,
             ),
-            if (user != null && daysLeft <= 3) ...[
+            if (offer != null) ...[
+              const SizedBox(height: KoloSpace.md),
+              HomeOfferCard(offer: offer),
+            ],
+            if (daysLeft <= 3) ...[
               const SizedBox(height: KoloSpace.md),
               const PrepareCard(),
             ],
