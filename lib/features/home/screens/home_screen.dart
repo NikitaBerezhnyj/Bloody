@@ -11,7 +11,6 @@ import 'package:bloody/features/profile/screens/profile_screen.dart';
 import 'package:bloody/features/recommendations/screens/recommendations_screen.dart';
 import 'package:bloody/features/donations/screens/add_donation_screen.dart';
 import 'package:bloody/features/home/widgets/donation_countdown.dart';
-import 'package:bloody/features/home/widgets/donation_numbers.dart';
 import 'package:bloody/features/home/widgets/last_donation_card.dart';
 import 'package:bloody/l10n/app_localizations.dart';
 import 'package:bloody/features/settings/screens/settings_screen.dart';
@@ -121,10 +120,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           vertical: KoloSpace.md,
         ),
         children: [
-          DonationCountdown(daysLeft: daysLeft),
+          DonationCountdown(daysLeft: daysLeft, donations: donations),
           if (donations.isNotEmpty) ...[
-            const SizedBox(height: KoloSpace.md),
-            DonationNumbers(donations: donations),
             const SizedBox(height: KoloSpace.lg),
             LastDonationCard(donation: donations.first),
           ],

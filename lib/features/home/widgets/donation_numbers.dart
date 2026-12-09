@@ -17,20 +17,22 @@ class DonationNumbers extends StatelessWidget {
         .where((d) => d.date.year == DateTime.now().year)
         .length;
 
-    return IntrinsicHeight(
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: KoloSpace.sm,
+        vertical: KoloSpace.md,
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (i, (value, label)) in [
+          for (final (value, label) in [
             (stats.total, t.statsTotalDonations(stats.total)),
             (thisYear, t.homeThisYear),
             (stats.daysSinceLast, t.homeSinceLast(stats.daysSinceLast)),
-          ].indexed) ...[
-            if (i > 0) const SizedBox(width: KoloSpace.sm),
+          ])
             Expanded(
               child: _Number(value: value, label: label),
             ),
-          ],
         ],
       ),
     );
@@ -47,28 +49,25 @@ class _Number extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(KoloSpace.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '$value',
-              style: theme.textTheme.headlineMedium?.copyWith(
-                fontFeatures: koloTabularFigures,
-              ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: KoloSpace.xs),
+      child: Column(
+        children: [
+          Text(
+            '$value',
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontFeatures: koloTabularFigures,
             ),
-            const SizedBox(height: KoloSpace.xs),
-            Text(
-              label,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          ),
+          const SizedBox(height: KoloSpace.xs),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
