@@ -300,23 +300,11 @@ abstract class AppLocalizations {
   /// **'Select blood type'**
   String get bloodTypeError;
 
-  /// No description provided for @changesSavedTitle.
+  /// No description provided for @changesSaved.
   ///
   /// In en, this message translates to:
-  /// **'Changes Saved'**
-  String get changesSavedTitle;
-
-  /// No description provided for @changesSavedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your donation data has been updated.'**
-  String get changesSavedBody;
-
-  /// No description provided for @backToDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to Details'**
-  String get backToDetails;
+  /// **'Changes saved'**
+  String get changesSaved;
 
   /// No description provided for @profileTitle.
   ///
@@ -336,23 +324,23 @@ abstract class AppLocalizations {
   /// **'Profile updated!'**
   String get profileUpdated;
 
-  /// No description provided for @logout.
+  /// No description provided for @deleteAllData.
   ///
   /// In en, this message translates to:
-  /// **'Log out'**
-  String get logout;
+  /// **'Delete all data'**
+  String get deleteAllData;
 
-  /// No description provided for @logoutConfirmTitle.
+  /// No description provided for @deleteAllDataTitle.
   ///
   /// In en, this message translates to:
-  /// **'Log out?'**
-  String get logoutConfirmTitle;
+  /// **'Delete all data?'**
+  String get deleteAllDataTitle;
 
-  /// No description provided for @logoutConfirmContent.
+  /// No description provided for @deleteAllDataContent.
   ///
   /// In en, this message translates to:
   /// **'All data will be removed from the device. Are you sure?'**
-  String get logoutConfirmContent;
+  String get deleteAllDataContent;
 
   /// No description provided for @journalTitle.
   ///

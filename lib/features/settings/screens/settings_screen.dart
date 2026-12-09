@@ -1,3 +1,9 @@
+import 'package:bloody/core/db/app_database.dart';
+import 'package:bloody/core/providers/database_provider.dart';
+import 'package:bloody/features/home/providers/navigation_provider.dart';
+import 'package:bloody/features/home_widget/data/widget_service.dart';
+import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
+import 'package:bloody/features/reminders/data/notification_service.dart';
 import 'package:bloody/features/backup/providers/backup_service_provider.dart';
 import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
@@ -12,7 +18,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const KoloSettingsScreen(
-    sections: [_RemindersSection(), _BackupSection()],
+    sections: [_RemindersSection(), _BackupSection(), _DeleteDataSection()],
   );
 }
 
@@ -105,6 +111,57 @@ class _BackupSection extends ConsumerWidget {
           leading: const Icon(Icons.download_rounded),
           title: Text(t.importBackup),
           onTap: () => _import(context, ref, t),
+        ),
+      ],
+    );
+  }
+}
+
+class _DeleteDataSection extends ConsumerWidget {
+  const _DeleteDataSection();
+
+  Future<void> _deleteAll(BuildContext context, WidgetRef ref) async {
+    final t = AppLocalizations.of(context)!;
+    final confirmed = await showKoloConfirm(
+      context,
+      title: t.deleteAllDataTitle,
+      message: t.deleteAllDataContent,
+      confirmLabel: t.deleteAllData,
+      destructive: true,
+    );
+    if (!confirmed) return;
+
+    final locale = ref.read(localeProvider).languageCode;
+    final prompt = ref.read(widgetPromptProvider);
+    final prefs = ref.read(sharedPrefsProvider);
+    final database = ref.read(databaseProvider);
+
+    await clearAppData(await database);
+    await prompt.cleanShown();
+    await NotificationService.rescheduleAll(const [], locale, prefs);
+    await WidgetService.updateWidget(donations: [], user: null, locale: locale);
+
+    ref.invalidate(userProvider);
+    ref.invalidate(donationsProvider);
+    ref.invalidate(appTabProvider);
+    ref.invalidate(progressViewProvider);
+    if (!context.mounted) return;
+
+    // The start screen swaps to the welcome screen once the user is gone.
+    Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+    final error = Theme.of(context).colorScheme.error;
+
+    return KoloSection(
+      children: [
+        ListTile(
+          leading: Icon(Icons.delete_forever_rounded, color: error),
+          title: Text(t.deleteAllData, style: TextStyle(color: error)),
+          onTap: () => _deleteAll(context, ref),
         ),
       ],
     );

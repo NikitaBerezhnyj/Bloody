@@ -1,19 +1,13 @@
-import 'package:bloody/core/db/app_database.dart';
-import 'package:bloody/core/providers/database_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:bloody/features/profile/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloody/core/constants/app_constants.dart';
 import 'package:bloody/l10n/app_localizations.dart';
-import 'package:bloody/features/donations/providers/donations_provider.dart';
 import 'package:bloody/features/profile/providers/user_provider.dart';
-import 'package:bloody/features/home_widget/providers/widget_prompt_provider.dart';
-import 'package:bloody/features/home_widget/data/widget_service.dart';
 import 'package:bloody/core/utils/format.dart';
 import 'package:bloody/core/widgets/detail_row.dart';
 import 'package:bloody/features/profile/screens/edit_profile_screen.dart';
-import 'package:bloody/features/reminders/data/notification_service.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -111,44 +105,6 @@ class ProfileScreen extends ConsumerWidget {
           );
         },
       ),
-      bottomNavigationBar: user == null
-          ? null
-          : SafeArea(
-              minimum: EdgeInsets.symmetric(
-                horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-                vertical: KoloSpace.md,
-              ),
-              child: OutlinedButton(
-                onPressed: () => _confirmAndLogout(context, ref),
-                child: Text(t.logout),
-              ),
-            ),
     );
-  }
-
-  Future<void> _confirmAndLogout(BuildContext context, WidgetRef ref) async {
-    final t = AppLocalizations.of(context)!;
-    final confirm = await showKoloConfirm(
-      context,
-      title: t.logoutConfirmTitle,
-      message: t.logoutConfirmContent,
-      confirmLabel: t.logout,
-      destructive: true,
-    );
-    if (!confirm) return;
-
-    final locale = ref.read(localeProvider).languageCode;
-    final prompt = ref.read(widgetPromptProvider);
-    final prefs = ref.read(sharedPrefsProvider);
-    final database = ref.read(databaseProvider);
-
-    await clearAppData(await database);
-    await prompt.cleanShown();
-    await NotificationService.rescheduleAll(const [], locale, prefs);
-
-    await WidgetService.updateWidget(donations: [], user: null, locale: locale);
-
-    ref.invalidate(userProvider);
-    ref.invalidate(donationsProvider);
   }
 }

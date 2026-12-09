@@ -9,7 +9,6 @@ import 'package:bloody/features/donations/widgets/steps/step_donation_type.dart'
 import 'package:bloody/features/donations/widgets/steps/step_feeling.dart';
 import 'package:bloody/features/donations/widgets/steps/step_notes.dart';
 import 'package:bloody/features/donations/widgets/steps/step_confirmation.dart';
-import 'package:bloody/features/donations/screens/changes_saved_screen.dart';
 
 class EditDonationScreen extends ConsumerStatefulWidget {
   final Donation donation;
@@ -66,10 +65,10 @@ class _EditDonationScreenState extends ConsumerState<EditDonationScreen> {
     await ref.read(donationsProvider.notifier).edit(updated);
     if (!mounted) return;
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const ChangesSavedScreen()),
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.changesSaved)),
     );
+    Navigator.pop(context);
   }
 
   @override
