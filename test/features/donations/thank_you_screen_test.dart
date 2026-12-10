@@ -1,3 +1,4 @@
+import 'package:bloody/app/app.dart';
 import 'package:bloody/features/home/providers/navigation_provider.dart';
 import 'package:bloody/features/donations/screens/thank_you_screen.dart';
 import 'package:bloody/l10n/app_localizations.dart';
@@ -37,6 +38,7 @@ void main() {
       ProviderScope(
         overrides: [sharedPrefsProvider.overrideWithValue(prefs!)],
         child: MaterialApp(
+          theme: koloTheme(seed: BloodyApp.seed, brightness: Brightness.light),
           localizationsDelegates: const [
             AppLocalizations.delegate,
             KoloLocalizations.delegate,
