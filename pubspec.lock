@@ -121,6 +121,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.15"
+  equatable:
+    dependency: transitive
+    description:
+      name: equatable
+      sha256: ea36e500cbf0ec18361deabca755434f73e42fe53c5130021c7e2d6b5ebe1702
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
   fake_async:
     dependency: transitive
     description:
@@ -268,10 +276,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_timezone
-      sha256: ea53c61c9152f271a5e30624a624184804947b6a733ff2b64186bb2579446892
+      sha256: "7830bc64bef0b003468fc1f58fc3f3faf54817f8cd6e68fa818b306560410d68"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.1"
+    version: "5.1.1"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -345,47 +353,47 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/kolo_app"
-      ref: "v0.3.7"
-      resolved-ref: "115813d0134b31c59a506e120184c9ac67add8ad"
+      ref: "v0.3.8"
+      resolved-ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.7"
+    version: "0.3.8"
   kolo_backup:
     dependency: "direct main"
     description:
       path: "packages/kolo_backup"
-      ref: "v0.3.7"
-      resolved-ref: "115813d0134b31c59a506e120184c9ac67add8ad"
+      ref: "v0.3.8"
+      resolved-ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.7"
+    version: "0.3.8"
   kolo_notifications:
     dependency: "direct main"
     description:
       path: "packages/kolo_notifications"
-      ref: "v0.3.7"
-      resolved-ref: "115813d0134b31c59a506e120184c9ac67add8ad"
+      ref: "v0.3.8"
+      resolved-ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.7"
+    version: "0.3.8"
   kolo_share:
     dependency: transitive
     description:
       path: "packages/kolo_share"
-      ref: "115813d0134b31c59a506e120184c9ac67add8ad"
-      resolved-ref: "115813d0134b31c59a506e120184c9ac67add8ad"
+      ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
+      resolved-ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.7"
+    version: "0.3.8"
   kolo_ui:
     dependency: transitive
     description:
       path: "packages/kolo_ui"
-      ref: "115813d0134b31c59a506e120184c9ac67add8ad"
-      resolved-ref: "115813d0134b31c59a506e120184c9ac67add8ad"
+      ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
+      resolved-ref: bad32c79380cf08878df02a9e9bbd3fb4c8804db
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.7"
+    version: "0.3.8"
   leak_tracker:
     dependency: transitive
     description:
