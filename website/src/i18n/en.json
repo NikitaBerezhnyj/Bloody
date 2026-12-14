@@ -7,9 +7,10 @@
   "hero": {
     "title": "Know when you can donate again",
     "subtitle": "Log your donations, see a countdown to the next one and keep your history — all on your device.",
-    "google_play": "Google Play",
     "github_apk": "APK from GitHub",
-    "download_note": "Official version on Google Play with auto-updates. Or direct APK installation from GitHub — without a Google account.",
+    "features": "What Bloody can do",
+    "source": "Source on GitHub",
+    "download_note": "Install the APK from GitHub Releases — no Google account needed. Updates are installed the same way.",
     "eyebrow": "An app for blood donors"
   },
   "features": {

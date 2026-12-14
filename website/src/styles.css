@@ -704,6 +704,13 @@ section.band.alt {
   margin: 0;
 }
 
+@media (max-width: 760px) {
+  .cta-panel {
+    margin: 0 0 80px;
+    padding: 56px 20px;
+  }
+}
+
 footer {
   border-top: 1px solid var(--outline-variant);
   padding: 40px 24px;

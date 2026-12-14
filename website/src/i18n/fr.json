@@ -7,9 +7,10 @@
   "hero": {
     "title": "Sachez quand vous pouvez redonner",
     "subtitle": "Notez vos dons, suivez le compte à rebours jusqu'au prochain et gardez votre historique, le tout sur votre appareil.",
-    "google_play": "Google Play",
     "github_apk": "APK depuis GitHub",
-    "download_note": "Version officielle sur Google Play avec mises à jour automatiques. Ou installation directe de l'APK depuis GitHub, sans compte Google.",
+    "features": "Ce que fait Bloody",
+    "source": "Code sur GitHub",
+    "download_note": "Installe l’APK depuis GitHub Releases, sans compte Google. Les mises à jour s’installent de la même façon.",
     "eyebrow": "Une appli pour les donneurs de sang"
   },
   "features": {

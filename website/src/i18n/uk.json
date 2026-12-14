@@ -7,9 +7,10 @@
   "hero": {
     "title": "Знай, коли можна здати знову",
     "subtitle": "Записуй донації, бач відлік до наступної та зберігай історію — усе на твоєму пристрої.",
-    "google_play": "Google Play",
     "github_apk": "APK з GitHub",
-    "download_note": "Офіційна версія в Google Play з автооновленнями. Або пряме встановлення APK з GitHub — без Google-акаунта.",
+    "features": "Що вміє Bloody",
+    "source": "Код на GitHub",
+    "download_note": "Встановлення APK з GitHub Releases — без Google-акаунта. Оновлення встановлюються так само.",
     "eyebrow": "Застосунок для донорів крові"
   },
   "features": {
